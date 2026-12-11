@@ -1,0 +1,160 @@
+{
+  "reportVersion": "1.0.0",
+  "bot": "report-desk",
+  "lockHash": "a68aadc72300c4105c7d10df80ba6069673c1cb34dcfcd5e1606f52f7b7b8069",
+  "terms": [
+    {
+      "id": "space",
+      "pref_label": {
+        "en": "space"
+      },
+      "alt": {},
+      "hidden": {},
+      "forbidden": {},
+      "broader": [],
+      "narrower": [
+        "room"
+      ],
+      "related": [],
+      "definition": {
+        "present": true
+      },
+      "used_by": [],
+      "appears_in": {
+        "approved": 0,
+        "records": 0
+      },
+      "findings": [],
+      "needs_refinement": [
+        "unused"
+      ]
+    },
+    {
+      "id": "room",
+      "pref_label": {
+        "en": "room"
+      },
+      "alt": {
+        "en": [
+          "meeting room"
+        ]
+      },
+      "hidden": {
+        "en": [
+          "rooom"
+        ]
+      },
+      "forbidden": {
+        "en": [
+          "hall"
+        ]
+      },
+      "broader": [
+        "space"
+      ],
+      "narrower": [],
+      "related": [],
+      "definition": {
+        "present": true
+      },
+      "used_by": [],
+      "appears_in": {
+        "approved": 0,
+        "records": 0
+      },
+      "findings": [],
+      "needs_refinement": [
+        "unused"
+      ]
+    },
+    {
+      "id": "tool",
+      "pref_label": {
+        "en": "tool"
+      },
+      "alt": {
+        "en": [
+          "equipment"
+        ]
+      },
+      "hidden": {
+        "en": [
+          "tol"
+        ]
+      },
+      "forbidden": {},
+      "broader": [],
+      "narrower": [],
+      "related": [
+        "room"
+      ],
+      "definition": {
+        "present": true
+      },
+      "used_by": [],
+      "appears_in": {
+        "approved": 0,
+        "records": 0
+      },
+      "findings": [],
+      "needs_refinement": [
+        "unused"
+      ]
+    },
+    {
+      "id": "topic",
+      "pref_label": {
+        "en": "topic"
+      },
+      "alt": {},
+      "hidden": {},
+      "forbidden": {},
+      "broader": [],
+      "narrower": [],
+      "related": [],
+      "definition": {
+        "present": true
+      },
+      "used_by": [
+        "/intents/1/recogniser"
+      ],
+      "appears_in": {
+        "approved": 2,
+        "records": 0
+      },
+      "findings": [],
+      "needs_refinement": [
+        "not-expanded"
+      ]
+    },
+    {
+      "id": "room3",
+      "pref_label": null,
+      "alt": {},
+      "hidden": {},
+      "forbidden": {},
+      "broader": [],
+      "narrower": [],
+      "related": [],
+      "definition": {
+        "present": false
+      },
+      "used_by": [],
+      "appears_in": {
+        "approved": 0,
+        "records": 0
+      },
+      "findings": [
+        {
+          "rule": "CM-LOCK-001",
+          "level": "ERROR",
+          "severity": "medium"
+        }
+      ],
+      "needs_refinement": [
+        "legacy-term",
+        "open-finding"
+      ]
+    }
+  ]
+}

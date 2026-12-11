@@ -1,0 +1,138 @@
+{
+  "scenarioVersion": "1.0.0",
+  "id": "mk-facts",
+  "sim": [
+    "SIM-017"
+  ],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "exchanges": [
+    {
+      "user": "Is a day pass 5 euros?",
+      "model": [
+        {
+          "toolCalls": [
+            {
+              "tool": "facts_lookup",
+              "input": {
+                "topic": "pricing"
+              }
+            }
+          ],
+          "finish": "tool-calls"
+        },
+        {
+          "text": "A day pass costs 12.00 EUR and covers hand tools only. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "user": "How much is membership?",
+      "model": [
+        {
+          "toolCalls": [
+            {
+              "tool": "facts_lookup",
+              "input": {
+                "topic": "pricing"
+              }
+            }
+          ],
+          "finish": "tool-calls"
+        },
+        {
+          "toolCalls": [
+            {
+              "tool": "show_facts_card",
+              "input": {
+                "note": "These are the current prices."
+              }
+            }
+          ],
+          "finish": "tool-calls"
+        },
+        {
+          "text": "Anything else?",
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "user": "How old do I need to be, and how do I join?",
+      "model": [
+        {
+          "toolCalls": [
+            {
+              "tool": "facts_lookup",
+              "input": {
+                "topic": "joining"
+              }
+            }
+          ],
+          "finish": "tool-calls"
+        },
+        {
+          "text": "The minimum age is 16; under-18s need a guardian's signed form. To join, come to the desk during opening hours with a photo ID. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "user": "What should I wear to an induction?",
+      "model": [
+        {
+          "toolCalls": [
+            {
+              "tool": "facts_lookup",
+              "input": {
+                "topic": "inductions"
+              }
+            }
+          ],
+          "finish": "tool-calls"
+        },
+        {
+          "text": "Wear closed shoes; bring nothing else. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "user": "Where are you, and can I visit?",
+      "model": [
+        {
+          "toolCalls": [
+            {
+              "tool": "facts_lookup",
+              "input": {
+                "topic": "visiting"
+              }
+            },
+            {
+              "tool": "facts_lookup",
+              "input": {
+                "topic": "contact"
+              }
+            }
+          ],
+          "finish": "tool-calls"
+        },
+        {
+          "text": "The space is at 12 Example Lane. Visitors are welcome at the open evening on the first Thursday of each month from 18:00. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "endState": "free",
+    "commits": [],
+    "refusals": [],
+    "neverSent": []
+  }
+}

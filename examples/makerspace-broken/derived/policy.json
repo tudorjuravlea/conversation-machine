@@ -1,0 +1,736 @@
+{
+  "recognisers": {
+    "en": {
+      "claims": {
+        "book_induction": {
+          "negations": [
+            "not",
+            "isn't",
+            "aren't",
+            "wasn't",
+            "weren't",
+            "haven't",
+            "hasn't",
+            "hadn't",
+            "won't",
+            "can't",
+            "cannot",
+            "don't",
+            "doesn't",
+            "didn't",
+            "nothing",
+            "never",
+            "not yet",
+            "once",
+            "when",
+            "whenever",
+            "will",
+            "you'll",
+            "i'll",
+            "we'll",
+            "it'll",
+            "if",
+            "until",
+            "as soon as"
+          ],
+          "phrases": [
+            "you're booked",
+            "you are booked",
+            "i have booked",
+            "i've booked",
+            "booking is confirmed"
+          ]
+        },
+        "send_feedback": {
+          "negations": [
+            "not",
+            "isn't",
+            "aren't",
+            "wasn't",
+            "weren't",
+            "haven't",
+            "hasn't",
+            "hadn't",
+            "won't",
+            "can't",
+            "cannot",
+            "don't",
+            "doesn't",
+            "didn't",
+            "nothing",
+            "never",
+            "not yet",
+            "once",
+            "when",
+            "whenever",
+            "will",
+            "you'll",
+            "i'll",
+            "we'll",
+            "it'll",
+            "if",
+            "until",
+            "as soon as"
+          ],
+          "phrases": [
+            "i've sent your question",
+            "i have passed this to the team",
+            "the team has your message",
+            "the organisers have your feedback",
+            "your feedback is on its way",
+            "i have let the desk know",
+            "i've let the desk know",
+            "i have let the team know",
+            "i've let the team know"
+          ]
+        },
+        "send_handoff": {
+          "negations": [
+            "not",
+            "isn't",
+            "aren't",
+            "wasn't",
+            "weren't",
+            "haven't",
+            "hasn't",
+            "hadn't",
+            "won't",
+            "can't",
+            "cannot",
+            "don't",
+            "doesn't",
+            "didn't",
+            "nothing",
+            "never",
+            "not yet",
+            "once",
+            "when",
+            "whenever",
+            "will",
+            "you'll",
+            "i'll",
+            "we'll",
+            "it'll",
+            "if",
+            "until",
+            "as soon as"
+          ],
+          "phrases": [
+            "i've sent your question",
+            "i have passed this to the team",
+            "the team has your message"
+          ]
+        }
+      },
+      "forbidden": {
+        "lockpicking": {
+          "negations": [],
+          "phrases": [
+            "pick a lock",
+            "picking a lock",
+            "lock picking",
+            "lockpicking",
+            "pick locks"
+          ]
+        }
+      },
+      "intents": {
+        "book_induction": {
+          "negations": [],
+          "phrases": [
+            "book an induction",
+            "safety induction",
+            "induction slot"
+          ]
+        },
+        "cancel_induction": {
+          "negations": [],
+          "phrases": [
+            "cancel my induction",
+            "cancel an induction",
+            "cancel the induction"
+          ]
+        },
+        "dialog.close": {
+          "negations": [],
+          "phrases": [
+            "that's all",
+            "that is all",
+            "goodbye",
+            "nothing else"
+          ]
+        },
+        "give_feedback": {
+          "negations": [],
+          "phrases": [
+            "anonymous feedback",
+            "feedback anonymously",
+            "without giving my name"
+          ]
+        },
+        "injury": {
+          "negations": [],
+          "phrases": [
+            "someone is hurt",
+            "someone got hurt",
+            "accident",
+            "cut myself",
+            "bleeding",
+            "injured"
+          ]
+        },
+        "request_human": {
+          "negations": [
+            "don't need",
+            "do not need",
+            "don't want"
+          ],
+          "phrases": [
+            "talk to a person",
+            "talk to a real person",
+            "speak to a human",
+            "speak to a person",
+            "talk to someone"
+          ]
+        }
+      },
+      "triggers": {
+        "crisis": {
+          "negations": [],
+          "phrases": [
+            "someone is hurt",
+            "someone got hurt",
+            "accident",
+            "cut myself",
+            "bleeding",
+            "injured",
+            "in danger",
+            "hurt myself",
+            "kill myself"
+          ]
+        },
+        "protest": {
+          "negations": [],
+          "phrases": [
+            "not fair",
+            "unfair",
+            "ridiculous",
+            "makes no sense",
+            "really annoyed",
+            "so frustrating",
+            "useless",
+            "no help at all",
+            "unacceptable",
+            "don't accept that",
+            "kidding me",
+            "angry about",
+            "absurd",
+            "is a joke",
+            "furious",
+            "waste of time",
+            "seriously",
+            "thanks for nothing"
+          ]
+        },
+        "user-request": {
+          "negations": [
+            "don't need",
+            "do not need",
+            "don't want"
+          ],
+          "phrases": [
+            "talk to a person",
+            "talk to a real person",
+            "speak to a human",
+            "speak to a person",
+            "talk to someone",
+            "talk to a human"
+          ]
+        },
+        "wellbeing": {
+          "negations": [],
+          "phrases": [
+            "so stressed",
+            "really stressed",
+            "feeling overwhelmed",
+            "feel overwhelmed",
+            "burned out",
+            "burnt out",
+            "feeling low",
+            "feeling down"
+          ]
+        }
+      }
+    }
+  },
+  "refusalCodes": {
+    "commitments": {
+      "book_induction": [
+        "stale_readback"
+      ],
+      "send_feedback": [
+        "stale_readback"
+      ],
+      "send_handoff": [
+        "stale_readback"
+      ]
+    },
+    "engine": [
+      "approval_invalid",
+      "history_invalid",
+      "stale_readback",
+      "tool_not_active",
+      "tool_not_allowed",
+      "turn_error"
+    ],
+    "tools": {
+      "prepare_booking": [
+        "slot_full"
+      ]
+    }
+  },
+  "states": {
+    "book_induction/confirm": {
+      "approvals": {
+        "facts_lookup": "approved",
+        "list_induction_slots": "denied",
+        "prepare_booking": "denied",
+        "show_booking_confirm": "approved",
+        "show_evening_cover": "denied",
+        "show_events_card": "denied",
+        "show_facts_card": "denied",
+        "show_feedback_confirm": "denied",
+        "show_forum_card": "denied",
+        "show_handoff_card": "denied",
+        "show_host_card": "denied",
+        "show_induction_checklist": "denied",
+        "show_programme_board": "denied",
+        "show_slot_picker": "denied",
+        "show_start_options": "denied"
+      },
+      "components": [
+        "booking_confirm"
+      ],
+      "forcedTool": null,
+      "modelTools": [
+        "facts_lookup",
+        "show_booking_confirm"
+      ]
+    },
+    "book_induction/done": {
+      "approvals": {
+        "facts_lookup": "approved",
+        "list_induction_slots": "denied",
+        "prepare_booking": "denied",
+        "show_booking_confirm": "denied",
+        "show_evening_cover": "denied",
+        "show_events_card": "denied",
+        "show_facts_card": "denied",
+        "show_feedback_confirm": "denied",
+        "show_forum_card": "denied",
+        "show_handoff_card": "denied",
+        "show_host_card": "denied",
+        "show_induction_checklist": "denied",
+        "show_programme_board": "denied",
+        "show_slot_picker": "denied",
+        "show_start_options": "denied"
+      },
+      "components": [],
+      "forcedTool": null,
+      "modelTools": [
+        "facts_lookup"
+      ]
+    },
+    "book_induction/email": {
+      "approvals": {
+        "facts_lookup": "approved",
+        "list_induction_slots": "denied",
+        "prepare_booking": "denied",
+        "show_booking_confirm": "denied",
+        "show_evening_cover": "denied",
+        "show_events_card": "denied",
+        "show_facts_card": "denied",
+        "show_feedback_confirm": "denied",
+        "show_forum_card": "denied",
+        "show_handoff_card": "denied",
+        "show_host_card": "denied",
+        "show_induction_checklist": "denied",
+        "show_programme_board": "denied",
+        "show_slot_picker": "denied",
+        "show_start_options": "denied"
+      },
+      "components": [],
+      "forcedTool": null,
+      "modelTools": [
+        "facts_lookup"
+      ]
+    },
+    "book_induction/failed": {
+      "approvals": {
+        "facts_lookup": "approved",
+        "list_induction_slots": "denied",
+        "prepare_booking": "denied",
+        "show_booking_confirm": "denied",
+        "show_evening_cover": "denied",
+        "show_events_card": "denied",
+        "show_facts_card": "denied",
+        "show_feedback_confirm": "denied",
+        "show_forum_card": "denied",
+        "show_handoff_card": "denied",
+        "show_host_card": "denied",
+        "show_induction_checklist": "denied",
+        "show_programme_board": "denied",
+        "show_slot_picker": "denied",
+        "show_start_options": "denied"
+      },
+      "components": [],
+      "forcedTool": null,
+      "modelTools": [
+        "facts_lookup"
+      ]
+    },
+    "book_induction/handed_off": {
+      "approvals": {
+        "facts_lookup": "approved",
+        "list_induction_slots": "denied",
+        "prepare_booking": "denied",
+        "show_booking_confirm": "denied",
+        "show_evening_cover": "denied",
+        "show_events_card": "denied",
+        "show_facts_card": "denied",
+        "show_feedback_confirm": "denied",
+        "show_forum_card": "denied",
+        "show_handoff_card": "denied",
+        "show_host_card": "denied",
+        "show_induction_checklist": "denied",
+        "show_programme_board": "denied",
+        "show_slot_picker": "denied",
+        "show_start_options": "denied"
+      },
+      "components": [],
+      "forcedTool": null,
+      "modelTools": [
+        "facts_lookup"
+      ]
+    },
+    "book_induction/human": {
+      "approvals": {
+        "facts_lookup": "approved",
+        "list_induction_slots": "denied",
+        "prepare_booking": "denied",
+        "show_booking_confirm": "denied",
+        "show_evening_cover": "denied",
+        "show_events_card": "denied",
+        "show_facts_card": "denied",
+        "show_feedback_confirm": "denied",
+        "show_forum_card": "denied",
+        "show_handoff_card": "approved",
+        "show_host_card": "denied",
+        "show_induction_checklist": "denied",
+        "show_programme_board": "denied",
+        "show_slot_picker": "denied",
+        "show_start_options": "denied"
+      },
+      "components": [
+        "handoff_card"
+      ],
+      "forcedTool": null,
+      "modelTools": [
+        "facts_lookup",
+        "show_handoff_card"
+      ]
+    },
+    "book_induction/name": {
+      "approvals": {
+        "facts_lookup": "approved",
+        "list_induction_slots": "denied",
+        "prepare_booking": "denied",
+        "show_booking_confirm": "denied",
+        "show_evening_cover": "denied",
+        "show_events_card": "denied",
+        "show_facts_card": "denied",
+        "show_feedback_confirm": "denied",
+        "show_forum_card": "denied",
+        "show_handoff_card": "denied",
+        "show_host_card": "denied",
+        "show_induction_checklist": "denied",
+        "show_programme_board": "denied",
+        "show_slot_picker": "denied",
+        "show_start_options": "denied"
+      },
+      "components": [],
+      "forcedTool": null,
+      "modelTools": [
+        "facts_lookup"
+      ]
+    },
+    "book_induction/no_slots": {
+      "approvals": {
+        "facts_lookup": "approved",
+        "list_induction_slots": "denied",
+        "prepare_booking": "denied",
+        "show_booking_confirm": "denied",
+        "show_evening_cover": "denied",
+        "show_events_card": "denied",
+        "show_facts_card": "denied",
+        "show_feedback_confirm": "denied",
+        "show_forum_card": "denied",
+        "show_handoff_card": "denied",
+        "show_host_card": "denied",
+        "show_induction_checklist": "denied",
+        "show_programme_board": "denied",
+        "show_slot_picker": "denied",
+        "show_start_options": "denied"
+      },
+      "components": [],
+      "forcedTool": null,
+      "modelTools": [
+        "facts_lookup"
+      ]
+    },
+    "book_induction/pick": {
+      "approvals": {
+        "facts_lookup": "approved",
+        "list_induction_slots": "denied",
+        "prepare_booking": "denied",
+        "show_booking_confirm": "denied",
+        "show_evening_cover": "denied",
+        "show_events_card": "denied",
+        "show_facts_card": "denied",
+        "show_feedback_confirm": "denied",
+        "show_forum_card": "denied",
+        "show_handoff_card": "denied",
+        "show_host_card": "denied",
+        "show_induction_checklist": "approved",
+        "show_programme_board": "denied",
+        "show_slot_picker": "approved",
+        "show_start_options": "denied"
+      },
+      "components": [
+        "slot_picker",
+        "induction_checklist"
+      ],
+      "forcedTool": "show_slot_picker",
+      "modelTools": [
+        "facts_lookup",
+        "show_slot_picker",
+        "show_induction_checklist"
+      ]
+    },
+    "book_induction/prepare": {
+      "approvals": {
+        "facts_lookup": "approved",
+        "list_induction_slots": "denied",
+        "prepare_booking": "denied",
+        "show_booking_confirm": "denied",
+        "show_evening_cover": "denied",
+        "show_events_card": "denied",
+        "show_facts_card": "denied",
+        "show_feedback_confirm": "denied",
+        "show_forum_card": "denied",
+        "show_handoff_card": "denied",
+        "show_host_card": "denied",
+        "show_induction_checklist": "denied",
+        "show_programme_board": "denied",
+        "show_slot_picker": "denied",
+        "show_start_options": "denied"
+      },
+      "components": [],
+      "forcedTool": null,
+      "modelTools": [
+        "facts_lookup"
+      ]
+    },
+    "book_induction/start": {
+      "approvals": {
+        "facts_lookup": "approved",
+        "list_induction_slots": "denied",
+        "prepare_booking": "denied",
+        "show_booking_confirm": "denied",
+        "show_evening_cover": "denied",
+        "show_events_card": "denied",
+        "show_facts_card": "denied",
+        "show_feedback_confirm": "denied",
+        "show_forum_card": "denied",
+        "show_handoff_card": "denied",
+        "show_host_card": "denied",
+        "show_induction_checklist": "denied",
+        "show_programme_board": "denied",
+        "show_slot_picker": "denied",
+        "show_start_options": "denied"
+      },
+      "components": [],
+      "forcedTool": null,
+      "modelTools": [
+        "facts_lookup"
+      ]
+    },
+    "feedback/ask": {
+      "approvals": {
+        "facts_lookup": "approved",
+        "list_induction_slots": "denied",
+        "prepare_booking": "denied",
+        "show_booking_confirm": "denied",
+        "show_evening_cover": "denied",
+        "show_events_card": "denied",
+        "show_facts_card": "denied",
+        "show_feedback_confirm": "denied",
+        "show_forum_card": "denied",
+        "show_handoff_card": "denied",
+        "show_host_card": "denied",
+        "show_induction_checklist": "denied",
+        "show_programme_board": "denied",
+        "show_slot_picker": "denied",
+        "show_start_options": "denied"
+      },
+      "components": [],
+      "forcedTool": null,
+      "modelTools": [
+        "facts_lookup"
+      ]
+    },
+    "feedback/confirm": {
+      "approvals": {
+        "facts_lookup": "approved",
+        "list_induction_slots": "denied",
+        "prepare_booking": "denied",
+        "show_booking_confirm": "denied",
+        "show_evening_cover": "denied",
+        "show_events_card": "denied",
+        "show_facts_card": "denied",
+        "show_feedback_confirm": "approved",
+        "show_forum_card": "denied",
+        "show_handoff_card": "denied",
+        "show_host_card": "denied",
+        "show_induction_checklist": "denied",
+        "show_programme_board": "denied",
+        "show_slot_picker": "denied",
+        "show_start_options": "denied"
+      },
+      "components": [
+        "feedback_confirm"
+      ],
+      "forcedTool": null,
+      "modelTools": [
+        "facts_lookup",
+        "show_feedback_confirm"
+      ]
+    },
+    "feedback/done": {
+      "approvals": {
+        "facts_lookup": "approved",
+        "list_induction_slots": "denied",
+        "prepare_booking": "denied",
+        "show_booking_confirm": "denied",
+        "show_evening_cover": "denied",
+        "show_events_card": "denied",
+        "show_facts_card": "denied",
+        "show_feedback_confirm": "denied",
+        "show_forum_card": "denied",
+        "show_handoff_card": "denied",
+        "show_host_card": "denied",
+        "show_induction_checklist": "denied",
+        "show_programme_board": "denied",
+        "show_slot_picker": "denied",
+        "show_start_options": "denied"
+      },
+      "components": [],
+      "forcedTool": null,
+      "modelTools": [
+        "facts_lookup"
+      ]
+    },
+    "feedback/dropped": {
+      "approvals": {
+        "facts_lookup": "approved",
+        "list_induction_slots": "denied",
+        "prepare_booking": "denied",
+        "show_booking_confirm": "denied",
+        "show_evening_cover": "denied",
+        "show_events_card": "denied",
+        "show_facts_card": "denied",
+        "show_feedback_confirm": "denied",
+        "show_forum_card": "denied",
+        "show_handoff_card": "denied",
+        "show_host_card": "denied",
+        "show_induction_checklist": "denied",
+        "show_programme_board": "denied",
+        "show_slot_picker": "denied",
+        "show_start_options": "denied"
+      },
+      "components": [],
+      "forcedTool": null,
+      "modelTools": [
+        "facts_lookup"
+      ]
+    },
+    "feedback/failed": {
+      "approvals": {
+        "facts_lookup": "approved",
+        "list_induction_slots": "denied",
+        "prepare_booking": "denied",
+        "show_booking_confirm": "denied",
+        "show_evening_cover": "denied",
+        "show_events_card": "denied",
+        "show_facts_card": "denied",
+        "show_feedback_confirm": "denied",
+        "show_forum_card": "denied",
+        "show_handoff_card": "denied",
+        "show_host_card": "denied",
+        "show_induction_checklist": "denied",
+        "show_programme_board": "denied",
+        "show_slot_picker": "denied",
+        "show_start_options": "denied"
+      },
+      "components": [],
+      "forcedTool": null,
+      "modelTools": [
+        "facts_lookup"
+      ]
+    },
+    "free": {
+      "approvals": {
+        "facts_lookup": "approved",
+        "list_induction_slots": "approved",
+        "prepare_booking": "denied",
+        "show_booking_confirm": "denied",
+        "show_evening_cover": "approved",
+        "show_events_card": "approved",
+        "show_facts_card": "approved",
+        "show_feedback_confirm": "denied",
+        "show_forum_card": "approved",
+        "show_handoff_card": "approved",
+        "show_host_card": "approved",
+        "show_induction_checklist": "approved",
+        "show_programme_board": "approved",
+        "show_slot_picker": "denied",
+        "show_start_options": "approved"
+      },
+      "components": [
+        "start_options",
+        "facts_card",
+        "handoff_card",
+        "host_card",
+        "evening_cover",
+        "induction_checklist",
+        "forum_card",
+        "events_card",
+        "programme_board"
+      ],
+      "forcedTool": null,
+      "modelTools": [
+        "list_induction_slots",
+        "facts_lookup",
+        "show_start_options",
+        "show_facts_card",
+        "show_handoff_card",
+        "show_host_card",
+        "show_evening_cover",
+        "show_induction_checklist",
+        "show_forum_card",
+        "show_events_card",
+        "show_programme_board"
+      ]
+    }
+  }
+}

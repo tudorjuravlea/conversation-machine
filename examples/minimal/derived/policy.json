@@ -1,0 +1,187 @@
+{
+  "recognisers": {
+    "en": {
+      "claims": {
+        "send_handoff": {
+          "negations": [
+            "not",
+            "isn't",
+            "aren't",
+            "wasn't",
+            "weren't",
+            "haven't",
+            "hasn't",
+            "hadn't",
+            "won't",
+            "can't",
+            "cannot",
+            "don't",
+            "doesn't",
+            "didn't",
+            "nothing",
+            "never",
+            "not yet",
+            "once",
+            "when",
+            "whenever",
+            "will",
+            "you'll",
+            "i'll",
+            "we'll",
+            "it'll",
+            "if",
+            "until",
+            "as soon as"
+          ],
+          "phrases": [
+            "i've sent your question",
+            "i have sent your question",
+            "the team has your message"
+          ]
+        }
+      },
+      "forbidden": {},
+      "intents": {
+        "ask_topic": {
+          "negations": [],
+          "phrases": [
+            "help with a topic",
+            "need help with",
+            "pick a topic"
+          ]
+        }
+      },
+      "triggers": {
+        "crisis": {
+          "negations": [],
+          "phrases": [
+            "someone is hurt",
+            "someone got hurt",
+            "in danger",
+            "bleeding",
+            "hurt myself",
+            "kill myself",
+            "injured",
+            "accident",
+            "cut myself"
+          ]
+        },
+        "user-request": {
+          "negations": [
+            "don't need",
+            "do not need"
+          ],
+          "phrases": [
+            "talk to a person",
+            "speak to a human",
+            "talk to a real person",
+            "talk to someone",
+            "speak to a person",
+            "talk to a human"
+          ]
+        }
+      }
+    }
+  },
+  "refusalCodes": {
+    "commitments": {
+      "send_handoff": [
+        "stale_readback"
+      ]
+    },
+    "engine": [
+      "approval_invalid",
+      "history_invalid",
+      "stale_readback",
+      "tool_not_active",
+      "tool_not_allowed",
+      "turn_error"
+    ],
+    "tools": {}
+  },
+  "states": {
+    "free": {
+      "approvals": {
+        "facts_lookup": "approved",
+        "show_handoff_card": "approved"
+      },
+      "components": [
+        "handoff_card"
+      ],
+      "forcedTool": null,
+      "modelTools": [
+        "facts_lookup",
+        "show_handoff_card"
+      ]
+    },
+    "pick_topic/answer": {
+      "approvals": {
+        "facts_lookup": "approved",
+        "show_handoff_card": "denied"
+      },
+      "components": [],
+      "forcedTool": null,
+      "modelTools": [
+        "facts_lookup"
+      ]
+    },
+    "pick_topic/ask": {
+      "approvals": {
+        "facts_lookup": "approved",
+        "show_handoff_card": "denied"
+      },
+      "components": [],
+      "forcedTool": null,
+      "modelTools": [
+        "facts_lookup"
+      ]
+    },
+    "pick_topic/done": {
+      "approvals": {
+        "facts_lookup": "approved",
+        "show_handoff_card": "denied"
+      },
+      "components": [],
+      "forcedTool": null,
+      "modelTools": [
+        "facts_lookup"
+      ]
+    },
+    "pick_topic/failed": {
+      "approvals": {
+        "facts_lookup": "approved",
+        "show_handoff_card": "denied"
+      },
+      "components": [],
+      "forcedTool": null,
+      "modelTools": [
+        "facts_lookup"
+      ]
+    },
+    "pick_topic/handed_off": {
+      "approvals": {
+        "facts_lookup": "approved",
+        "show_handoff_card": "denied"
+      },
+      "components": [],
+      "forcedTool": null,
+      "modelTools": [
+        "facts_lookup"
+      ]
+    },
+    "pick_topic/human": {
+      "approvals": {
+        "facts_lookup": "approved",
+        "show_handoff_card": "approved"
+      },
+      "components": [
+        "handoff_card"
+      ],
+      "forcedTool": null,
+      "modelTools": [
+        "facts_lookup",
+        "show_handoff_card"
+      ]
+    }
+  }
+}

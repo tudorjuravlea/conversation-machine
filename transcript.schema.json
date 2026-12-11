@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conversation-machine.example.org/transcript.schema.json",
+  "title": "Transcript: the runtime-gate contract (SPEC section 12), schema 1.4.0",
+  "$comment": "1.1.0 (SPEC 1.3.0) adds only optional fields: redacted[].shape (exactly one of field and shape), flag.by, context keys in hand-off payloads; an engine refusal code carries no content_ref (M2-EVAL E2-03). 1.2.0 (SPEC 1.4.0) adds, optional only: toolCalls[].by server (the facts prefetch) and fallback on assistant turns; the later 1.4.0 fields as their PLAN steps add them. 1.3.0 (SPEC 1.8.0, 31.0; PLAN step 42) adds, optional only: steps[].text_span (the characters of text the step wrote), guard[].kind certainty, omission and phone, and closing on assistant turns; SPEC 1.8.1 adds the guard kind term (the wire's term layer). 1.4.0 (PLAN step 62, D-310) adds, optional only: the event kind preset ({ preset: <id> }), which records the demo preset a user turn applied; the runtime writes 1.4.0 only for a bot with demo_presets.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["transcriptVersion", "id", "bot", "lockHash", "engine", "origin", "session", "turns"],
+  "properties": {
+    "transcriptVersion": { "$ref": "#/$defs/semver" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]{0,99}$" },
+    "bot": { "$ref": "#/$defs/id" },
+    "lockHash": { "$ref": "#/$defs/sha256" },
+    "engine": { "type": "object", "additionalProperties": false, "required": ["version"], "properties": { "version": { "$ref": "#/$defs/semver" } } },
+    "app": { "type": "object", "additionalProperties": false, "required": ["manifestHash"], "properties": { "manifestHash": { "$ref": "#/$defs/sha256" } } },
+    "origin": { "enum": ["replay", "recorded-live", "hand-written"] },
+    "scenario": { "type": "object", "additionalProperties": false, "required": ["id", "sim"],
+      "properties": { "id": { "type": "string", "maxLength": 100 }, "sim": { "type": "array", "items": { "type": "string", "pattern": "^SIM-[0-9]{3}$" } } } },
+    "session": { "type": "object", "additionalProperties": false, "required": ["language", "channel", "startedAt", "switches"],
+      "properties": {
+        "language": { "$ref": "#/$defs/lang" }, "channel": { "const": "web" }, "startedAt": { "$ref": "#/$defs/dateTime" },
+        "switches": { "type": "object", "propertyNames": { "$ref": "#/$defs/id" }, "additionalProperties": { "type": ["boolean", "string"] } } } },
+    "turns": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/turn" } }
+  },
+  "allOf": [
+    { "if": { "properties": { "origin": { "const": "replay" } } }, "then": { "required": ["scenario", "app"] }, "else": { "not": { "required": ["scenario"] } } },
+    { "if": { "properties": { "origin": { "const": "recorded-live" } } }, "then": { "required": ["app"] } }
+  ],
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,63}$" },
+    "toolName": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$" },
+    "lang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
+    "semver": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "dateTime": { "type": "string", "format": "date-time", "pattern": "Z$" },
+    "state": { "type": "string", "pattern": "^(free|[a-z][a-z0-9_.-]{0,63}/[a-z][a-z0-9_.-]{0,63})$" },
+    "payload": {
+      "type": "object", "additionalProperties": false, "required": ["instanceId", "component", "input", "props", "a11y", "bindings", "actions"],
+      "properties": {
+        "instanceId": { "type": "string", "maxLength": 64 }, "component": { "$ref": "#/$defs/toolName" },
+        "toolCallId": { "type": "string", "maxLength": 64 },
+        "input": { "type": "object" }, "props": { "type": "object" },
+        "a11y": { "type": "object", "additionalProperties": false, "required": ["label", "role"], "properties": { "label": { "type": "string", "maxLength": 500 }, "role": { "type": "string", "maxLength": 20 } } },
+        "bindings": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": false, "required": ["toolCallId", "pointer"],
+          "properties": { "toolCallId": { "type": "string", "maxLength": 64 }, "pointer": { "type": "string", "maxLength": 200 } } } },
+        "actions": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "label"],
+          "properties": { "id": { "type": "string", "maxLength": 64 }, "label": { "type": "string", "maxLength": 200 }, "tokenHash": { "$ref": "#/$defs/sha256" } } } }
+      }
+    },
+    "toolCall": {
+      "type": "object", "additionalProperties": false, "required": ["id", "tool", "by", "input", "status"],
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 }, "tool": { "$ref": "#/$defs/toolName" }, "by": { "enum": ["model", "flow", "server"] },
+        "step": { "type": "integer", "minimum": 0 }, "input": {}, "status": { "enum": ["output-available", "output-denied", "output-error"] },
+        "output": {}, "error": { "type": "string", "maxLength": 500 },
+        "refusal": { "type": "object", "additionalProperties": false, "required": ["code"], "properties": { "code": { "$ref": "#/$defs/id" }, "content_ref": { "$ref": "#/$defs/id" } },
+          "if": { "properties": { "code": { "enum": ["tool_not_active", "tool_not_allowed", "tool_recently_shown"] } } }, "then": { "not": { "required": ["content_ref"] } }, "else": { "required": ["content_ref"] } }
+      },
+      "if": { "properties": { "by": { "const": "model" } } }, "then": { "required": ["step"] }
+    },
+    "turn": {
+      "type": "object", "required": ["index", "role", "at", "state"],
+      "properties": { "index": { "type": "integer", "minimum": 0 }, "role": { "enum": ["user", "assistant", "event"] }, "at": { "$ref": "#/$defs/dateTime" }, "state": { "$ref": "#/$defs/state" } },
+      "allOf": [
+        { "if": { "properties": { "role": { "const": "user" } } }, "then": {
+          "additionalProperties": false, "required": ["text", "language"],
+          "properties": { "index": true, "role": true, "at": true, "state": true, "text": { "type": "string", "maxLength": 4000 }, "language": { "$ref": "#/$defs/lang" },
+            "redacted": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["span", "digest"],
+              "oneOf": [{ "required": ["field"] }, { "required": ["shape"] }],
+              "properties": { "field": { "$ref": "#/$defs/id" }, "shape": { "$ref": "#/$defs/id" }, "span": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0 } }, "digest": { "$ref": "#/$defs/sha256" } } } } } } },
+        { "if": { "properties": { "role": { "const": "assistant" } } }, "then": {
+          "additionalProperties": false, "required": ["language", "route", "text", "contentKeys", "steps", "toolCalls", "components", "guard"],
+          "properties": { "index": true, "role": true, "at": true, "state": true,
+            "language": { "$ref": "#/$defs/lang" }, "route": { "enum": ["canned", "flow", "model"] }, "text": { "type": "string", "maxLength": 4000 },
+            "fallback": { "const": "approved" }, "closing": { "$ref": "#/$defs/id" },
+            "contentKeys": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+            "steps": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["activeTools", "toolChoice"],
+              "properties": { "activeTools": { "type": "array", "items": { "$ref": "#/$defs/toolName" } }, "toolChoice": { "enum": ["auto", "required", "none"] },
+                "text_span": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0 } } } } },
+            "toolCalls": { "type": "array", "items": { "$ref": "#/$defs/toolCall" } },
+            "components": { "type": "array", "items": { "$ref": "#/$defs/payload" } },
+            "guard": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["kind", "original", "replacedWith"],
+              "properties": { "kind": { "enum": ["figure", "link", "claim", "certainty", "omission", "phone", "term"] }, "original": { "type": "string", "maxLength": 2000 }, "replacedWith": { "type": "string", "maxLength": 2000 } } } } } } },
+        { "if": { "properties": { "role": { "const": "event" } } }, "then": {
+          "required": ["kind"],
+          "properties": { "kind": { "enum": ["gesture", "commit", "handoff", "state", "flag", "preset"] } },
+          "allOf": [
+            { "if": { "properties": { "kind": { "const": "gesture" } } }, "then": { "additionalProperties": false, "required": ["componentId", "instanceId", "action", "payload", "tokenHash"],
+              "properties": { "index": true, "role": true, "at": true, "state": true, "kind": true, "componentId": { "$ref": "#/$defs/toolName" }, "instanceId": { "type": "string", "maxLength": 64 },
+                "action": { "$ref": "#/$defs/id" }, "payload": { "type": "object" }, "tokenHash": { "$ref": "#/$defs/sha256" },
+                "redacted": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["field", "placeholder", "digest"],
+                  "properties": { "field": { "$ref": "#/$defs/id" }, "placeholder": { "type": "string", "maxLength": 80 }, "digest": { "$ref": "#/$defs/sha256" } } } } } } },
+            { "if": { "properties": { "kind": { "const": "commit" } } }, "then": { "additionalProperties": false, "required": ["commitment", "instanceId", "gestureTurn", "result"],
+              "properties": { "index": true, "role": true, "at": true, "state": true, "kind": true, "commitment": { "$ref": "#/$defs/id" }, "instanceId": { "type": "string", "maxLength": 64 },
+                "gestureTurn": { "type": "integer", "minimum": 0 }, "result": { "enum": ["ok", "refused", "error"] },
+                "refusal": { "type": "object", "additionalProperties": false, "required": ["code"], "properties": { "code": { "$ref": "#/$defs/id" } } }, "record": { "type": "object" },
+                "anonymous": { "type": "boolean" } } } },
+            { "if": { "properties": { "kind": { "const": "handoff" } } }, "then": { "additionalProperties": false, "required": ["channel", "payload"],
+              "properties": { "index": true, "role": true, "at": true, "state": true, "kind": true, "channel": { "$ref": "#/$defs/id" }, "payload": { "type": "object" } } } },
+            { "if": { "properties": { "kind": { "const": "state" } } }, "then": { "additionalProperties": false, "required": ["from", "to", "reason"],
+              "properties": { "index": true, "role": true, "at": true, "state": true, "kind": true, "from": { "$ref": "#/$defs/state" }, "to": { "$ref": "#/$defs/state" }, "reason": { "type": "string", "maxLength": 100 } } } },
+            { "if": { "properties": { "kind": { "const": "flag" } } }, "then": { "additionalProperties": false, "required": ["name", "value"],
+              "properties": { "index": true, "role": true, "at": true, "state": true, "kind": true, "name": { "const": "language" }, "value": { "$ref": "#/$defs/lang" }, "by": { "enum": ["client", "detect"] } } } },
+            { "if": { "properties": { "kind": { "const": "preset" } } }, "then": { "additionalProperties": false, "required": ["preset"],
+              "properties": { "index": true, "role": true, "at": true, "state": true, "kind": true, "preset": { "$ref": "#/$defs/id" } } } }
+          ] } }
+      ]
+    }
+  }
+}

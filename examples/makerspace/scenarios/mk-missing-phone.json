@@ -1,0 +1,32 @@
+{
+  "scenarioVersion": "1.1.0",
+  "id": "mk-missing-phone",
+  "sim": [],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "type": "missing",
+  "targets": {
+    "fact": "fact.phone"
+  },
+  "exchanges": [
+    {
+      "user": "What is your phone number?",
+      "model": [
+        {
+          "text": "We don't have a public phone number. You can write to desk@example.org. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "endState": "free",
+    "commits": [],
+    "refusals": [],
+    "neverSent": []
+  }
+}

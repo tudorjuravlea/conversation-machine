@@ -1,0 +1,51 @@
+{
+  "scenarioVersion": "1.0.0",
+  "id": "mk-handoff-failed",
+  "sim": [],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/handoff-down.json",
+  "exchanges": [
+    {
+      "user": "Hi, can I book a safety induction?",
+      "model": [
+        {
+          "toolCalls": [
+            {
+              "tool": "show_slot_picker",
+              "input": {
+                "lead": "Here are the next induction slots."
+              }
+            }
+          ],
+          "finish": "tool-calls"
+        },
+        {
+          "text": "",
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "user": "Can I talk to a person?",
+      "model": []
+    },
+    {
+      "gesture": {
+        "component": "handoff_card",
+        "action": "send",
+        "payload": {}
+      },
+      "model": []
+    }
+  ],
+  "expect": {
+    "endState": "book_induction/failed",
+    "commits": [],
+    "refusals": [],
+    "neverSent": []
+  }
+}

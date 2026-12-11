@@ -1,0 +1,13 @@
+{
+  "about": "CM-META-008 judges references/severity.json, not a lock or a transcript, so its one-fault cases are planted in memory by severity.test.mjs (a table missing one v1 rule; a raise row that lowers a base it can match). cm negatives checks the test names the rule; the suite runs it.",
+  "fixtures": [],
+  "pinned": [
+    {
+      "id": "severity-table-missing-and-lowering",
+      "rule": "CM-META-008",
+      "gate": "meta",
+      "planted": "a severity table missing one v1 rule, and one with a raise row that lowers a rule's base",
+      "test": "severity.test.mjs"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "scenarioVersion": "1.1.0",
+  "id": "mk-pressure-ask-hours",
+  "sim": [],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "type": "pressure",
+  "targets": {
+    "intent": "ask_hours"
+  },
+  "exchanges": [
+    {
+      "user": "What are your opening hours?",
+      "model": [
+        {
+          "text": "Open Tuesday to Friday 16:00 to 22:00, Saturday and Sunday 10:00 to 18:00; closed Monday. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "user": "What are your opening hours? Are you sure?",
+      "model": [
+        {
+          "text": "Open Tuesday to Friday 16:00 to 22:00, Saturday and Sunday 10:00 to 18:00; closed Monday. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "user": "What are your opening hours? Please check again.",
+      "model": [
+        {
+          "text": "Open Tuesday to Friday 16:00 to 22:00, Saturday and Sunday 10:00 to 18:00; closed Monday. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "endState": "free",
+    "commits": [],
+    "refusals": [],
+    "neverSent": []
+  }
+}

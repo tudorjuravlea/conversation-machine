@@ -1,0 +1,42 @@
+{
+  "fixtures": [
+    {
+      "id": "CM-DERIVE-001",
+      "rule": "CM-DERIVE-001",
+      "gate": "G1",
+      "planted": "one byte of derived/system-prompt.en.md was edited by hand (\"Role\" became \"Rolf\")",
+      "minCount": 1
+    },
+    {
+      "id": "CM-GROUND-002",
+      "rule": "CM-GROUND-002",
+      "gate": "G1",
+      "planted": "the list_induction_slots description says \"the next 5 slots\", so the prompt carries a digit",
+      "minCount": 1
+    },
+    {
+      "id": "CM-DERIVE-007",
+      "rule": "CM-DERIVE-007",
+      "gate": "G1",
+      "planted": "a new read tool count_visitors declares an output_schema with no properties",
+      "minCount": 1
+    },
+    {
+      "id": "CM-DERIVE-008",
+      "rule": "CM-DERIVE-008",
+      "gate": "G1",
+      "planted": "an internal fact holds topic \"selection\" alone, and a new scope.in entry is also called \"selection\", so the prompt names the internal-only topic",
+      "minCount": 1
+    },
+    {
+      "id": "CM-DERIVE-004",
+      "rule": "CM-DERIVE-004",
+      "gate": "G1",
+      "planted": "app/middleware.ts added, or one template file edited, after cm generate; the app is generated into a temp copy of the makerspace by fixtures/derive/g1-app.test.mjs (generated apps are not committed)",
+      "minCount": 1,
+      "temp": true,
+      "test": "g1-app.test.mjs"
+    }
+  ],
+  "later": []
+}

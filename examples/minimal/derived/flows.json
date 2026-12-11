@@ -1,0 +1,146 @@
+{
+  "flows": [
+    {
+      "entry_intents": [
+        "ask_topic"
+      ],
+      "id": "pick_topic",
+      "nodes": [
+        {
+          "content_ref": "ask.topic",
+          "derived": {
+            "allowedTools": [
+              "facts_lookup"
+            ],
+            "forcedTool": null,
+            "ladder": {
+              "coach_from": 2,
+              "id": "ladder.default",
+              "max": 2,
+              "no_input": [
+                "repair.ni1",
+                "repair.ni2"
+              ],
+              "no_match": [
+                "repair.nm1",
+                "repair.nm2"
+              ],
+              "on_exhausted": {
+                "to": "pick_topic/human"
+              },
+              "reset_on_match": true
+            },
+            "state": "pick_topic/ask"
+          },
+          "human": "pick_topic/human",
+          "id": "ask",
+          "kind": "ask",
+          "next": {
+            "default": "answer"
+          },
+          "repair": "ladder.default",
+          "slot": "topic"
+        },
+        {
+          "content_ref": "answer.topic",
+          "derived": {
+            "allowedTools": [
+              "facts_lookup"
+            ],
+            "forcedTool": null,
+            "ladder": null,
+            "state": "pick_topic/answer"
+          },
+          "id": "answer",
+          "kind": "say",
+          "next": {
+            "default": "done"
+          }
+        },
+        {
+          "content_ref": "closing.done",
+          "derived": {
+            "allowedTools": [
+              "facts_lookup"
+            ],
+            "forcedTool": null,
+            "ladder": null,
+            "state": "pick_topic/done"
+          },
+          "id": "done",
+          "kind": "end",
+          "outcome": "goal"
+        },
+        {
+          "component": "handoff_card",
+          "content_ref": "handoff.offer",
+          "derived": {
+            "allowedTools": [
+              "facts_lookup",
+              "show_handoff_card"
+            ],
+            "forcedTool": null,
+            "ladder": null,
+            "state": "pick_topic/human"
+          },
+          "id": "human",
+          "kind": "handoff",
+          "next": {
+            "default": "handed_off",
+            "on": [
+              {
+                "to": "failed",
+                "when": {
+                  "event": "commit:error"
+                }
+              },
+              {
+                "to": "ask",
+                "when": {
+                  "event": "action:dismiss"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "content_ref": "handoff.done",
+          "derived": {
+            "allowedTools": [
+              "facts_lookup"
+            ],
+            "forcedTool": null,
+            "ladder": null,
+            "state": "pick_topic/handed_off"
+          },
+          "id": "handed_off",
+          "kind": "end",
+          "outcome": "handoff"
+        },
+        {
+          "content_ref": "handoff.failed",
+          "derived": {
+            "allowedTools": [
+              "facts_lookup"
+            ],
+            "forcedTool": null,
+            "ladder": null,
+            "state": "pick_topic/failed"
+          },
+          "id": "failed",
+          "kind": "end",
+          "outcome": "exit"
+        }
+      ],
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      },
+      "start": "ask",
+      "title": "Pick a topic"
+    }
+  ]
+}

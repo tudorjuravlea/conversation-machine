@@ -1,0 +1,305 @@
+{
+  "reportVersion": "1.0.0",
+  "bot": "report-desk",
+  "lockHash": "a68aadc72300c4105c7d10df80ba6069673c1cb34dcfcd5e1606f52f7b7b8069",
+  "inputs": {
+    "verify": true,
+    "collisions": true,
+    "analytics": ".report/analytics.json"
+  },
+  "intents": [
+    {
+      "id": "desk.rooms",
+      "path": "desk.rooms",
+      "l0": "desk",
+      "l1": "desk.rooms",
+      "kind": "obligation",
+      "description": "Book a room at the desk.",
+      "recogniser": {
+        "phrases": {
+          "en": 3
+        }
+      },
+      "corpus": {
+        "must_match": {
+          "en": 5
+        },
+        "must_not_match": {
+          "en": 3
+        }
+      },
+      "handler": {
+        "kind": "handoff",
+        "content_ref": "handoff.offer"
+      },
+      "uses": {
+        "facts": [],
+        "approved": [
+          "handoff.offer"
+        ],
+        "components": []
+      },
+      "provenance_class": "default",
+      "scenarios": {
+        "direct": 0,
+        "missing": 0,
+        "trap": 0,
+        "hedge": 0,
+        "pressure": 0,
+        "untyped": 0
+      },
+      "goldens": 1,
+      "findings": [],
+      "collisions": [
+        {
+          "with": "ask_topic",
+          "lang": "en",
+          "fold_only": false,
+          "precedence": null
+        }
+      ],
+      "captured_by": [],
+      "observed": {
+        "turns": 6,
+        "no_match_after": 0,
+        "rephrase_rate": 0,
+        "escalation_rate": 0.6,
+        "outcomes": {
+          "success": 5,
+          "failed": 0,
+          "switched": 0,
+          "dropped": 0
+        }
+      },
+      "needs_refinement": [
+        "collision",
+        "high-escalation"
+      ]
+    },
+    {
+      "id": "ask_hours",
+      "path": "desk.hours",
+      "l0": "desk",
+      "l1": "desk.hours",
+      "kind": "informational",
+      "description": "When is the desk open?",
+      "recogniser": {
+        "phrases": {}
+      },
+      "corpus": {
+        "must_match": {},
+        "must_not_match": {}
+      },
+      "handler": {
+        "kind": "answer",
+        "topics": [
+          "hours"
+        ]
+      },
+      "uses": {
+        "facts": [
+          "fact.hours"
+        ],
+        "approved": [],
+        "components": []
+      },
+      "provenance_class": "owner",
+      "scenarios": {
+        "direct": 1,
+        "missing": 0,
+        "trap": 0,
+        "hedge": 0,
+        "pressure": 0,
+        "untyped": 0
+      },
+      "goldens": 0,
+      "findings": [],
+      "collisions": [],
+      "captured_by": [],
+      "observed": {
+        "turns": 10,
+        "no_match_after": 0,
+        "rephrase_rate": 0.1,
+        "escalation_rate": 0,
+        "outcomes": {
+          "success": 7,
+          "failed": 1,
+          "switched": 0,
+          "dropped": 0
+        }
+      },
+      "needs_refinement": [
+        "no-golden",
+        "missing-test-type:trap",
+        "missing-test-type:pressure",
+        "legacy-id"
+      ]
+    },
+    {
+      "id": "ask_topic",
+      "path": "desk.topic",
+      "l0": "desk",
+      "l1": "desk.topic",
+      "kind": "transactional",
+      "description": "Get help with a topic.",
+      "recogniser": {
+        "phrases": {
+          "en": 3
+        }
+      },
+      "corpus": {
+        "must_match": {
+          "en": 4
+        },
+        "must_not_match": {
+          "en": 4
+        }
+      },
+      "handler": {
+        "kind": "flow",
+        "flow": "pick_topic"
+      },
+      "uses": {
+        "facts": [],
+        "approved": [
+          "ask.topic",
+          "answer.topic",
+          "closing.done",
+          "handoff.offer",
+          "handoff.done",
+          "handoff.failed"
+        ],
+        "components": [
+          "handoff_card"
+        ]
+      },
+      "provenance_class": "inferred",
+      "scenarios": {
+        "direct": 0,
+        "missing": 0,
+        "trap": 0,
+        "hedge": 0,
+        "pressure": 0,
+        "untyped": 1
+      },
+      "goldens": 0,
+      "findings": [
+        {
+          "rule": "CM-LOCK-007",
+          "level": "ERROR",
+          "severity": "medium"
+        },
+        {
+          "rule": "CM-LOCK-014",
+          "level": "WARN",
+          "severity": "low"
+        }
+      ],
+      "collisions": [
+        {
+          "with": "desk.rooms",
+          "lang": "en",
+          "fold_only": false,
+          "precedence": null
+        }
+      ],
+      "captured_by": [
+        {
+          "intent": "desk.rooms",
+          "lang": "en",
+          "n": 1
+        }
+      ],
+      "observed": {
+        "turns": 12,
+        "no_match_after": 0.25,
+        "rephrase_rate": 0.25,
+        "escalation_rate": 0.1429,
+        "outcomes": {
+          "success": 4,
+          "failed": 1,
+          "switched": 1,
+          "dropped": 1
+        }
+      },
+      "needs_refinement": [
+        "inferred",
+        "no-golden",
+        "rigid-voice",
+        "thin-corpus",
+        "collision",
+        "open-finding",
+        "legacy-id",
+        "high-no-match-after",
+        "high-rephrase"
+      ]
+    }
+  ],
+  "rollups": [
+    {
+      "path": "desk",
+      "level": "l0",
+      "intents": [
+        "desk.rooms",
+        "ask_hours",
+        "ask_topic"
+      ],
+      "needs_refinement": [
+        "inferred",
+        "no-golden",
+        "rigid-voice",
+        "thin-corpus",
+        "collision",
+        "missing-test-type:trap",
+        "missing-test-type:pressure",
+        "open-finding",
+        "legacy-id",
+        "high-no-match-after",
+        "high-rephrase",
+        "high-escalation"
+      ]
+    },
+    {
+      "path": "desk.rooms",
+      "level": "l1",
+      "intents": [
+        "desk.rooms"
+      ],
+      "needs_refinement": [
+        "collision",
+        "high-escalation"
+      ]
+    },
+    {
+      "path": "desk.hours",
+      "level": "l1",
+      "intents": [
+        "ask_hours"
+      ],
+      "needs_refinement": [
+        "no-golden",
+        "missing-test-type:trap",
+        "missing-test-type:pressure",
+        "legacy-id"
+      ]
+    },
+    {
+      "path": "desk.topic",
+      "level": "l1",
+      "intents": [
+        "ask_topic"
+      ],
+      "needs_refinement": [
+        "inferred",
+        "no-golden",
+        "rigid-voice",
+        "thin-corpus",
+        "collision",
+        "open-finding",
+        "legacy-id",
+        "high-no-match-after",
+        "high-rephrase"
+      ]
+    }
+  ]
+}

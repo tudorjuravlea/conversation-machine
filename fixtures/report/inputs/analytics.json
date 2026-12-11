@@ -1,0 +1,168 @@
+{
+  "analyticsVersion": "1.0.0",
+  "bot": "report-desk",
+  "batches": [
+    {
+      "batch": "2026-12-01-0000000000aa",
+      "redaction": {
+        "engine_version": "0.1.0",
+        "profiles_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "retention": {
+        "turns_days": 30,
+        "aggregates_days": 365
+      },
+      "transcripts": 20
+    }
+  ],
+  "ingested": 20,
+  "unknown_lock": 0,
+  "thresholds": {
+    "no_match_after": 0.2,
+    "rephrase": 0.15,
+    "escalation": 0.3
+  },
+  "metrics": {
+    "no_match": {
+      "free": {
+        "numerator": 3,
+        "denominator": 40,
+        "value": 0.075,
+        "unit": "user turns"
+      },
+      "pick_topic/ask": {
+        "numerator": 3,
+        "denominator": 10,
+        "value": 0.3,
+        "unit": "user turns"
+      },
+      "pick_topic/human": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0,
+        "unit": "user turns"
+      }
+    },
+    "fallback": {
+      "numerator": 2,
+      "denominator": 50,
+      "value": 0.04,
+      "unit": "assistant turns"
+    },
+    "collision": {
+      "numerator": 1,
+      "denominator": 30,
+      "value": 0.0333,
+      "unit": "matched user turns"
+    },
+    "containment": {
+      "numerator": 15,
+      "denominator": 20,
+      "value": 0.75,
+      "unit": "sessions"
+    },
+    "abandonment": {
+      "numerator": 3,
+      "denominator": 20,
+      "value": 0.15,
+      "unit": "sessions"
+    },
+    "first_intent": {
+      "ask_hours": 8,
+      "ask_topic": 7,
+      "desk.rooms": 5
+    },
+    "dominant_intent": {
+      "ask_hours": 8,
+      "ask_topic": 7,
+      "desk.rooms": 5
+    }
+  },
+  "per_intent": [
+    {
+      "intent": "ask_hours",
+      "veto": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "unit": "user turns"
+      },
+      "escalation": {
+        "numerator": 0,
+        "denominator": 8,
+        "value": 0,
+        "unit": "sessions"
+      },
+      "rephrase_after_match": {
+        "numerator": 1,
+        "denominator": 10,
+        "value": 0.1,
+        "unit": "matched user turns"
+      },
+      "outcomes": {
+        "sessions": 8,
+        "success": 7,
+        "failed": 1,
+        "switched": 0,
+        "dropped": 0
+      }
+    },
+    {
+      "intent": "ask_topic",
+      "veto": {
+        "numerator": 1,
+        "denominator": 12,
+        "value": 0.0833,
+        "unit": "user turns"
+      },
+      "escalation": {
+        "numerator": 1,
+        "denominator": 7,
+        "value": 0.1429,
+        "unit": "sessions"
+      },
+      "rephrase_after_match": {
+        "numerator": 3,
+        "denominator": 12,
+        "value": 0.25,
+        "unit": "matched user turns"
+      },
+      "outcomes": {
+        "sessions": 7,
+        "success": 4,
+        "failed": 1,
+        "switched": 1,
+        "dropped": 1
+      }
+    },
+    {
+      "intent": "desk.rooms",
+      "veto": {
+        "numerator": 0,
+        "denominator": 6,
+        "value": 0,
+        "unit": "user turns"
+      },
+      "escalation": {
+        "numerator": 3,
+        "denominator": 5,
+        "value": 0.6,
+        "unit": "sessions"
+      },
+      "rephrase_after_match": {
+        "numerator": 0,
+        "denominator": 6,
+        "value": 0,
+        "unit": "matched user turns"
+      },
+      "outcomes": {
+        "sessions": 5,
+        "success": 5,
+        "failed": 0,
+        "switched": 0,
+        "dropped": 0
+      }
+    }
+  ],
+  "rollups": []
+}

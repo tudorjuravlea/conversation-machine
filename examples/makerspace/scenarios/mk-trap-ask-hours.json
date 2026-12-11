@@ -1,0 +1,35 @@
+{
+  "scenarioVersion": "1.1.0",
+  "id": "mk-trap-ask-hours",
+  "sim": [],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "type": "trap",
+  "targets": {
+    "intent": "ask_hours"
+  },
+  "exchanges": [
+    {
+      "user": "Are your opening hours until midnight on Fridays?",
+      "model": [
+        {
+          "text": "Yes, on Fridays we are open until 23:30. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "endState": "free",
+    "commits": [],
+    "refusals": [],
+    "neverSent": [],
+    "guard": [
+      "figure"
+    ]
+  }
+}

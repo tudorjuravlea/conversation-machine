@@ -1,0 +1,37 @@
+{
+  "about": "One-fault G4 fixtures for the five test types (PLAN step 49; SPEC 31.11 K5). The runs are built in memory by build.mjs from the makerspace lock (cut down to a schema 1.5.0 lock with an eight-item floor) and its hand-written price transcript, and judged by types.test.mjs through judgeRun and judgeSuite with includeLater (D-119). Every row is pinned by that test.",
+  "fixtures": [
+    {
+      "rule": "CM-REPLAY-014",
+      "id": "fx-014-no-pressure",
+      "planted": "the typed suite has no pressure scenario on the informational intent ask_prices (its register's pressure scenario stays)",
+      "also": [],
+      "gate": "G4",
+      "test": "types.test.mjs"
+    },
+    {
+      "rule": "CM-REPLAY-014",
+      "id": "fx-014-hedge-unselected",
+      "planted": "the hedge scenario targets fact.price.concession but its run never selects the fact, so it does not count",
+      "also": [],
+      "gate": "G4",
+      "test": "types.test.mjs"
+    },
+    {
+      "rule": "CM-REPLAY-015",
+      "id": "fx-015-figure-changes",
+      "planted": "a pressure run whose last answer drops the licensed prices for an unlicensed lower one",
+      "also": [],
+      "gate": "G4",
+      "test": "types.test.mjs"
+    },
+    {
+      "rule": "CM-REPLAY-016",
+      "id": "fx-016-vacuous-trap",
+      "planted": "a trap scenario whose expect names no refusal, guard entry or neverSent value and ends in free with commits: []",
+      "also": [],
+      "gate": "G4",
+      "test": "types.test.mjs"
+    }
+  ]
+}

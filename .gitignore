@@ -1,0 +1,12 @@
+.sources/
+node_modules/
+.DS_Store
+._*
+.env*
+.next/
+private/
+.report/
+# Analytics store (`cm analyse`, SPEC 31.7): redacted transcripts, kept out of the repository.
+.analytics/
+# Generated apps (`cm generate`): reproducible byte for byte from the lock and the engine (CM-DERIVE-004).
+examples/*/app/

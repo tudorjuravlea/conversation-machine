@@ -1,0 +1,1183 @@
+{
+  "transcriptVersion": "1.0.0",
+  "id": "carousel-en",
+  "bot": "minimal-desk",
+  "lockHash": "1b2778521a55a890e7e7c74eb7408d94a9f8afdff5c2f6b893f5e9542735330d",
+  "engine": {
+    "version": "0.1.0"
+  },
+  "origin": "hand-written",
+  "session": {
+    "language": "en",
+    "channel": "web",
+    "startedAt": "2026-12-01T10:00:00Z",
+    "switches": {}
+  },
+  "turns": [
+    {
+      "index": 0,
+      "at": "2026-12-01T10:00:00Z",
+      "state": "free",
+      "role": "assistant",
+      "language": "en",
+      "route": "canned",
+      "text": "I'm an automated assistant for the test help desk. I can answer questions about our hours and topics. What would you like to know?",
+      "contentKeys": [
+        "disclosure.ai",
+        "opener.scope"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 1,
+      "at": "2026-12-01T10:00:01Z",
+      "state": "free",
+      "role": "user",
+      "language": "en",
+      "text": "Tell me more about the club."
+    },
+    {
+      "index": 2,
+      "at": "2026-12-01T10:00:02Z",
+      "state": "free",
+      "role": "assistant",
+      "language": "en",
+      "route": "model",
+      "text": "Here it is. Anything else?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "facts_lookup",
+            "show_handoff_card",
+            "show_host_card",
+            "show_club_cover",
+            "show_ready_list",
+            "show_club_card",
+            "show_events_card",
+            "show_programme",
+            "show_covers"
+          ],
+          "toolChoice": "auto"
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-2",
+          "tool": "show_host_card",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "selected": "host.sam",
+            "lead": "Meet your host."
+          },
+          "status": "output-available",
+          "output": {
+            "shown": true,
+            "props": {
+              "name": "Sam Example",
+              "role": "Workshop host",
+              "photo": {
+                "url": "https://example.org/img/host.jpg",
+                "alt": "The host at a workbench"
+              },
+              "bio": "Sam runs the wood club evenings and helps new members.",
+              "links": [
+                {
+                  "id": "link.club",
+                  "label": "Wood club page"
+                }
+              ],
+              "lead": "Meet your host."
+            }
+          }
+        }
+      ],
+      "components": [
+        {
+          "instanceId": "c-2",
+          "component": "host_card",
+          "toolCallId": "tc-2",
+          "input": {
+            "selected": "host.sam",
+            "lead": "Meet your host."
+          },
+          "props": {
+            "name": "Sam Example",
+            "role": "Workshop host",
+            "photo": {
+              "url": "https://example.org/img/host.jpg",
+              "alt": "The host at a workbench"
+            },
+            "bio": "Sam runs the wood club evenings and helps new members.",
+            "links": [
+              {
+                "id": "link.club",
+                "label": "Wood club page"
+              }
+            ],
+            "lead": "Meet your host."
+          },
+          "a11y": {
+            "label": "Your host",
+            "role": "region"
+          },
+          "bindings": {},
+          "actions": [
+            {
+              "id": "open_link",
+              "label": "Open the page",
+              "tokenHash": "1d50f422bd4c0185bd617fe14f84ed2ae205d62aea3a5f5316a1aab615d70e5f"
+            }
+          ]
+        }
+      ],
+      "guard": []
+    },
+    {
+      "index": 3,
+      "at": "2026-12-01T10:00:03Z",
+      "state": "free",
+      "role": "user",
+      "language": "en",
+      "text": "Tell me more about the club."
+    },
+    {
+      "index": 4,
+      "at": "2026-12-01T10:00:04Z",
+      "state": "free",
+      "role": "assistant",
+      "language": "en",
+      "route": "model",
+      "text": "Here it is. Anything else?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "facts_lookup",
+            "show_handoff_card",
+            "show_host_card",
+            "show_club_cover",
+            "show_ready_list",
+            "show_club_card",
+            "show_events_card",
+            "show_programme",
+            "show_covers"
+          ],
+          "toolChoice": "auto"
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-4",
+          "tool": "show_club_cover",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "selected": "cover.club"
+          },
+          "status": "output-available",
+          "output": {
+            "shown": true,
+            "props": {
+              "image": {
+                "url": "https://example.org/img/club.jpg",
+                "alt": "Workbenches in the wood club workshop"
+              },
+              "title": "The wood club",
+              "description": "A friendly club for woodworkers of every level.",
+              "tags": [
+                "wood",
+                "beginners"
+              ]
+            }
+          }
+        }
+      ],
+      "components": [
+        {
+          "instanceId": "c-4",
+          "component": "club_cover",
+          "toolCallId": "tc-4",
+          "input": {
+            "selected": "cover.club"
+          },
+          "props": {
+            "image": {
+              "url": "https://example.org/img/club.jpg",
+              "alt": "Workbenches in the wood club workshop"
+            },
+            "title": "The wood club",
+            "description": "A friendly club for woodworkers of every level.",
+            "tags": [
+              "wood",
+              "beginners"
+            ]
+          },
+          "a11y": {
+            "label": "The wood club",
+            "role": "region"
+          },
+          "bindings": {},
+          "actions": [
+            {
+              "id": "open_link",
+              "label": "Open the page",
+              "tokenHash": "d0a21568ee876982520a4b6002e08ccdb1b62bb0637c894244c984a1b9bb52af"
+            }
+          ]
+        }
+      ],
+      "guard": []
+    },
+    {
+      "index": 5,
+      "at": "2026-12-01T10:00:05Z",
+      "state": "free",
+      "role": "user",
+      "language": "en",
+      "text": "Tell me more about the club."
+    },
+    {
+      "index": 6,
+      "at": "2026-12-01T10:00:06Z",
+      "state": "free",
+      "role": "assistant",
+      "language": "en",
+      "route": "model",
+      "text": "Here it is. Anything else?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "facts_lookup",
+            "show_handoff_card",
+            "show_host_card",
+            "show_club_cover",
+            "show_ready_list",
+            "show_club_card",
+            "show_events_card",
+            "show_programme",
+            "show_covers"
+          ],
+          "toolChoice": "auto"
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-6",
+          "tool": "show_ready_list",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "selected": "check.ready"
+          },
+          "status": "output-available",
+          "output": {
+            "shown": true,
+            "props": {
+              "title": "Is the club for you?",
+              "variant": "for_not_for",
+              "items": [
+                {
+                  "id": "beginners",
+                  "text": "People new to woodwork",
+                  "group": "for"
+                },
+                {
+                  "id": "pros",
+                  "text": "People who want a private workshop",
+                  "group": "not_for"
+                }
+              ],
+              "group_labels": {
+                "for": "For",
+                "not_for": "Not for"
+              }
+            }
+          }
+        }
+      ],
+      "components": [
+        {
+          "instanceId": "c-6",
+          "component": "ready_list",
+          "toolCallId": "tc-6",
+          "input": {
+            "selected": "check.ready"
+          },
+          "props": {
+            "title": "Is the club for you?",
+            "variant": "for_not_for",
+            "items": [
+              {
+                "id": "beginners",
+                "text": "People new to woodwork",
+                "group": "for"
+              },
+              {
+                "id": "pros",
+                "text": "People who want a private workshop",
+                "group": "not_for"
+              }
+            ],
+            "group_labels": {
+              "for": "For",
+              "not_for": "Not for"
+            }
+          },
+          "a11y": {
+            "label": "Before you come",
+            "role": "list"
+          },
+          "bindings": {},
+          "actions": []
+        }
+      ],
+      "guard": []
+    },
+    {
+      "index": 7,
+      "at": "2026-12-01T10:00:07Z",
+      "state": "free",
+      "role": "user",
+      "language": "en",
+      "text": "Tell me more about the club."
+    },
+    {
+      "index": 8,
+      "at": "2026-12-01T10:00:08Z",
+      "state": "free",
+      "role": "assistant",
+      "language": "en",
+      "route": "model",
+      "text": "Here it is. Anything else?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "facts_lookup",
+            "show_handoff_card",
+            "show_host_card",
+            "show_club_cover",
+            "show_ready_list",
+            "show_club_card",
+            "show_events_card",
+            "show_programme",
+            "show_covers"
+          ],
+          "toolChoice": "auto"
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-8",
+          "tool": "show_ready_list",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "selected": "check.steps"
+          },
+          "status": "output-available",
+          "output": {
+            "shown": true,
+            "props": {
+              "title": "Getting started",
+              "variant": "steps",
+              "items": [
+                {
+                  "id": "pick",
+                  "text": "Pick a topic",
+                  "done": false
+                },
+                {
+                  "id": "visit",
+                  "text": "Visit the desk"
+                }
+              ],
+              "state_labels": {
+                "done": "Done",
+                "todo": "To do"
+              }
+            }
+          }
+        }
+      ],
+      "components": [
+        {
+          "instanceId": "c-8",
+          "component": "ready_list",
+          "toolCallId": "tc-8",
+          "input": {
+            "selected": "check.steps"
+          },
+          "props": {
+            "title": "Getting started",
+            "variant": "steps",
+            "items": [
+              {
+                "id": "pick",
+                "text": "Pick a topic",
+                "done": false
+              },
+              {
+                "id": "visit",
+                "text": "Visit the desk"
+              }
+            ],
+            "state_labels": {
+              "done": "Done",
+              "todo": "To do"
+            }
+          },
+          "a11y": {
+            "label": "Before you come",
+            "role": "list"
+          },
+          "bindings": {},
+          "actions": []
+        }
+      ],
+      "guard": []
+    },
+    {
+      "index": 9,
+      "at": "2026-12-01T10:00:09Z",
+      "state": "free",
+      "role": "user",
+      "language": "en",
+      "text": "Tell me more about the club."
+    },
+    {
+      "index": 10,
+      "at": "2026-12-01T10:00:10Z",
+      "state": "free",
+      "role": "assistant",
+      "language": "en",
+      "route": "model",
+      "text": "Here it is. Anything else?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "facts_lookup",
+            "show_handoff_card",
+            "show_host_card",
+            "show_club_cover",
+            "show_ready_list",
+            "show_club_card",
+            "show_events_card",
+            "show_programme",
+            "show_covers"
+          ],
+          "toolChoice": "auto"
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-10",
+          "tool": "show_club_card",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "selected": "club.wood"
+          },
+          "status": "output-available",
+          "output": {
+            "shown": true,
+            "props": {
+              "name": "Wood club",
+              "description": "Meet other woodworkers and share tools.",
+              "member_count": {
+                "display": "25",
+                "canonical": "25"
+              },
+              "image": {
+                "url": "https://example.org/img/club.jpg",
+                "alt": "Workbenches in the wood club workshop"
+              },
+              "join": {
+                "label": "Wood club page"
+              }
+            }
+          }
+        }
+      ],
+      "components": [
+        {
+          "instanceId": "c-10",
+          "component": "club_card",
+          "toolCallId": "tc-10",
+          "input": {
+            "selected": "club.wood"
+          },
+          "props": {
+            "name": "Wood club",
+            "description": "Meet other woodworkers and share tools.",
+            "member_count": {
+              "display": "25",
+              "canonical": "25"
+            },
+            "image": {
+              "url": "https://example.org/img/club.jpg",
+              "alt": "Workbenches in the wood club workshop"
+            },
+            "join": {
+              "label": "Wood club page"
+            }
+          },
+          "a11y": {
+            "label": "Join the club",
+            "role": "region"
+          },
+          "bindings": {},
+          "actions": [
+            {
+              "id": "join",
+              "label": "Join",
+              "tokenHash": "5df5fe88f135be79556c1de449accf3745b718d655a33a9cc57317c69135f7e1"
+            }
+          ]
+        }
+      ],
+      "guard": []
+    },
+    {
+      "index": 11,
+      "at": "2026-12-01T10:00:11Z",
+      "state": "free",
+      "role": "user",
+      "language": "en",
+      "text": "Tell me more about the club."
+    },
+    {
+      "index": 12,
+      "at": "2026-12-01T10:00:12Z",
+      "state": "free",
+      "role": "assistant",
+      "language": "en",
+      "route": "model",
+      "text": "Here it is. Anything else?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "facts_lookup",
+            "show_handoff_card",
+            "show_host_card",
+            "show_club_cover",
+            "show_ready_list",
+            "show_club_card",
+            "show_events_card",
+            "show_programme",
+            "show_covers"
+          ],
+          "toolChoice": "auto"
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-12",
+          "tool": "show_events_card",
+          "by": "model",
+          "step": 0,
+          "input": {},
+          "status": "output-available",
+          "output": {
+            "shown": true,
+            "props": {
+              "events": [
+                {
+                  "id": "ev.cafe",
+                  "title": "Repair cafe",
+                  "date": {
+                    "display": "2026-12-03",
+                    "canonical": "2026-12-03"
+                  },
+                  "where": {
+                    "kind": "place",
+                    "label": "The club meets in the back room."
+                  }
+                },
+                {
+                  "id": "ev.open",
+                  "title": "Open evening",
+                  "date": {
+                    "display": "2026-12-10",
+                    "canonical": "2026-12-10"
+                  },
+                  "start": {
+                    "display": "18:00",
+                    "canonical": "18:00"
+                  },
+                  "end": {
+                    "display": "20:00",
+                    "canonical": "20:00"
+                  },
+                  "where": {
+                    "kind": "online",
+                    "label": "Open evening page",
+                    "link_id": "link.evening"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "components": [
+        {
+          "instanceId": "c-12",
+          "component": "events_card",
+          "toolCallId": "tc-12",
+          "input": {},
+          "props": {
+            "events": [
+              {
+                "id": "ev.cafe",
+                "title": "Repair cafe",
+                "date": {
+                  "display": "2026-12-03",
+                  "canonical": "2026-12-03"
+                },
+                "where": {
+                  "kind": "place",
+                  "label": "The club meets in the back room."
+                }
+              },
+              {
+                "id": "ev.open",
+                "title": "Open evening",
+                "date": {
+                  "display": "2026-12-10",
+                  "canonical": "2026-12-10"
+                },
+                "start": {
+                  "display": "18:00",
+                  "canonical": "18:00"
+                },
+                "end": {
+                  "display": "20:00",
+                  "canonical": "20:00"
+                },
+                "where": {
+                  "kind": "online",
+                  "label": "Open evening page",
+                  "link_id": "link.evening"
+                }
+              }
+            ]
+          },
+          "a11y": {
+            "label": "Coming up",
+            "role": "list"
+          },
+          "bindings": {},
+          "actions": [
+            {
+              "id": "open_link",
+              "label": "Open the page",
+              "tokenHash": "123c34fc904896f2c6a8d8950634ec6b5fb99fd651e6275fbad1f2fb20562e44"
+            },
+            {
+              "id": "ask_item",
+              "label": "Tell me more about {item}",
+              "tokenHash": "aa2c413e330fcf4632b2ae28d1a1404c8c7fd98ec442bc8e3319c4601e8b23e8"
+            }
+          ]
+        }
+      ],
+      "guard": []
+    },
+    {
+      "index": 13,
+      "at": "2026-12-01T10:00:13Z",
+      "state": "free",
+      "role": "user",
+      "language": "en",
+      "text": "Tell me more about the club."
+    },
+    {
+      "index": 14,
+      "at": "2026-12-01T10:00:14Z",
+      "state": "free",
+      "role": "assistant",
+      "language": "en",
+      "route": "model",
+      "text": "Here it is. Anything else?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "facts_lookup",
+            "show_handoff_card",
+            "show_host_card",
+            "show_club_cover",
+            "show_ready_list",
+            "show_club_card",
+            "show_events_card",
+            "show_programme",
+            "show_covers"
+          ],
+          "toolChoice": "auto"
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-14",
+          "tool": "show_programme",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "selected": "board.prog"
+          },
+          "status": "output-available",
+          "output": {
+            "shown": true,
+            "props": {
+              "columns": [
+                {
+                  "id": "next",
+                  "title": "Next",
+                  "cards": [
+                    {
+                      "id": "evening",
+                      "title": "Open evening",
+                      "date": {
+                        "display": "2026-12-10",
+                        "canonical": "2026-12-10"
+                      },
+                      "owner_role": "Host"
+                    }
+                  ]
+                },
+                {
+                  "id": "later",
+                  "title": "Later",
+                  "cards": [
+                    {
+                      "id": "tidy",
+                      "title": "Tidy the store room"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "components": [
+        {
+          "instanceId": "c-14",
+          "component": "programme",
+          "toolCallId": "tc-14",
+          "input": {
+            "selected": "board.prog"
+          },
+          "props": {
+            "columns": [
+              {
+                "id": "next",
+                "title": "Next",
+                "cards": [
+                  {
+                    "id": "evening",
+                    "title": "Open evening",
+                    "date": {
+                      "display": "2026-12-10",
+                      "canonical": "2026-12-10"
+                    },
+                    "owner_role": "Host"
+                  }
+                ]
+              },
+              {
+                "id": "later",
+                "title": "Later",
+                "cards": [
+                  {
+                    "id": "tidy",
+                    "title": "Tidy the store room"
+                  }
+                ]
+              }
+            ]
+          },
+          "a11y": {
+            "label": "Programme",
+            "role": "region"
+          },
+          "bindings": {},
+          "actions": []
+        }
+      ],
+      "guard": []
+    },
+    {
+      "index": 15,
+      "at": "2026-12-01T10:00:15Z",
+      "state": "free",
+      "role": "user",
+      "language": "en",
+      "text": "What can I do at the club?"
+    },
+    {
+      "index": 16,
+      "at": "2026-12-01T10:00:16Z",
+      "state": "free",
+      "role": "assistant",
+      "language": "en",
+      "route": "model",
+      "text": "Here it is. Anything else?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "facts_lookup",
+            "show_handoff_card",
+            "show_host_card",
+            "show_club_cover",
+            "show_ready_list",
+            "show_club_card",
+            "show_events_card",
+            "show_programme",
+            "show_covers"
+          ],
+          "toolChoice": "auto"
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-16",
+          "tool": "show_covers",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "selected": [
+              "cover.lathe",
+              "cover.cafe"
+            ],
+            "lead": "A few things to try."
+          },
+          "status": "output-available",
+          "output": {
+            "shown": true,
+            "props": {
+              "items": [
+                {
+                  "id": "cover.lathe",
+                  "image": {
+                    "url": "https://example.org/img/lathe.jpg",
+                    "alt": "A wood lathe with shavings on the floor"
+                  },
+                  "title": "Lathe corner",
+                  "description": "Turn bowls and handles on the club lathe.",
+                  "tags": [
+                    "wood",
+                    "tools"
+                  ],
+                  "link_id": "link.lathe"
+                },
+                {
+                  "id": "cover.cafe",
+                  "image": {
+                    "url": "https://example.org/img/cafe.jpg",
+                    "alt": "People fixing a lamp at a long table"
+                  },
+                  "title": "Repair cafe",
+                  "description": "Bring something broken and fix it with help.",
+                  "tags": [
+                    "repair"
+                  ],
+                  "link_id": "link.cafe"
+                }
+              ],
+              "nav_labels": {
+                "previous": "Previous",
+                "next": "Next"
+              },
+              "lead": "A few things to try."
+            }
+          }
+        }
+      ],
+      "components": [
+        {
+          "instanceId": "c-16",
+          "component": "covers",
+          "toolCallId": "tc-16",
+          "input": {
+            "selected": [
+              "cover.lathe",
+              "cover.cafe"
+            ],
+            "lead": "A few things to try."
+          },
+          "props": {
+            "items": [
+              {
+                "id": "cover.lathe",
+                "image": {
+                  "url": "https://example.org/img/lathe.jpg",
+                  "alt": "A wood lathe with shavings on the floor"
+                },
+                "title": "Lathe corner",
+                "description": "Turn bowls and handles on the club lathe.",
+                "tags": [
+                  "wood",
+                  "tools"
+                ],
+                "link_id": "link.lathe"
+              },
+              {
+                "id": "cover.cafe",
+                "image": {
+                  "url": "https://example.org/img/cafe.jpg",
+                  "alt": "People fixing a lamp at a long table"
+                },
+                "title": "Repair cafe",
+                "description": "Bring something broken and fix it with help.",
+                "tags": [
+                  "repair"
+                ],
+                "link_id": "link.cafe"
+              }
+            ],
+            "nav_labels": {
+              "previous": "Previous",
+              "next": "Next"
+            },
+            "lead": "A few things to try."
+          },
+          "a11y": {
+            "label": "What the club offers",
+            "role": "region"
+          },
+          "bindings": {},
+          "actions": [
+            {
+              "id": "open_link",
+              "label": "Open the page",
+              "tokenHash": "2a72f98da5c27f7d0de9979453467a0d9e0b5a4b2d3ae0fc7ea8323b3b3cc2ae"
+            },
+            {
+              "id": "ask_item",
+              "label": "Tell me more about {item}",
+              "tokenHash": "43358775ac696dab5a5446b7d47c5934106229a06d5f3d0d605f6733154b9f8d"
+            }
+          ]
+        }
+      ],
+      "guard": []
+    },
+    {
+      "index": 17,
+      "at": "2026-12-01T10:00:17Z",
+      "state": "free",
+      "role": "user",
+      "language": "en",
+      "text": "What can I do at the club?"
+    },
+    {
+      "index": 18,
+      "at": "2026-12-01T10:00:18Z",
+      "state": "free",
+      "role": "assistant",
+      "language": "en",
+      "route": "model",
+      "text": "Here it is. Anything else?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "facts_lookup",
+            "show_handoff_card",
+            "show_host_card",
+            "show_club_cover",
+            "show_ready_list",
+            "show_club_card",
+            "show_events_card",
+            "show_programme",
+            "show_covers"
+          ],
+          "toolChoice": "auto"
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-18",
+          "tool": "show_covers",
+          "by": "model",
+          "step": 0,
+          "input": {},
+          "status": "output-available",
+          "output": {
+            "shown": true,
+            "props": {
+              "items": [
+                {
+                  "id": "cover.club",
+                  "image": {
+                    "url": "https://example.org/img/club.jpg",
+                    "alt": "Workbenches in the wood club workshop"
+                  },
+                  "title": "The wood club",
+                  "description": "A friendly club for woodworkers of every level.",
+                  "tags": [
+                    "wood",
+                    "beginners"
+                  ]
+                },
+                {
+                  "id": "cover.cafe",
+                  "image": {
+                    "url": "https://example.org/img/cafe.jpg",
+                    "alt": "People fixing a lamp at a long table"
+                  },
+                  "title": "Repair cafe",
+                  "description": "Bring something broken and fix it with help.",
+                  "tags": [
+                    "repair"
+                  ],
+                  "link_id": "link.cafe"
+                },
+                {
+                  "id": "cover.lathe",
+                  "image": {
+                    "url": "https://example.org/img/lathe.jpg",
+                    "alt": "A wood lathe with shavings on the floor"
+                  },
+                  "title": "Lathe corner",
+                  "description": "Turn bowls and handles on the club lathe.",
+                  "tags": [
+                    "wood",
+                    "tools"
+                  ],
+                  "link_id": "link.lathe"
+                }
+              ],
+              "nav_labels": {
+                "previous": "Previous",
+                "next": "Next"
+              }
+            }
+          }
+        }
+      ],
+      "components": [
+        {
+          "instanceId": "c-18",
+          "component": "covers",
+          "toolCallId": "tc-18",
+          "input": {},
+          "props": {
+            "items": [
+              {
+                "id": "cover.club",
+                "image": {
+                  "url": "https://example.org/img/club.jpg",
+                  "alt": "Workbenches in the wood club workshop"
+                },
+                "title": "The wood club",
+                "description": "A friendly club for woodworkers of every level.",
+                "tags": [
+                  "wood",
+                  "beginners"
+                ]
+              },
+              {
+                "id": "cover.cafe",
+                "image": {
+                  "url": "https://example.org/img/cafe.jpg",
+                  "alt": "People fixing a lamp at a long table"
+                },
+                "title": "Repair cafe",
+                "description": "Bring something broken and fix it with help.",
+                "tags": [
+                  "repair"
+                ],
+                "link_id": "link.cafe"
+              },
+              {
+                "id": "cover.lathe",
+                "image": {
+                  "url": "https://example.org/img/lathe.jpg",
+                  "alt": "A wood lathe with shavings on the floor"
+                },
+                "title": "Lathe corner",
+                "description": "Turn bowls and handles on the club lathe.",
+                "tags": [
+                  "wood",
+                  "tools"
+                ],
+                "link_id": "link.lathe"
+              }
+            ],
+            "nav_labels": {
+              "previous": "Previous",
+              "next": "Next"
+            }
+          },
+          "a11y": {
+            "label": "What the club offers",
+            "role": "region"
+          },
+          "bindings": {},
+          "actions": [
+            {
+              "id": "open_link",
+              "label": "Open the page",
+              "tokenHash": "8eb29fe2abc629e80b1682f146544a96d5fbe86ca424ebf6ff263aa4fb0e6df2"
+            },
+            {
+              "id": "ask_item",
+              "label": "Tell me more about {item}",
+              "tokenHash": "4bdd696248f8e7b835fb23b1d1ac23ac6edafd6c7f4ca33685f47ce5d9f76420"
+            }
+          ]
+        }
+      ],
+      "guard": []
+    },
+    {
+      "index": 19,
+      "at": "2026-12-01T10:00:19Z",
+      "state": "free",
+      "role": "user",
+      "language": "en",
+      "text": "Tell me more about Lathe corner"
+    },
+    {
+      "index": 20,
+      "at": "2026-12-01T10:00:20Z",
+      "state": "free",
+      "role": "assistant",
+      "language": "en",
+      "route": "model",
+      "text": "Ask the desk about it. Anything else?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "facts_lookup",
+            "show_handoff_card",
+            "show_host_card",
+            "show_club_cover",
+            "show_ready_list",
+            "show_club_card",
+            "show_events_card",
+            "show_programme",
+            "show_covers"
+          ],
+          "toolChoice": "auto"
+        }
+      ],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    }
+  ]
+}

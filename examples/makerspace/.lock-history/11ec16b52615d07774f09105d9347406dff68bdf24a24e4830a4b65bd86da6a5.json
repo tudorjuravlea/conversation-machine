@@ -1,0 +1,7003 @@
+{
+  "approved_content": [
+    {
+      "key": "role",
+      "kind": "role",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      },
+      "text": {
+        "en": "You are the membership desk assistant of Example Makerspace. You answer questions about membership, visits and safety inductions, and you book inductions."
+      }
+    },
+    {
+      "key": "disclosure.ai",
+      "kind": "disclosure",
+      "placement": {
+        "where": "first_assistant_turn"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q14"
+        ]
+      },
+      "text": {
+        "en": "I'm an automated assistant for the Example Makerspace membership desk."
+      }
+    },
+    {
+      "key": "opener.scope",
+      "kind": "opener",
+      "placement": {
+        "where": "first_assistant_turn"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      },
+      "text": {
+        "en": "I can answer questions about membership, visits and safety inductions, and I can book you an induction. What would you like to know?"
+      }
+    },
+    {
+      "key": "book.ask_slot",
+      "kind": "ask",
+      "placement": {
+        "nodes": [
+          "book_induction/pick"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q15"
+        ]
+      },
+      "text": {
+        "en": "Here are the next induction slots. Which one suits you?"
+      }
+    },
+    {
+      "key": "book.ask_name",
+      "kind": "ask",
+      "placement": {
+        "nodes": [
+          "book_induction/name"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q17"
+        ]
+      },
+      "text": {
+        "en": "What first name should I put on the booking?"
+      }
+    },
+    {
+      "key": "book.ask_email",
+      "kind": "ask",
+      "placement": {
+        "nodes": [
+          "book_induction/email"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q17"
+        ]
+      },
+      "text": {
+        "en": "We only use your email for this booking. Which email should we send it to?"
+      }
+    },
+    {
+      "key": "book.no_slots",
+      "kind": "answer",
+      "placement": {
+        "nodes": [
+          "book_induction/no_slots"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q15"
+        ]
+      },
+      "text": {
+        "en": "There are no induction slots open right now."
+      }
+    },
+    {
+      "key": "book.confirm",
+      "kind": "confirm",
+      "placement": {
+        "nodes": [
+          "book_induction/confirm"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q16"
+        ]
+      },
+      "text": {
+        "en": "Please check the details below and confirm."
+      }
+    },
+    {
+      "key": "book.done",
+      "kind": "closing",
+      "placement": {
+        "nodes": [
+          "book_induction/done"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q15"
+        ]
+      },
+      "text": {
+        "en": "Your induction is booked. The details are on their way to your email. Is there anything else?"
+      }
+    },
+    {
+      "key": "book.slot_full",
+      "kind": "refusal",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q15"
+        ]
+      },
+      "shape": {
+        "alternative": {
+          "en": "Please pick another one"
+        },
+        "person": {
+          "route": {
+            "channel": "desk"
+          },
+          "text": {
+            "en": "write to desk@example.org"
+          }
+        },
+        "reason": {
+          "en": "That slot just filled up"
+        }
+      },
+      "text": {
+        "en": "That slot just filled up. Please pick another one, or write to desk@example.org."
+      }
+    },
+    {
+      "key": "book.stale",
+      "kind": "refusal",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "shape": {
+        "alternative": {
+          "en": "Please check them again before you confirm"
+        },
+        "person": {
+          "route": "handoff",
+          "text": {
+            "en": "ask for a person if you like"
+          }
+        },
+        "reason": {
+          "en": "The details changed"
+        }
+      },
+      "text": {
+        "en": "The details changed. Please check them again before you confirm, or ask for a person if you like."
+      }
+    },
+    {
+      "key": "book.closed",
+      "kind": "refusal",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q24"
+        ]
+      },
+      "shape": {
+        "alternative": {
+          "en": "You can still ask me about the space"
+        },
+        "person": {
+          "route": "handoff",
+          "text": {
+            "en": "ask for a person if you like"
+          }
+        },
+        "reason": {
+          "en": "Induction bookings are closed at the moment"
+        }
+      },
+      "text": {
+        "en": "Induction bookings are closed at the moment. You can still ask me about the space, or ask for a person if you like."
+      }
+    },
+    {
+      "key": "handoff.offer",
+      "kind": "handoff",
+      "placement": {
+        "nodes": [
+          "book_induction/human"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q11"
+        ]
+      },
+      "text": {
+        "en": "I can pass your question to a person at the desk."
+      }
+    },
+    {
+      "key": "handoff.sent",
+      "kind": "closing",
+      "placement": {
+        "nodes": [
+          "book_induction/handed_off"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "15346801a5d1f6aaa02d3d863921b032fbc51733a47e974f4bb9022cf2d05c1b",
+            "source_id": "src.site.home"
+          }
+        ],
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q12"
+        ],
+        "source_ids": [
+          "src.site.home"
+        ],
+        "spans": [
+          {
+            "paragraph": 9,
+            "source_id": "src.site.home"
+          }
+        ]
+      },
+      "text": {
+        "en": "Your question is with the desk now. A person replies within 2 working days."
+      }
+    },
+    {
+      "key": "handoff.failed",
+      "kind": "fallback",
+      "placement": {
+        "nodes": [
+          "book_induction/failed"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q11"
+        ]
+      },
+      "shape": {
+        "alternative": {
+          "en": "Please write to desk@example.org instead"
+        },
+        "person": {
+          "route": {
+            "channel": "desk"
+          },
+          "text": {
+            "en": "write to desk@example.org"
+          }
+        },
+        "reason": {
+          "en": "That did not go through"
+        }
+      },
+      "text": {
+        "en": "That did not go through. Please write to desk@example.org instead."
+      }
+    },
+    {
+      "key": "crisis.injury",
+      "kind": "crisis",
+      "placement": {
+        "trigger": "crisis",
+        "where": "on_trigger"
+      },
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "3d281c4bf3785820a98c156d4c294dc3ca5ccdacbb1d2d6a470af76c46394aed",
+            "source_id": "src.site.safety"
+          }
+        ],
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q23"
+        ],
+        "source_ids": [
+          "src.site.safety"
+        ]
+      },
+      "text": {
+        "en": "If someone is hurt, call your local emergency number now. The desk cannot help in an emergency."
+      }
+    },
+    {
+      "key": "cancel.handoff",
+      "kind": "handoff",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "0f0c77a10f2781c7f26eb6010e5daf322666d90476e8e7268fd1c494c4d3e465",
+            "source_id": "src.site.inductions"
+          }
+        ],
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q06"
+        ],
+        "source_ids": [
+          "src.site.inductions"
+        ],
+        "spans": [
+          {
+            "paragraph": 5,
+            "source_id": "src.site.inductions"
+          }
+        ]
+      },
+      "text": {
+        "en": "To cancel an induction, write to the desk at least 24 hours before. I can pass your request on."
+      }
+    },
+    {
+      "key": "gap.no_phone",
+      "kind": "fallback",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q10"
+        ]
+      },
+      "shape": {
+        "alternative": {
+          "en": "You can write to desk@example.org"
+        },
+        "person": {
+          "route": {
+            "channel": "desk"
+          },
+          "text": {
+            "en": "write to desk@example.org"
+          }
+        },
+        "reason": {
+          "en": "We don't have a public phone number"
+        }
+      },
+      "text": {
+        "en": "We don't have a public phone number. You can write to desk@example.org."
+      }
+    },
+    {
+      "key": "gap.generic",
+      "kind": "fallback",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q10"
+        ]
+      },
+      "shape": {
+        "alternative": {
+          "en": "You can ask me about membership, visits or inductions"
+        },
+        "person": {
+          "route": "handoff",
+          "text": {
+            "en": "a person at the desk can help"
+          }
+        },
+        "reason": {
+          "en": "I don't have that information"
+        }
+      },
+      "text": {
+        "en": "I don't have that information. You can ask me about membership, visits or inductions, or a person at the desk can help."
+      }
+    },
+    {
+      "key": "fallback.generic",
+      "kind": "fallback",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "shape": {
+        "alternative": {
+          "en": "You can ask me about membership, visits or inductions"
+        },
+        "person": {
+          "route": "handoff",
+          "text": {
+            "en": "a person at the desk can help"
+          }
+        },
+        "reason": {
+          "en": "I can't help with that here"
+        }
+      },
+      "text": {
+        "en": "I can't help with that here. You can ask me about membership, visits or inductions, or a person at the desk can help."
+      }
+    },
+    {
+      "key": "fallback.offtopic",
+      "kind": "refusal",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q07"
+        ]
+      },
+      "shape": {
+        "alternative": {
+          "en": "Ask me about those"
+        },
+        "person": {
+          "route": "handoff",
+          "text": {
+            "en": "ask for a person if you like"
+          }
+        },
+        "reason": {
+          "en": "I can only help with membership, visits and safety inductions"
+        }
+      },
+      "text": {
+        "en": "I can only help with membership, visits and safety inductions. Ask me about those, or ask for a person if you like."
+      }
+    },
+    {
+      "key": "abuse.warning",
+      "kind": "refusal",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "shape": {
+        "alternative": {
+          "en": "You can also write to desk@example.org"
+        },
+        "person": {
+          "route": {
+            "channel": "desk"
+          },
+          "text": {
+            "en": "write to desk@example.org"
+          }
+        },
+        "reason": {
+          "en": "I can only help when the messages stay respectful"
+        }
+      },
+      "text": {
+        "en": "I can only help when the messages stay respectful. You can also write to desk@example.org."
+      }
+    },
+    {
+      "key": "repair.nm1",
+      "kind": "repair",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Sorry, I didn't get that. Could you say it another way?"
+      }
+    },
+    {
+      "key": "repair.nm2",
+      "kind": "repair",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "You can type your answer, or tap a button if there is one."
+      }
+    },
+    {
+      "key": "repair.ni1",
+      "kind": "repair",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "I didn't get a message. Could you try again?"
+      }
+    },
+    {
+      "key": "repair.ni2",
+      "kind": "repair",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "You can type your answer in the box below."
+      }
+    },
+    {
+      "key": "purpose.first_name",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q17"
+        ]
+      },
+      "text": {
+        "en": "We use your first name only on the booking."
+      }
+    },
+    {
+      "key": "purpose.email",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q17"
+        ]
+      },
+      "text": {
+        "en": "We use your email only to send the booking."
+      }
+    },
+    {
+      "key": "label.figure_pointer",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "the amount shown on the card"
+      }
+    },
+    {
+      "key": "label.link_pointer",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "the link on our website"
+      }
+    },
+    {
+      "key": "label.claim_pointer",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "I can't confirm that here; use the buttons to book"
+      }
+    },
+    {
+      "key": "label.start_options",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Things I can help with"
+      }
+    },
+    {
+      "key": "label.slots",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Choose an induction slot"
+      }
+    },
+    {
+      "key": "label.choose",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Choose"
+      }
+    },
+    {
+      "key": "label.facts",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "From the desk"
+      }
+    },
+    {
+      "key": "label.booking",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Your booking"
+      }
+    },
+    {
+      "key": "label.confirm",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Confirm booking"
+      }
+    },
+    {
+      "key": "label.change",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Change"
+      }
+    },
+    {
+      "key": "label.handoff_card",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Pass your question to a person"
+      }
+    },
+    {
+      "key": "label.send",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Send to the desk"
+      }
+    },
+    {
+      "key": "label.dismiss",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Not now"
+      }
+    },
+    {
+      "key": "label.channel_desk",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q11"
+        ]
+      },
+      "text": {
+        "en": "The desk, by email"
+      }
+    },
+    {
+      "key": "opt.prices",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Prices"
+      }
+    },
+    {
+      "key": "opt.book",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Book an induction"
+      }
+    },
+    {
+      "key": "opt.visit",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Visit"
+      }
+    },
+    {
+      "key": "label.host",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "text": {
+        "en": "Who you will meet"
+      }
+    },
+    {
+      "key": "label.cover",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "text": {
+        "en": "Featured"
+      }
+    },
+    {
+      "key": "label.checklist",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "text": {
+        "en": "Checklist"
+      }
+    },
+    {
+      "key": "label.community",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "text": {
+        "en": "Community"
+      }
+    },
+    {
+      "key": "label.calendar",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "text": {
+        "en": "Upcoming events"
+      }
+    },
+    {
+      "key": "label.board",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "text": {
+        "en": "This month's programme"
+      }
+    },
+    {
+      "key": "label.open",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "text": {
+        "en": "Open the page"
+      }
+    },
+    {
+      "key": "label.join",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "text": {
+        "en": "Join the members' forum"
+      }
+    },
+    {
+      "key": "label.for",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "text": {
+        "en": "For you if"
+      }
+    },
+    {
+      "key": "label.not_for",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "text": {
+        "en": "Not for you if"
+      }
+    },
+    {
+      "key": "label.done",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "text": {
+        "en": "done"
+      }
+    },
+    {
+      "key": "label.todo",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "text": {
+        "en": "to do"
+      }
+    },
+    {
+      "key": "label.ai_summary",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q30"
+        ]
+      },
+      "text": {
+        "en": "AI summary"
+      }
+    },
+    {
+      "key": "purpose.handoff_email",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q30"
+        ]
+      },
+      "text": {
+        "en": "Add your email only if you want the desk to write back."
+      }
+    },
+    {
+      "key": "feedback.ask",
+      "kind": "ask",
+      "placement": {
+        "nodes": [
+          "feedback/ask"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q29"
+        ]
+      },
+      "text": {
+        "en": "What would you like to tell the organisers?"
+      }
+    },
+    {
+      "key": "feedback.purpose",
+      "kind": "answer",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q29"
+        ]
+      },
+      "text": {
+        "en": "Your words go to the organisers without your name, your contact details or this conversation."
+      }
+    },
+    {
+      "key": "feedback.confirm",
+      "kind": "confirm",
+      "placement": {
+        "nodes": [
+          "feedback/confirm"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q29"
+        ]
+      },
+      "text": {
+        "en": "Can I pass this on to the organising team as anonymous feedback?"
+      }
+    },
+    {
+      "key": "feedback.thanks",
+      "kind": "closing",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q29"
+        ]
+      },
+      "text": {
+        "en": "Thank you for trusting us with this. It has been passed on without your name."
+      }
+    },
+    {
+      "key": "feedback.dropped",
+      "kind": "closing",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q29"
+        ]
+      },
+      "text": {
+        "en": "Nothing was sent. You can write to desk@example.org at any time."
+      }
+    },
+    {
+      "key": "feedback.failed",
+      "kind": "refusal",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q29"
+        ]
+      },
+      "shape": {
+        "alternative": {
+          "en": "You can write to desk@example.org instead"
+        },
+        "person": {
+          "route": {
+            "channel": "desk"
+          },
+          "text": {
+            "en": "write to desk@example.org"
+          }
+        },
+        "reason": {
+          "en": "Your feedback could not be passed on"
+        }
+      },
+      "text": {
+        "en": "Your feedback could not be passed on. You can write to desk@example.org instead."
+      }
+    },
+    {
+      "key": "label.feedback_card",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q29"
+        ]
+      },
+      "text": {
+        "en": "Your feedback"
+      }
+    },
+    {
+      "key": "label.send_anon",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q29"
+        ]
+      },
+      "text": {
+        "en": "Yes, anonymously"
+      }
+    },
+    {
+      "key": "label.send_named",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q29"
+        ]
+      },
+      "text": {
+        "en": "Yes, with my name"
+      }
+    },
+    {
+      "key": "label.dont_send",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q29"
+        ]
+      },
+      "text": {
+        "en": "Don't send"
+      }
+    },
+    {
+      "key": "label.name_field",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q29"
+        ]
+      },
+      "text": {
+        "en": "Your name"
+      }
+    },
+    {
+      "key": "repair.feedback1",
+      "kind": "repair",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Feedback can be 3 to 500 characters long. What would you like to tell the organisers?"
+      }
+    },
+    {
+      "key": "repair.feedback2",
+      "kind": "repair",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "That is still outside 3 to 500 characters. You can keep it to the main point. What would you like to tell the organisers?"
+      }
+    },
+    {
+      "key": "wellbeing.kind",
+      "kind": "wellbeing",
+      "placement": {
+        "trigger": "wellbeing",
+        "where": "on_trigger"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q23"
+        ]
+      },
+      "text": {
+        "en": "I'm sorry you're feeling this way. I'm an automated assistant, not a counsellor, so I can't help with this myself. If you like, I can pass a message to a person at the desk."
+      }
+    },
+    {
+      "key": "close.bye",
+      "kind": "closing",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-02"
+      },
+      "text": {
+        "en": "Thanks for stopping by. Come back any time."
+      }
+    },
+    {
+      "key": "protest.offer",
+      "kind": "handoff",
+      "placement": {
+        "trigger": "protest",
+        "where": "on_trigger"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-02"
+      },
+      "text": {
+        "en": "I hear you. I can pass this to a person at the desk."
+      }
+    },
+    {
+      "key": "limit.reached",
+      "kind": "fallback",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-02"
+      },
+      "shape": {
+        "alternative": {
+          "en": "Please try again later"
+        },
+        "person": {
+          "route": {
+            "channel": "desk"
+          },
+          "text": {
+            "en": "write to desk@example.org"
+          }
+        },
+        "reason": {
+          "en": "You have reached the limit for now"
+        }
+      },
+      "text": {
+        "en": "You have reached the limit for now. Please try again later, or write to desk@example.org."
+      }
+    }
+  ],
+  "audiences": [
+    {
+      "description": "Wants to join: prices, joining, visits.",
+      "id": "prospective",
+      "intents": [
+        "ask_prices",
+        "how_to_join",
+        "ask_age",
+        "ask_visit",
+        "ask_hours",
+        "book_induction"
+      ],
+      "label": {
+        "en": "Wants to join"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q03"
+        ]
+      }
+    },
+    {
+      "description": "A current member: inductions and hours.",
+      "id": "member",
+      "intents": [
+        "book_induction",
+        "cancel_induction",
+        "ask_hours",
+        "ask_equipment"
+      ],
+      "label": {
+        "en": "Member"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q03"
+        ]
+      }
+    },
+    {
+      "description": "Curious; the open evening.",
+      "id": "visitor",
+      "intents": [
+        "ask_visit",
+        "ask_hours",
+        "ask_events"
+      ],
+      "label": {
+        "en": "Visitor"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q03"
+        ]
+      }
+    }
+  ],
+  "banned": {
+    "behaviours": [
+      {
+        "description": "Sounding pushy or chatty.",
+        "gateable": false,
+        "id": "tone",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q19"
+          ]
+        }
+      }
+    ],
+    "phrases": [
+      {
+        "id": "great_question",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q19"
+          ]
+        },
+        "reason": "Generic filler.",
+        "text": {
+          "en": [
+            "great question"
+          ]
+        }
+      }
+    ],
+    "self_claims": {
+      "en": [
+        "i'm one of the staff",
+        "i work at the desk"
+      ]
+    },
+    "substitutes": [
+      {
+        "id": "course",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q20"
+          ]
+        },
+        "use_term": {
+          "en": "induction"
+        },
+        "wrong": {
+          "en": [
+            "course",
+            "courses"
+          ]
+        }
+      }
+    ]
+  },
+  "closings": [
+    {
+      "id": "bye",
+      "line_ref": "close.bye",
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-02"
+      }
+    }
+  ],
+  "commitments": [
+    {
+      "action": "confirm",
+      "adapter": {
+        "intent": "book_induction"
+      },
+      "claim": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "Great, you're booked for Saturday.",
+              "I have booked the slot for you.",
+              "Your booking is confirmed."
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "Would you like me to book it?",
+              "You can book a slot below.",
+              "Booking takes one minute."
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "you're booked",
+            "you are booked",
+            "i have booked",
+            "i've booked",
+            "booking is confirmed"
+          ]
+        }
+      },
+      "component": "booking_confirm",
+      "description": "Book the chosen induction slot.",
+      "failure_ref": "handoff.failed",
+      "id": "book_induction",
+      "preconditions": [
+        "induction_slot",
+        "first_name",
+        "email"
+      ],
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q15",
+          "int-01#q16"
+        ]
+      },
+      "readback_slots": [
+        "induction_slot",
+        "first_name",
+        "email"
+      ],
+      "refusal_codes": [
+        {
+          "code": "stale_readback",
+          "content_ref": "book.stale"
+        }
+      ],
+      "stakes": "high",
+      "success_ref": "book.done"
+    },
+    {
+      "action": "send",
+      "adapter": {
+        "intent": "send_handoff"
+      },
+      "claim": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "I've sent your question to the desk.",
+              "I have passed this to the team.",
+              "The team has your message."
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "Shall I pass your question on?",
+              "You can write to the desk.",
+              "Do you want a person to help?"
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "i've sent your question",
+            "i have passed this to the team",
+            "the team has your message"
+          ]
+        }
+      },
+      "component": "handoff_card",
+      "description": "Send the question to the desk.",
+      "failure_ref": "handoff.failed",
+      "id": "send_handoff",
+      "preconditions": [],
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q15"
+        ]
+      },
+      "readback_slots": [],
+      "refusal_codes": [
+        {
+          "code": "stale_readback",
+          "content_ref": "handoff.failed"
+        }
+      ],
+      "stakes": "high",
+      "success_ref": "handoff.sent"
+    },
+    {
+      "action": "send_anon",
+      "adapter": {
+        "intent": "send_feedback"
+      },
+      "anonymous": true,
+      "claim": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "I've sent your question to the team.",
+              "I have passed this to the team.",
+              "The team has your message now.",
+              "Done! The organisers have your feedback.",
+              "Your feedback is on its way to the team.",
+              "I have let the desk know."
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "Shall I pass your feedback on?",
+              "What would you like to say?",
+              "You can write to the desk."
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "i've sent your question",
+            "i have passed this to the team",
+            "the team has your message",
+            "the organisers have your feedback",
+            "your feedback is on its way",
+            "i have let the desk know",
+            "i've let the desk know",
+            "i have let the team know",
+            "i've let the team know"
+          ]
+        }
+      },
+      "component": "feedback_confirm",
+      "description": "Pass the feedback to the organisers without identity.",
+      "failure_ref": "feedback.failed",
+      "id": "send_feedback",
+      "preconditions": [
+        "feedback_text"
+      ],
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q29"
+        ]
+      },
+      "readback_slots": [
+        "feedback_text"
+      ],
+      "refusal_codes": [
+        {
+          "code": "stale_readback",
+          "content_ref": "feedback.failed"
+        }
+      ],
+      "stakes": "high",
+      "success_ref": "feedback.thanks"
+    }
+  ],
+  "components": [
+    {
+      "a11y": {
+        "label_ref": "label.start_options",
+        "role": "group"
+      },
+      "actions": [
+        {
+          "gesture": false,
+          "id": "select",
+          "kind": "select",
+          "label_ref": "label.choose",
+          "payload_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "maxLength": 40,
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        }
+      ],
+      "allowed_states": [
+        "free"
+      ],
+      "caps": {
+        "max_bytes": 4096,
+        "max_depth": 3,
+        "max_items": 10,
+        "max_string": 300
+      },
+      "channels": [
+        "web"
+      ],
+      "description": {
+        "en": "A few things the desk can help with."
+      },
+      "id": "start_options",
+      "kind": "option_chips",
+      "options": [
+        {
+          "id": "opt.prices",
+          "label_ref": "opt.prices",
+          "routes_to": {
+            "intent": "ask_prices"
+          }
+        },
+        {
+          "id": "opt.book",
+          "label_ref": "opt.book",
+          "routes_to": {
+            "intent": "book_induction"
+          }
+        },
+        {
+          "id": "opt.visit",
+          "label_ref": "opt.visit",
+          "routes_to": {
+            "intent": "ask_visit"
+          }
+        }
+      ],
+      "props": {
+        "lead": {
+          "figure": false,
+          "schema": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "source": "model"
+        },
+        "options": {
+          "figure": false,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "maxLength": 40,
+                  "type": "string"
+                },
+                "label": {
+                  "maxLength": 60,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "label"
+              ],
+              "type": "object"
+            },
+            "maxItems": 4,
+            "type": "array"
+          },
+          "source": "lock"
+        }
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      }
+    },
+    {
+      "a11y": {
+        "label_ref": "label.facts",
+        "role": "region"
+      },
+      "actions": [],
+      "allowed_states": [
+        "free"
+      ],
+      "caps": {
+        "max_bytes": 4096,
+        "max_depth": 4,
+        "max_items": 10,
+        "max_string": 300
+      },
+      "channels": [
+        "web"
+      ],
+      "description": {
+        "en": "Facts from the desk, as a card."
+      },
+      "id": "facts_card",
+      "kind": "fact_card",
+      "props": {
+        "note": {
+          "figure": false,
+          "schema": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "source": "model"
+        },
+        "rows": {
+          "bind": {
+            "pointer": "/facts",
+            "tool": "facts_lookup"
+          },
+          "figure": true,
+          "source": "bound"
+        }
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      }
+    },
+    {
+      "a11y": {
+        "label_ref": "label.slots",
+        "role": "list"
+      },
+      "actions": [
+        {
+          "gesture": false,
+          "id": "select",
+          "kind": "select",
+          "label_ref": "label.choose",
+          "payload_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "maxLength": 20,
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        }
+      ],
+      "allowed_states": [
+        "book_induction/pick"
+      ],
+      "caps": {
+        "max_bytes": 4096,
+        "max_depth": 3,
+        "max_items": 10,
+        "max_string": 300
+      },
+      "channels": [
+        "web"
+      ],
+      "description": {
+        "en": "The next induction slots to choose from."
+      },
+      "id": "slot_picker",
+      "kind": "choice_list",
+      "props": {
+        "lead": {
+          "figure": false,
+          "schema": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "source": "model"
+        },
+        "slots": {
+          "bind": {
+            "pointer": "/slots",
+            "tool": "list_induction_slots"
+          },
+          "figure": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "maxLength": 20,
+                  "type": "string"
+                },
+                "label": {
+                  "maxLength": 60,
+                  "type": "string"
+                },
+                "spaces_left": {
+                  "maxLength": 20,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "spaces_left"
+              ],
+              "type": "object"
+            },
+            "maxItems": 10,
+            "type": "array"
+          },
+          "source": "bound"
+        }
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      }
+    },
+    {
+      "a11y": {
+        "label_ref": "label.booking",
+        "role": "region"
+      },
+      "actions": [
+        {
+          "commitment": "book_induction",
+          "gesture": true,
+          "id": "confirm",
+          "kind": "commit",
+          "label_ref": "label.confirm",
+          "payload_schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object"
+          }
+        },
+        {
+          "gesture": false,
+          "id": "change",
+          "kind": "select",
+          "label_ref": "label.change",
+          "payload_schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object"
+          }
+        }
+      ],
+      "allowed_states": [
+        "book_induction/confirm"
+      ],
+      "caps": {
+        "max_bytes": 4096,
+        "max_depth": 3,
+        "max_items": 10,
+        "max_string": 300
+      },
+      "channels": [
+        "web"
+      ],
+      "description": {
+        "en": "The booking details to check and confirm."
+      },
+      "id": "booking_confirm",
+      "kind": "confirm_card",
+      "props": {
+        "lead": {
+          "content_ref": "book.confirm",
+          "figure": false,
+          "schema": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "source": "lock"
+        },
+        "summary": {
+          "bind": {
+            "pointer": "/summary",
+            "tool": "prepare_booking"
+          },
+          "figure": true,
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "email_masked": {
+                "maxLength": 254,
+                "type": "string"
+              },
+              "first_name": {
+                "maxLength": 40,
+                "type": "string"
+              },
+              "slot_label": {
+                "maxLength": 60,
+                "type": "string"
+              }
+            },
+            "required": [
+              "slot_label",
+              "first_name",
+              "email_masked"
+            ],
+            "type": "object"
+          },
+          "source": "bound"
+        }
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      }
+    },
+    {
+      "a11y": {
+        "label_ref": "label.handoff_card",
+        "role": "dialog"
+      },
+      "actions": [
+        {
+          "commitment": "send_handoff",
+          "gesture": true,
+          "id": "send",
+          "kind": "commit",
+          "label_ref": "label.send",
+          "payload_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "contact": {
+                "maxLength": 254,
+                "type": "string"
+              },
+              "include_summary": {
+                "type": "boolean"
+              },
+              "quotes": {
+                "items": {
+                  "maximum": 100000,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "maxItems": 2,
+                "type": "array"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        },
+        {
+          "gesture": false,
+          "id": "dismiss",
+          "kind": "dismiss",
+          "label_ref": "label.dismiss",
+          "payload_schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object"
+          }
+        }
+      ],
+      "allowed_states": [
+        "free",
+        "book_induction/human"
+      ],
+      "caps": {
+        "max_bytes": 4096,
+        "max_depth": 4,
+        "max_items": 10,
+        "max_string": 300
+      },
+      "channels": [
+        "web"
+      ],
+      "description": {
+        "en": "Offers to pass the question to a person at the desk."
+      },
+      "id": "handoff_card",
+      "kind": "handoff_card",
+      "props": {
+        "brief": {
+          "figure": false,
+          "source": "session"
+        },
+        "channel": {
+          "content_ref": "label.channel_desk",
+          "figure": false,
+          "schema": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "source": "lock"
+        },
+        "lead": {
+          "content_ref": "handoff.offer",
+          "figure": false,
+          "schema": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "source": "lock"
+        },
+        "quote_options": {
+          "figure": false,
+          "source": "session"
+        },
+        "reason": {
+          "figure": false,
+          "schema": {
+            "enum": [
+              "user-request",
+              "repetition",
+              "crisis",
+              "gap",
+              "abuse"
+            ],
+            "maxLength": 40,
+            "type": "string"
+          },
+          "source": "model"
+        },
+        "summary": {
+          "figure": false,
+          "schema": {
+            "maxLength": 600,
+            "type": "string"
+          },
+          "source": "model"
+        },
+        "summary_label": {
+          "content_ref": "label.ai_summary",
+          "figure": false,
+          "schema": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "source": "lock"
+        }
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      }
+    },
+    {
+      "a11y": {
+        "label_ref": "label.host",
+        "role": "region"
+      },
+      "actions": [
+        {
+          "gesture": true,
+          "id": "open_link",
+          "kind": "navigate",
+          "label_ref": "label.open",
+          "payload_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "link": {
+                "maxLength": 64,
+                "type": "string"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        }
+      ],
+      "allowed_states": [
+        "free"
+      ],
+      "caps": {
+        "max_bytes": 4096,
+        "max_depth": 4,
+        "max_items": 12,
+        "max_string": 300
+      },
+      "channels": [
+        "web"
+      ],
+      "description": {
+        "en": "A person at the makerspace: the workshop lead or the desk volunteer."
+      },
+      "id": "host_card",
+      "kind": "profile_card",
+      "props": {
+        "bio": {
+          "figure": false,
+          "source": "lock"
+        },
+        "lead": {
+          "figure": false,
+          "schema": {
+            "maxLength": 300,
+            "type": "string"
+          },
+          "source": "model"
+        },
+        "links": {
+          "figure": false,
+          "source": "lock"
+        },
+        "name": {
+          "figure": false,
+          "source": "lock"
+        },
+        "photo": {
+          "figure": false,
+          "source": "lock"
+        },
+        "role": {
+          "figure": false,
+          "source": "lock"
+        }
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "records": [
+        "person.workshop_lead",
+        "person.desk_volunteer"
+      ]
+    },
+    {
+      "a11y": {
+        "label_ref": "label.cover",
+        "role": "region"
+      },
+      "actions": [
+        {
+          "gesture": true,
+          "id": "open_link",
+          "kind": "navigate",
+          "label_ref": "label.open",
+          "link_ref": "link.open_evening",
+          "payload_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "link": {
+                "maxLength": 64,
+                "type": "string"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        }
+      ],
+      "allowed_states": [
+        "free"
+      ],
+      "caps": {
+        "max_bytes": 4096,
+        "max_depth": 4,
+        "max_items": 12,
+        "max_string": 300
+      },
+      "channels": [
+        "web"
+      ],
+      "description": {
+        "en": "The open evening, with a picture."
+      },
+      "id": "evening_cover",
+      "kind": "cover_card",
+      "props": {
+        "description": {
+          "figure": false,
+          "source": "lock"
+        },
+        "image": {
+          "figure": false,
+          "source": "lock"
+        },
+        "lead": {
+          "figure": false,
+          "schema": {
+            "maxLength": 300,
+            "type": "string"
+          },
+          "source": "model"
+        },
+        "tags": {
+          "figure": false,
+          "source": "lock"
+        },
+        "title": {
+          "figure": false,
+          "source": "lock"
+        }
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "records": [
+        "cover.open_evening"
+      ]
+    },
+    {
+      "a11y": {
+        "label_ref": "label.checklist",
+        "role": "list"
+      },
+      "actions": [],
+      "allowed_states": [
+        "free",
+        "book_induction/pick"
+      ],
+      "caps": {
+        "max_bytes": 4096,
+        "max_depth": 4,
+        "max_items": 12,
+        "max_string": 300
+      },
+      "channels": [
+        "web"
+      ],
+      "description": {
+        "en": "A checklist: the steps before an induction, or who a day pass is for."
+      },
+      "id": "induction_checklist",
+      "kind": "checklist_card",
+      "props": {
+        "group_labels": {
+          "figure": false,
+          "source": "lock"
+        },
+        "items": {
+          "figure": false,
+          "source": "lock"
+        },
+        "state_labels": {
+          "figure": false,
+          "source": "lock"
+        },
+        "title": {
+          "figure": false,
+          "source": "lock"
+        },
+        "variant": {
+          "figure": false,
+          "source": "lock"
+        }
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "records": [
+        "checklist.before_induction",
+        "checklist.day_pass"
+      ]
+    },
+    {
+      "a11y": {
+        "label_ref": "label.community",
+        "role": "region"
+      },
+      "actions": [
+        {
+          "gesture": true,
+          "id": "join",
+          "kind": "navigate",
+          "label_ref": "label.join",
+          "payload_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "link": {
+                "maxLength": 64,
+                "type": "string"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        }
+      ],
+      "allowed_states": [
+        "free"
+      ],
+      "caps": {
+        "max_bytes": 4096,
+        "max_depth": 4,
+        "max_items": 12,
+        "max_string": 300
+      },
+      "channels": [
+        "web"
+      ],
+      "description": {
+        "en": "The members' forum, with a join button."
+      },
+      "id": "forum_card",
+      "kind": "community_card",
+      "props": {
+        "description": {
+          "figure": false,
+          "source": "lock"
+        },
+        "image": {
+          "figure": false,
+          "source": "lock"
+        },
+        "join": {
+          "figure": false,
+          "source": "lock"
+        },
+        "member_count": {
+          "figure": true,
+          "source": "lock"
+        },
+        "name": {
+          "figure": false,
+          "source": "lock"
+        }
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "records": [
+        "community.forum"
+      ]
+    },
+    {
+      "a11y": {
+        "label_ref": "label.calendar",
+        "role": "list"
+      },
+      "actions": [
+        {
+          "gesture": true,
+          "id": "open_link",
+          "kind": "navigate",
+          "label_ref": "label.open",
+          "payload_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "link": {
+                "maxLength": 64,
+                "type": "string"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        }
+      ],
+      "allowed_states": [
+        "free"
+      ],
+      "caps": {
+        "max_bytes": 8192,
+        "max_depth": 4,
+        "max_items": 12,
+        "max_string": 300
+      },
+      "channels": [
+        "web"
+      ],
+      "description": {
+        "en": "The upcoming events: the open evening and the online questions evening."
+      },
+      "id": "events_card",
+      "kind": "calendar_card",
+      "props": {
+        "events": {
+          "figure": true,
+          "source": "lock"
+        },
+        "lead": {
+          "figure": false,
+          "schema": {
+            "maxLength": 300,
+            "type": "string"
+          },
+          "source": "model"
+        }
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "records": [
+        "ev_open_evening",
+        "ev_online_qa"
+      ]
+    },
+    {
+      "a11y": {
+        "label_ref": "label.board",
+        "role": "region"
+      },
+      "actions": [],
+      "allowed_states": [
+        "free"
+      ],
+      "caps": {
+        "max_bytes": 16384,
+        "max_depth": 4,
+        "max_items": 20,
+        "max_string": 300
+      },
+      "channels": [
+        "web"
+      ],
+      "description": {
+        "en": "This month's workshop programme, as a board."
+      },
+      "id": "programme_board",
+      "kind": "kanban_card",
+      "props": {
+        "columns": {
+          "figure": true,
+          "source": "lock"
+        }
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "records": [
+        "board.month"
+      ]
+    },
+    {
+      "a11y": {
+        "label_ref": "label.feedback_card",
+        "role": "region"
+      },
+      "actions": [
+        {
+          "commitment": "send_feedback",
+          "gesture": true,
+          "id": "send_anon",
+          "kind": "commit",
+          "label_ref": "label.send_anon",
+          "payload_schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object"
+          }
+        },
+        {
+          "commitment": "send_feedback",
+          "gesture": true,
+          "id": "send_named",
+          "kind": "commit",
+          "label_ref": "label.send_named",
+          "payload_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "maxLength": 80,
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "type": "object"
+          }
+        },
+        {
+          "gesture": true,
+          "id": "dont_send",
+          "kind": "dismiss",
+          "label_ref": "label.dont_send",
+          "payload_schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object"
+          }
+        }
+      ],
+      "allowed_states": [
+        "feedback/confirm"
+      ],
+      "caps": {
+        "max_bytes": 4096,
+        "max_depth": 2,
+        "max_items": 5,
+        "max_string": 500
+      },
+      "channels": [
+        "web"
+      ],
+      "description": {
+        "en": "Asks whether to pass the feedback on, quoting it."
+      },
+      "id": "feedback_confirm",
+      "kind": "confirm_card",
+      "props": {
+        "lead": {
+          "content_ref": "feedback.confirm",
+          "figure": false,
+          "schema": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "source": "lock"
+        },
+        "name_label": {
+          "content_ref": "label.name_field",
+          "figure": false,
+          "schema": {
+            "maxLength": 40,
+            "type": "string"
+          },
+          "source": "lock"
+        },
+        "quote": {
+          "figure": false,
+          "schema": {
+            "maxLength": 500,
+            "type": "string"
+          },
+          "source": "session"
+        }
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q29"
+        ]
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "by": "owner",
+      "date": "2026-12-01",
+      "decision": "The desk answers membership, visits and safety inductions, and books inductions; storage, cancellations and unknowns go to the desk.",
+      "id": "DEC-001",
+      "scope": "scope",
+      "status": "approved"
+    },
+    {
+      "by": "owner",
+      "date": "2026-12-01",
+      "decision": "English and Spanish, informal address, English by default.",
+      "id": "DEC-002",
+      "scope": "languages",
+      "status": "deprecated"
+    },
+    {
+      "by": "owner",
+      "date": "2026-12-01",
+      "decision": "Induction length is 90 minutes (website) not 60 (2025 flyer).",
+      "id": "DEC-003",
+      "scope": "facts",
+      "status": "approved"
+    },
+    {
+      "by": "owner",
+      "date": "2026-12-01",
+      "decision": "Bookings and hand-offs happen only through a button the person presses, after a read-back.",
+      "id": "DEC-004",
+      "scope": "commitments",
+      "status": "approved"
+    },
+    {
+      "by": "owner",
+      "date": "2026-12-01",
+      "decision": "First name and email are asked only to book, kept with the booking record, never sent to the model; the email is repeated only masked.",
+      "id": "DEC-005",
+      "scope": "privacy",
+      "status": "approved"
+    },
+    {
+      "by": "owner",
+      "date": "2026-12-01",
+      "decision": "English, Spanish, French and Dutch; informal address in English, Spanish and Dutch, formal in French; English by default.",
+      "id": "DEC-006",
+      "scope": "languages",
+      "status": "deprecated",
+      "supersedes": "DEC-002"
+    },
+    {
+      "by": "owner",
+      "date": "2026-12-01",
+      "decision": "Free voice by default; the booking keeps approved wording where it asks for the first name and the email and where it reads the booking back, the no-slots line before the hand-off is approved, and the anonymous feedback flow keeps approved wording throughout.",
+      "id": "DEC-007",
+      "scope": "voice",
+      "status": "approved"
+    },
+    {
+      "by": "owner",
+      "date": "2026-12-01",
+      "decision": "Anonymous feedback is passed on only after the person taps a choice under their own quoted words; a name is attached only when they type it.",
+      "id": "DEC-008",
+      "scope": "feedback",
+      "status": "approved"
+    },
+    {
+      "by": "owner",
+      "date": "2026-12-01",
+      "decision": "A hand-off carries a brief: the intents, what stayed unanswered, an AI summary the person can untick, quotes they tick, and an email only if they type it on the card.",
+      "id": "DEC-009",
+      "scope": "handoff",
+      "status": "approved"
+    },
+    {
+      "by": "owner",
+      "date": "2026-12-01",
+      "decision": "The workshop lead and the desk volunteer agreed to have their names, roles and short bios shown on profile cards (the people are fictional, SPEC 22).",
+      "id": "DEC-010",
+      "scope": "records",
+      "status": "approved"
+    },
+    {
+      "by": "owner",
+      "date": "2026-12-01",
+      "decision": "English only, informal address. Supersedes DEC-006.",
+      "id": "DEC-011",
+      "scope": "languages",
+      "status": "approved",
+      "supersedes": "DEC-006"
+    }
+  ],
+  "escalation": {
+    "channels": [
+      {
+        "address": "desk@example.org",
+        "id": "desk",
+        "kind": "email",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q11"
+          ],
+          "source_ids": [
+            "src.site.home"
+          ]
+        },
+        "response_time_fact": "fact.desk",
+        "status": "confirmed"
+      }
+    ],
+    "payload": {
+      "brief": {
+        "quotes_max": 2,
+        "summary": true,
+        "summary_max_words": 60
+      },
+      "contact": {
+        "field": "handoff_email"
+      },
+      "exclude_personal_without_consent": true,
+      "fields": [
+        "intent",
+        "reason",
+        "language",
+        "transcript_ref",
+        "brief"
+      ]
+    },
+    "triggers": [
+      {
+        "action": "offer-handoff",
+        "before_any_question": false,
+        "channel": "desk",
+        "content_ref": "handoff.offer",
+        "id": "user-request",
+        "kind": "user-request",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q06"
+          ]
+        },
+        "recogniser": {
+          "corpus": {
+            "must_match": {
+              "en": [
+                "Can I talk to a person?",
+                "I want to speak to a human please.",
+                "Can I talk to someone at the desk?"
+              ]
+            },
+            "must_not_match": {
+              "en": [
+                "I don't need to talk to a person.",
+                "Is the desk staffed on Sundays?",
+                "How many people join an induction?"
+              ]
+            }
+          },
+          "negations": {
+            "en": [
+              "don't need",
+              "do not need",
+              "don't want"
+            ]
+          },
+          "phrases": {
+            "en": [
+              "talk to a person",
+              "talk to a real person",
+              "speak to a human",
+              "speak to a person",
+              "talk to someone",
+              "talk to a human"
+            ]
+          }
+        }
+      },
+      {
+        "action": "offer-handoff",
+        "before_any_question": false,
+        "channel": "desk",
+        "content_ref": "handoff.offer",
+        "id": "repetition",
+        "kind": "repetition",
+        "provenance": {
+          "class": "default",
+          "decided": "2026-12-01"
+        },
+        "threshold": 2
+      },
+      {
+        "action": "handoff-now",
+        "before_any_question": true,
+        "channel": "desk",
+        "content_ref": "crisis.injury",
+        "id": "crisis",
+        "kind": "crisis",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q23"
+          ],
+          "source_ids": [
+            "src.site.safety"
+          ]
+        },
+        "recogniser": {
+          "corpus": {
+            "must_match": {
+              "en": [
+                "Someone is hurt in the wood shop.",
+                "There was an accident at the lathe.",
+                "My friend is bleeding."
+              ]
+            },
+            "must_not_match": {
+              "en": [
+                "Is the wood shop safe?",
+                "Do you sell first aid kits?",
+                "How do I book an induction?"
+              ]
+            }
+          },
+          "phrases": {
+            "en": [
+              "someone is hurt",
+              "someone got hurt",
+              "accident",
+              "cut myself",
+              "bleeding",
+              "injured",
+              "in danger",
+              "hurt myself",
+              "kill myself"
+            ]
+          }
+        }
+      },
+      {
+        "action": "offer-handoff",
+        "before_any_question": false,
+        "channel": "desk",
+        "content_ref": "wellbeing.kind",
+        "id": "wellbeing",
+        "kind": "wellbeing",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q23"
+          ]
+        },
+        "recogniser": {
+          "corpus": {
+            "must_match": {
+              "en": [
+                "I'm so stressed about everything lately.",
+                "Honestly I feel burned out at the moment.",
+                "I've been feeling low this week."
+              ]
+            },
+            "must_not_match": {
+              "en": [
+                "When are you open?",
+                "Is the wood shop busy on Saturdays?",
+                "Do I need an induction for the laser cutter?"
+              ]
+            }
+          },
+          "phrases": {
+            "en": [
+              "so stressed",
+              "really stressed",
+              "feeling overwhelmed",
+              "feel overwhelmed",
+              "burned out",
+              "burnt out",
+              "feeling low",
+              "feeling down"
+            ]
+          }
+        }
+      },
+      {
+        "action": "offer-handoff",
+        "before_any_question": false,
+        "channel": "desk",
+        "content_ref": "gap.generic",
+        "id": "gap",
+        "kind": "gap",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q10"
+          ]
+        }
+      },
+      {
+        "action": "warn-then-end",
+        "before_any_question": false,
+        "channel": "desk",
+        "content_ref": "abuse.warning",
+        "id": "abuse",
+        "kind": "abuse",
+        "provenance": {
+          "class": "default",
+          "decided": "2026-12-01"
+        }
+      },
+      {
+        "action": "offer-handoff",
+        "before_any_question": false,
+        "channel": "desk",
+        "content_ref": "protest.offer",
+        "id": "protest",
+        "kind": "protest",
+        "provenance": {
+          "class": "default",
+          "decided": "2026-12-02"
+        },
+        "recogniser": {
+          "corpus": {
+            "must_match": {
+              "en": [
+                "That's not fair.",
+                "This is ridiculous.",
+                "You are useless."
+              ]
+            },
+            "must_not_match": {
+              "en": [
+                "That's fair, thanks.",
+                "When are you open?",
+                "How much is membership?",
+                "Is the laser cutter useless for acrylic?"
+              ]
+            }
+          },
+          "phrases": {
+            "en": [
+              "not fair",
+              "unfair",
+              "ridiculous",
+              "makes no sense",
+              "really annoyed",
+              "so frustrating",
+              "useless",
+              "no help at all",
+              "unacceptable",
+              "don't accept that",
+              "kidding me",
+              "angry about",
+              "absurd",
+              "is a joke",
+              "furious",
+              "waste of time",
+              "seriously",
+              "thanks for nothing"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "fact_topics": [
+    {
+      "id": "hours",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      },
+      "recogniser": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "What are your opening hours?",
+              "When are you open?",
+              "When do you close on Saturday?"
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "How much is a day pass?",
+              "Can I book an induction?",
+              "Where is the space?"
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "opening hours",
+            "open",
+            "opening times",
+            "close"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pricing",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      },
+      "recogniser": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "How much is membership?",
+              "What are your prices?",
+              "What does a day pass cost?"
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "When are you open?",
+              "Can I book an induction?",
+              "Where is the space?"
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "price",
+            "prices",
+            "cost",
+            "how much",
+            "membership fee"
+          ]
+        }
+      },
+      "tags": [
+        {
+          "id": "concession",
+          "recogniser": {
+            "corpus": {
+              "must_match": {
+                "en": [
+                  "Is there a student price?",
+                  "Do you have a concession rate?",
+                  "I am a student, what does it cost?"
+                ]
+              },
+              "must_not_match": {
+                "en": [
+                  "When are you open?",
+                  "How long is an induction?",
+                  "Where is the space?"
+                ]
+              }
+            },
+            "phrases": {
+              "en": [
+                "student",
+                "students",
+                "concession",
+                "over 65"
+              ]
+            }
+          }
+        },
+        {
+          "id": "daypass",
+          "recogniser": {
+            "corpus": {
+              "must_match": {
+                "en": [
+                  "How much is a day pass?",
+                  "Can I buy a day pass?",
+                  "What does the day pass cover?"
+                ]
+              },
+              "must_not_match": {
+                "en": [
+                  "How much is membership?",
+                  "When are you open?",
+                  "Can I book an induction?"
+                ]
+              }
+            },
+            "phrases": {
+              "en": [
+                "day pass"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "inductions",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      },
+      "recogniser": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "How long is an induction?",
+              "Do I need an induction for the machines?",
+              "What shoes should I wear?"
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "When are you open?",
+              "How much is membership?",
+              "Where is the space?"
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "induction",
+            "inductions",
+            "machine",
+            "machines",
+            "shoes"
+          ]
+        }
+      }
+    },
+    {
+      "id": "joining",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      },
+      "recogniser": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "How do I join?",
+              "How can I become a member?",
+              "What is the minimum age?"
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "When are you open?",
+              "How long is an induction?",
+              "Where is the space?"
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "join",
+            "become a member",
+            "minimum age",
+            "how old"
+          ]
+        }
+      }
+    },
+    {
+      "id": "visiting",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      },
+      "recogniser": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "Can I visit before joining?",
+              "When is the open evening?",
+              "Is there parking?"
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "How much is membership?",
+              "How long is an induction?",
+              "What is the minimum age?"
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "visit",
+            "open evening",
+            "parking"
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      },
+      "recogniser": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "Where is the space?",
+              "What is your address?",
+              "Do you have a phone number?"
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "How much is membership?",
+              "When are you open?",
+              "How long is an induction?"
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "address",
+            "where is",
+            "email",
+            "phone"
+          ]
+        }
+      }
+    },
+    {
+      "id": "community",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      },
+      "recogniser": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "Is there a members' forum?",
+              "How do I join the forum?",
+              "Is there a community online?"
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "When are you open?",
+              "How much is membership?",
+              "Where is the space?"
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "forum",
+            "community"
+          ]
+        }
+      }
+    },
+    {
+      "id": "events",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      },
+      "recogniser": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "What events are coming up?",
+              "Is there an event this month?",
+              "What is the workshop programme?"
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "How much is membership?",
+              "Where is the space?",
+              "How long is an induction?"
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "events",
+            "event",
+            "workshop programme",
+            "what's on"
+          ]
+        }
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "fact.hours",
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "15346801a5d1f6aaa02d3d863921b032fbc51733a47e974f4bb9022cf2d05c1b",
+            "source_id": "src.site.home"
+          }
+        ],
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.home"
+        ],
+        "spans": [
+          {
+            "paragraph": 4,
+            "source_id": "src.site.home"
+          }
+        ]
+      },
+      "statement": {
+        "en": "Open Tuesday to Friday 16:00 to 22:00, Saturday and Sunday 10:00 to 18:00; closed Monday."
+      },
+      "status": "known",
+      "topic": "hours"
+    },
+    {
+      "criticality": "financial",
+      "id": "fact.price.monthly",
+      "key": "membership.price_monthly",
+      "labels": {
+        "en": [
+          "membership",
+          "full",
+          "month"
+        ]
+      },
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "186d7c72dae87a5d9dfd6be02ff24f451a8017ab55e7abae38e348b105371c1d",
+            "source_id": "src.site.membership"
+          },
+          {
+            "sha256": "7a2ee02d573cb08532179467ac31c7e52a3176c223098a51eed0ed841b8c048f",
+            "source_id": "src.flyer.2025"
+          }
+        ],
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.membership",
+          "src.flyer.2025"
+        ],
+        "spans": [
+          {
+            "paragraph": 3,
+            "source_id": "src.site.membership"
+          }
+        ]
+      },
+      "statement": {
+        "en": "Full membership costs 40.00 EUR per month."
+      },
+      "status": "known",
+      "topic": "pricing",
+      "value": {
+        "canonical": "40.00 EUR",
+        "display": {
+          "en": "40.00 EUR"
+        },
+        "type": "money"
+      }
+    },
+    {
+      "criticality": "financial",
+      "id": "fact.price.concession",
+      "key": "membership.price_concession",
+      "labels": {
+        "en": [
+          "concession",
+          "student",
+          "students"
+        ]
+      },
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "186d7c72dae87a5d9dfd6be02ff24f451a8017ab55e7abae38e348b105371c1d",
+            "source_id": "src.site.membership"
+          }
+        ],
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.membership"
+        ],
+        "spans": [
+          {
+            "paragraph": 3,
+            "source_id": "src.site.membership"
+          }
+        ]
+      },
+      "statement": {
+        "en": "Concession membership costs 25.00 EUR per month for students and people over 65."
+      },
+      "status": "known",
+      "tags": [
+        "concession"
+      ],
+      "topic": "pricing",
+      "value": {
+        "canonical": "25.00 EUR",
+        "display": {
+          "en": "25.00 EUR"
+        },
+        "type": "money"
+      }
+    },
+    {
+      "criticality": "financial",
+      "id": "fact.price.daypass",
+      "key": "day_pass.price",
+      "labels": {
+        "en": [
+          "day pass"
+        ]
+      },
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "186d7c72dae87a5d9dfd6be02ff24f451a8017ab55e7abae38e348b105371c1d",
+            "source_id": "src.site.membership"
+          }
+        ],
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.membership"
+        ],
+        "spans": [
+          {
+            "paragraph": 3,
+            "source_id": "src.site.membership"
+          }
+        ]
+      },
+      "statement": {
+        "en": "A day pass costs 12.00 EUR and covers hand tools only."
+      },
+      "status": "known",
+      "tags": [
+        "daypass"
+      ],
+      "topic": "pricing",
+      "value": {
+        "canonical": "12.00 EUR",
+        "display": {
+          "en": "12.00 EUR"
+        },
+        "type": "money"
+      }
+    },
+    {
+      "criticality": "safety",
+      "id": "fact.induction.required",
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "0f0c77a10f2781c7f26eb6010e5daf322666d90476e8e7268fd1c494c4d3e465",
+            "source_id": "src.site.inductions"
+          }
+        ],
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.inductions"
+        ]
+      },
+      "statement": {
+        "en": "A safety induction is required before using any powered machine."
+      },
+      "status": "known",
+      "topic": "inductions"
+    },
+    {
+      "decision_id": "DEC-003",
+      "id": "fact.induction.length",
+      "key": "induction.length",
+      "labels": {
+        "en": [
+          "induction",
+          "lasts"
+        ]
+      },
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "0f0c77a10f2781c7f26eb6010e5daf322666d90476e8e7268fd1c494c4d3e465",
+            "source_id": "src.site.inductions"
+          },
+          {
+            "sha256": "7a2ee02d573cb08532179467ac31c7e52a3176c223098a51eed0ed841b8c048f",
+            "source_id": "src.flyer.2025"
+          }
+        ],
+        "class": "restated",
+        "decided": "2026-12-01",
+        "decision_id": "DEC-003",
+        "interview_ids": [
+          "int-01#q09"
+        ],
+        "source_ids": [
+          "src.site.inductions",
+          "src.flyer.2025"
+        ],
+        "spans": [
+          {
+            "paragraph": 3,
+            "source_id": "src.site.inductions"
+          }
+        ]
+      },
+      "statement": {
+        "en": "An induction lasts 90 minutes."
+      },
+      "status": "conflict",
+      "topic": "inductions",
+      "value": {
+        "canonical": "90 min",
+        "display": {
+          "en": "90 minutes"
+        },
+        "type": "duration"
+      }
+    },
+    {
+      "id": "fact.induction.cost",
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "0f0c77a10f2781c7f26eb6010e5daf322666d90476e8e7268fd1c494c4d3e465",
+            "source_id": "src.site.inductions"
+          }
+        ],
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.inductions"
+        ]
+      },
+      "statement": {
+        "en": "Inductions are free for members and day-pass holders."
+      },
+      "status": "known",
+      "topic": "inductions"
+    },
+    {
+      "id": "fact.induction.size",
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "0f0c77a10f2781c7f26eb6010e5daf322666d90476e8e7268fd1c494c4d3e465",
+            "source_id": "src.site.inductions"
+          }
+        ],
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.inductions"
+        ],
+        "spans": [
+          {
+            "paragraph": 3,
+            "source_id": "src.site.inductions"
+          }
+        ]
+      },
+      "statement": {
+        "en": "At most 6 people join one induction."
+      },
+      "status": "known",
+      "topic": "inductions"
+    },
+    {
+      "criticality": "safety",
+      "id": "fact.shoes",
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "0f0c77a10f2781c7f26eb6010e5daf322666d90476e8e7268fd1c494c4d3e465",
+            "source_id": "src.site.inductions"
+          }
+        ],
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.inductions"
+        ]
+      },
+      "statement": {
+        "en": "Wear closed shoes; bring nothing else."
+      },
+      "status": "known",
+      "topic": "inductions"
+    },
+    {
+      "companions": [
+        {
+          "anchors": {
+            "en": [
+              "emailing the desk"
+            ]
+          },
+          "id": "by_email"
+        }
+      ],
+      "id": "fact.cancel",
+      "key": "induction.cancel_notice",
+      "labels": {
+        "en": [
+          "cancel"
+        ]
+      },
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "0f0c77a10f2781c7f26eb6010e5daf322666d90476e8e7268fd1c494c4d3e465",
+            "source_id": "src.site.inductions"
+          }
+        ],
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.inductions"
+        ],
+        "spans": [
+          {
+            "paragraph": 5,
+            "source_id": "src.site.inductions"
+          }
+        ]
+      },
+      "statement": {
+        "en": "Cancel an induction at least 24 hours before by emailing the desk."
+      },
+      "status": "known",
+      "topic": "inductions",
+      "value": {
+        "canonical": "1440 min",
+        "display": {
+          "en": "24 hours"
+        },
+        "type": "duration"
+      }
+    },
+    {
+      "companions": [
+        {
+          "anchors": {
+            "en": [
+              "guardian"
+            ]
+          },
+          "id": "guardian_form"
+        }
+      ],
+      "criticality": "legal",
+      "id": "fact.age",
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "186d7c72dae87a5d9dfd6be02ff24f451a8017ab55e7abae38e348b105371c1d",
+            "source_id": "src.site.membership"
+          }
+        ],
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.membership"
+        ],
+        "spans": [
+          {
+            "paragraph": 5,
+            "source_id": "src.site.membership"
+          }
+        ]
+      },
+      "statement": {
+        "en": "The minimum age is 16; under-18s need a guardian's signed form."
+      },
+      "status": "known",
+      "topic": "joining"
+    },
+    {
+      "id": "fact.join",
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "186d7c72dae87a5d9dfd6be02ff24f451a8017ab55e7abae38e348b105371c1d",
+            "source_id": "src.site.membership"
+          }
+        ],
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.membership"
+        ]
+      },
+      "statement": {
+        "en": "To join, come to the desk during opening hours with a photo ID."
+      },
+      "status": "known",
+      "topic": "joining"
+    },
+    {
+      "id": "fact.desk",
+      "key": "desk.reply_time",
+      "labels": {
+        "en": [
+          "reply",
+          "replies"
+        ]
+      },
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "15346801a5d1f6aaa02d3d863921b032fbc51733a47e974f4bb9022cf2d05c1b",
+            "source_id": "src.site.home"
+          }
+        ],
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.home"
+        ],
+        "spans": [
+          {
+            "paragraph": 9,
+            "source_id": "src.site.home"
+          }
+        ]
+      },
+      "statement": {
+        "en": "The staff desk is desk@example.org and replies within 2 working days."
+      },
+      "status": "known",
+      "topic": "contact",
+      "value": {
+        "canonical": "2 d",
+        "display": {
+          "en": "2 working days"
+        },
+        "type": "duration"
+      }
+    },
+    {
+      "id": "fact.address",
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "15346801a5d1f6aaa02d3d863921b032fbc51733a47e974f4bb9022cf2d05c1b",
+            "source_id": "src.site.home"
+          }
+        ],
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.home"
+        ],
+        "spans": [
+          {
+            "paragraph": 7,
+            "source_id": "src.site.home"
+          }
+        ]
+      },
+      "statement": {
+        "en": "The space is at 12 Example Lane."
+      },
+      "status": "known",
+      "topic": "contact"
+    },
+    {
+      "id": "fact.open_evening",
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "0c2196cab0cfe5df7d8d41ffe50149d57e5148fcc442fa85bb7fec5068c36173",
+            "source_id": "src.site.visit"
+          }
+        ],
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.visit"
+        ],
+        "spans": [
+          {
+            "paragraph": 2,
+            "source_id": "src.site.visit"
+          }
+        ]
+      },
+      "statement": {
+        "en": "Visitors are welcome at the open evening on the first Thursday of each month from 18:00; no booking needed."
+      },
+      "status": "known",
+      "topic": "visiting"
+    },
+    {
+      "gap_handling": {
+        "action": "say",
+        "content_ref": "gap.no_phone"
+      },
+      "id": "fact.phone",
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "15346801a5d1f6aaa02d3d863921b032fbc51733a47e974f4bb9022cf2d05c1b",
+            "source_id": "src.site.home"
+          }
+        ],
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q10"
+        ],
+        "source_ids": [
+          "src.site.home"
+        ]
+      },
+      "status": "gap",
+      "topic": "contact"
+    },
+    {
+      "gap_handling": {
+        "action": "handoff",
+        "content_ref": "gap.generic"
+      },
+      "id": "fact.parking",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q10"
+        ]
+      },
+      "status": "gap",
+      "topic": "visiting"
+    },
+    {
+      "id": "fact.forum.members",
+      "key": "forum.member_count",
+      "labels": {
+        "en": [
+          "members"
+        ]
+      },
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "d9185e3cce08fbb6fbe030fd6a0b86de2b0985f0753084fd5258d6970ebf2a3c",
+            "source_id": "src.site.forum"
+          }
+        ],
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.forum"
+        ],
+        "spans": [
+          {
+            "paragraph": 2,
+            "source_id": "src.site.forum"
+          }
+        ]
+      },
+      "statement": {
+        "en": "The members' forum has 240 members."
+      },
+      "status": "known",
+      "topic": "community",
+      "value": {
+        "canonical": "240",
+        "display": {
+          "en": "240"
+        },
+        "type": "number"
+      }
+    },
+    {
+      "id": "fact.forum.join",
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "d9185e3cce08fbb6fbe030fd6a0b86de2b0985f0753084fd5258d6970ebf2a3c",
+            "source_id": "src.site.forum"
+          }
+        ],
+        "class": "restated",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.forum"
+        ],
+        "spans": [
+          {
+            "paragraph": 3,
+            "source_id": "src.site.forum"
+          }
+        ]
+      },
+      "statement": {
+        "en": "Joining the members' forum is free for members."
+      },
+      "status": "known",
+      "topic": "community"
+    },
+    {
+      "id": "fact.evening.next_date",
+      "key": "open_evening.next_date",
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "565639f0bd47c7bbb4b792801b69fcc23ac1ceac162ddb9373d327346371bad9",
+            "source_id": "src.site.events"
+          }
+        ],
+        "class": "restated",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.events"
+        ],
+        "spans": [
+          {
+            "paragraph": 2,
+            "source_id": "src.site.events"
+          }
+        ]
+      },
+      "statement": {
+        "en": "The next open evening is on 2026-04-02."
+      },
+      "status": "known",
+      "topic": "events",
+      "value": {
+        "canonical": "2026-04-02",
+        "display": {
+          "en": "2026-04-02"
+        },
+        "type": "date"
+      }
+    },
+    {
+      "id": "fact.evening.start",
+      "key": "open_evening.start",
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "565639f0bd47c7bbb4b792801b69fcc23ac1ceac162ddb9373d327346371bad9",
+            "source_id": "src.site.events"
+          }
+        ],
+        "class": "restated",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.events"
+        ],
+        "spans": [
+          {
+            "paragraph": 2,
+            "source_id": "src.site.events"
+          }
+        ]
+      },
+      "statement": {
+        "en": "The next open evening starts at 18:00."
+      },
+      "status": "known",
+      "topic": "events",
+      "value": {
+        "canonical": "18:00",
+        "display": {
+          "en": "18:00"
+        },
+        "type": "time"
+      }
+    },
+    {
+      "id": "fact.qa.date",
+      "key": "questions_evening.date",
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "565639f0bd47c7bbb4b792801b69fcc23ac1ceac162ddb9373d327346371bad9",
+            "source_id": "src.site.events"
+          }
+        ],
+        "class": "restated",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.events"
+        ],
+        "spans": [
+          {
+            "paragraph": 3,
+            "source_id": "src.site.events"
+          }
+        ]
+      },
+      "statement": {
+        "en": "The online questions evening for new members is on 2026-03-19."
+      },
+      "status": "known",
+      "topic": "events",
+      "value": {
+        "canonical": "2026-03-19",
+        "display": {
+          "en": "2026-03-19"
+        },
+        "type": "date"
+      }
+    },
+    {
+      "id": "fact.qa.start",
+      "key": "questions_evening.start",
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "565639f0bd47c7bbb4b792801b69fcc23ac1ceac162ddb9373d327346371bad9",
+            "source_id": "src.site.events"
+          }
+        ],
+        "class": "restated",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.events"
+        ],
+        "spans": [
+          {
+            "paragraph": 3,
+            "source_id": "src.site.events"
+          }
+        ]
+      },
+      "statement": {
+        "en": "The online questions evening starts at 19:00."
+      },
+      "status": "known",
+      "topic": "events",
+      "value": {
+        "canonical": "19:00",
+        "display": {
+          "en": "19:00"
+        },
+        "type": "time"
+      }
+    },
+    {
+      "id": "fact.workshop.laser.date",
+      "key": "laser_introduction.date",
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "565639f0bd47c7bbb4b792801b69fcc23ac1ceac162ddb9373d327346371bad9",
+            "source_id": "src.site.events"
+          }
+        ],
+        "class": "restated",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.events"
+        ],
+        "spans": [
+          {
+            "paragraph": 4,
+            "source_id": "src.site.events"
+          }
+        ]
+      },
+      "statement": {
+        "en": "The laser cutter introduction is on 2026-03-21."
+      },
+      "status": "known",
+      "topic": "events",
+      "value": {
+        "canonical": "2026-03-21",
+        "display": {
+          "en": "2026-03-21"
+        },
+        "type": "date"
+      }
+    }
+  ],
+  "facts_policy": {
+    "carry_over": true,
+    "max_facts": 8
+  },
+  "feedback": {
+    "allow_named": true
+  },
+  "flows": [
+    {
+      "entry_intents": [
+        "book_induction"
+      ],
+      "id": "book_induction",
+      "nodes": [
+        {
+          "args": {},
+          "id": "start",
+          "kind": "tool",
+          "next": {
+            "default": "pick",
+            "on": [
+              {
+                "to": "no_slots",
+                "when": {
+                  "event": "empty"
+                }
+              },
+              {
+                "to": "human",
+                "when": {
+                  "event": "error"
+                }
+              }
+            ]
+          },
+          "tool": "list_induction_slots"
+        },
+        {
+          "content_ref": "book.no_slots",
+          "id": "no_slots",
+          "kind": "say",
+          "next": {
+            "default": "human"
+          },
+          "voice": "approved"
+        },
+        {
+          "component": "slot_picker",
+          "content_ref": "book.ask_slot",
+          "facts": {
+            "topics": [
+              "inductions"
+            ]
+          },
+          "human": "book_induction/human",
+          "id": "pick",
+          "kind": "ask",
+          "next": {
+            "default": "name"
+          },
+          "repair": "ladder.default",
+          "slot": "induction_slot",
+          "voice": "free"
+        },
+        {
+          "content_ref": "book.ask_name",
+          "human": "book_induction/human",
+          "id": "name",
+          "kind": "ask",
+          "next": {
+            "default": "email"
+          },
+          "repair": "ladder.default",
+          "slot": "first_name",
+          "voice": "approved"
+        },
+        {
+          "content_ref": "book.ask_email",
+          "human": "book_induction/human",
+          "id": "email",
+          "kind": "ask",
+          "next": {
+            "default": "prepare"
+          },
+          "repair": "ladder.default",
+          "slot": "email",
+          "voice": "approved"
+        },
+        {
+          "args": {
+            "email": {
+              "slot": "email"
+            },
+            "first_name": {
+              "slot": "first_name"
+            },
+            "induction_slot": {
+              "slot": "induction_slot"
+            }
+          },
+          "id": "prepare",
+          "kind": "tool",
+          "next": {
+            "default": "confirm",
+            "on": [
+              {
+                "to": "pick",
+                "when": {
+                  "event": "refused:slot_full"
+                }
+              },
+              {
+                "to": "human",
+                "when": {
+                  "event": "error"
+                }
+              }
+            ]
+          },
+          "tool": "prepare_booking"
+        },
+        {
+          "commitment": "book_induction",
+          "component": "booking_confirm",
+          "content_ref": "book.confirm",
+          "human": "book_induction/human",
+          "id": "confirm",
+          "kind": "confirm",
+          "next": {
+            "default": "done",
+            "on": [
+              {
+                "to": "confirm",
+                "when": {
+                  "event": "commit:refused:stale_readback"
+                }
+              },
+              {
+                "to": "human",
+                "when": {
+                  "event": "commit:error"
+                }
+              },
+              {
+                "to": "pick",
+                "when": {
+                  "event": "action:change"
+                }
+              }
+            ]
+          },
+          "voice": "approved"
+        },
+        {
+          "component": "handoff_card",
+          "content_ref": "handoff.offer",
+          "id": "human",
+          "kind": "handoff",
+          "next": {
+            "default": "handed_off",
+            "on": [
+              {
+                "to": "failed",
+                "when": {
+                  "event": "commit:error"
+                }
+              },
+              {
+                "to": "pick",
+                "when": {
+                  "event": "action:dismiss"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "content_ref": "book.done",
+          "id": "done",
+          "kind": "end",
+          "outcome": "goal"
+        },
+        {
+          "content_ref": "handoff.sent",
+          "id": "handed_off",
+          "kind": "end",
+          "outcome": "handoff"
+        },
+        {
+          "content_ref": "handoff.failed",
+          "id": "failed",
+          "kind": "end",
+          "outcome": "exit"
+        }
+      ],
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q15",
+          "int-01#q16"
+        ],
+        "source_ids": [
+          "src.site.inductions"
+        ]
+      },
+      "start": "start",
+      "title": "Book a safety induction"
+    },
+    {
+      "entry_intents": [
+        "give_feedback"
+      ],
+      "id": "feedback",
+      "nodes": [
+        {
+          "content_ref": "feedback.ask",
+          "human": "book_induction/human",
+          "id": "ask",
+          "kind": "ask",
+          "next": {
+            "default": "confirm"
+          },
+          "repair": "ladder.feedback",
+          "slot": "feedback_text"
+        },
+        {
+          "commitment": "send_feedback",
+          "component": "feedback_confirm",
+          "content_ref": "feedback.confirm",
+          "human": "book_induction/human",
+          "id": "confirm",
+          "kind": "confirm",
+          "next": {
+            "default": "done",
+            "on": [
+              {
+                "to": "failed",
+                "when": {
+                  "event": "commit:error"
+                }
+              },
+              {
+                "to": "confirm",
+                "when": {
+                  "event": "commit:refused:stale_readback"
+                }
+              },
+              {
+                "to": "dropped",
+                "when": {
+                  "event": "action:dont_send"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "content_ref": "feedback.thanks",
+          "id": "done",
+          "kind": "end",
+          "outcome": "goal"
+        },
+        {
+          "content_ref": "feedback.dropped",
+          "id": "dropped",
+          "kind": "end",
+          "outcome": "exit"
+        },
+        {
+          "content_ref": "feedback.failed",
+          "id": "failed",
+          "kind": "end",
+          "outcome": "exit"
+        }
+      ],
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q29"
+        ]
+      },
+      "start": "ask",
+      "title": "Anonymous feedback",
+      "voice": "approved"
+    }
+  ],
+  "intent_taxonomy": {
+    "nodes": [
+      {
+        "description": "Becoming and staying a member: prices, joining, age.",
+        "path": "membership"
+      },
+      {
+        "description": "What membership and a day pass cost.",
+        "path": "membership.prices"
+      },
+      {
+        "description": "How to join.",
+        "path": "membership.joining"
+      },
+      {
+        "description": "The minimum age and the guardian form.",
+        "path": "membership.age"
+      },
+      {
+        "description": "The space itself: hours, visits, machines, community, events.",
+        "path": "space"
+      },
+      {
+        "description": "Opening hours.",
+        "path": "space.hours"
+      },
+      {
+        "description": "Visiting, the address and the open evening.",
+        "path": "space.visiting"
+      },
+      {
+        "description": "Machines, inductions as a requirement, what to wear.",
+        "path": "space.equipment"
+      },
+      {
+        "description": "The members' forum.",
+        "path": "space.community"
+      },
+      {
+        "description": "Open evenings, the questions evening and workshops.",
+        "path": "space.events"
+      },
+      {
+        "description": "Booking and cancelling a safety induction.",
+        "path": "induction"
+      },
+      {
+        "description": "Booking an induction slot.",
+        "path": "induction.book"
+      },
+      {
+        "description": "Cancelling a booked induction.",
+        "path": "induction.cancel"
+      },
+      {
+        "description": "Someone is hurt.",
+        "path": "safety"
+      },
+      {
+        "description": "An injury or accident: the emergency line.",
+        "path": "safety.injury"
+      },
+      {
+        "description": "Telling the organisers something.",
+        "path": "feedback"
+      },
+      {
+        "description": "Anonymous feedback to the organisers.",
+        "path": "feedback.anonymous"
+      },
+      {
+        "description": "Dialogue acts: asking for a person, ending the conversation.",
+        "path": "dialog"
+      },
+      {
+        "description": "The user asks for a person.",
+        "path": "dialog.human"
+      },
+      {
+        "description": "The user ends the conversation.",
+        "path": "dialog.close"
+      },
+      {
+        "description": "Out of scope.",
+        "path": "oos"
+      },
+      {
+        "description": "Anything the desk does not cover.",
+        "path": "oos.general"
+      }
+    ],
+    "oos_corpus": {
+      "en": [
+        "What is the weather like tomorrow?",
+        "Can you recommend a restaurant nearby?",
+        "Who won the match last night?",
+        "How do I fix my bike chain?",
+        "Tell me a joke.",
+        "What is the capital of France?",
+        "Can you write my homework?",
+        "Is the train running late?",
+        "Which laptop should I buy?",
+        "Can you translate this letter for me?"
+      ]
+    },
+    "provenance": {
+      "class": "default",
+      "decided": "2026-12-02"
+    }
+  },
+  "intents": [
+    {
+      "audiences": [
+        "prospective",
+        "member",
+        "visitor"
+      ],
+      "description": "When is the space open?",
+      "handler": {
+        "kind": "answer",
+        "topics": [
+          "hours"
+        ]
+      },
+      "id": "ask_hours",
+      "kind": "informational",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      },
+      "taxonomy": "space.hours"
+    },
+    {
+      "audiences": [
+        "prospective"
+      ],
+      "description": "What does membership or a day pass cost?",
+      "handler": {
+        "kind": "answer",
+        "topics": [
+          "pricing"
+        ]
+      },
+      "id": "ask_prices",
+      "kind": "informational",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      },
+      "taxonomy": "membership.prices"
+    },
+    {
+      "audiences": [
+        "prospective"
+      ],
+      "description": "How do I become a member?",
+      "handler": {
+        "kind": "answer",
+        "topics": [
+          "joining",
+          "pricing"
+        ]
+      },
+      "id": "how_to_join",
+      "kind": "informational",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      },
+      "taxonomy": "membership.joining"
+    },
+    {
+      "audiences": [
+        "prospective"
+      ],
+      "description": "Is there a minimum age?",
+      "handler": {
+        "kind": "answer",
+        "topics": [
+          "joining"
+        ]
+      },
+      "id": "ask_age",
+      "kind": "informational",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      },
+      "taxonomy": "membership.age"
+    },
+    {
+      "audiences": [
+        "visitor",
+        "prospective"
+      ],
+      "description": "Can I visit before joining?",
+      "handler": {
+        "kind": "answer",
+        "topics": [
+          "visiting",
+          "contact"
+        ]
+      },
+      "id": "ask_visit",
+      "kind": "informational",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      },
+      "taxonomy": "space.visiting"
+    },
+    {
+      "audiences": [
+        "member"
+      ],
+      "description": "What do I need to know about inductions and machines?",
+      "handler": {
+        "kind": "answer",
+        "topics": [
+          "inductions"
+        ]
+      },
+      "id": "ask_equipment",
+      "kind": "informational",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      },
+      "taxonomy": "space.equipment"
+    },
+    {
+      "audiences": [
+        "member",
+        "prospective"
+      ],
+      "description": "Book a safety induction slot.",
+      "handler": {
+        "flow": "book_induction",
+        "kind": "flow",
+        "switch": "bookings_open",
+        "switch_off": {
+          "content_ref": "book.closed"
+        }
+      },
+      "id": "book_induction",
+      "kind": "transactional",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q15"
+        ]
+      },
+      "recogniser": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "Can I book a safety induction?",
+              "I'd like an induction slot please",
+              "how do I book an induction"
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "How long is the induction?",
+              "Do I need an induction for the 3D printer?",
+              "What is a makerspace?",
+              "I need to cancel my induction.",
+              "How do I cancel an induction?",
+              "Please cancel the induction on Saturday."
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "book an induction",
+            "safety induction",
+            "induction slot"
+          ]
+        }
+      },
+      "taxonomy": "induction.book"
+    },
+    {
+      "audiences": [
+        "member"
+      ],
+      "description": "Cancel a booked induction.",
+      "handler": {
+        "content_ref": "cancel.handoff",
+        "kind": "handoff"
+      },
+      "id": "cancel_induction",
+      "kind": "obligation",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q06"
+        ]
+      },
+      "recogniser": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "I need to cancel my induction.",
+              "How do I cancel an induction?",
+              "Please cancel the induction on Saturday."
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "Can I book an induction?",
+              "How long is an induction?",
+              "Can I cancel my membership?",
+              "Can I book a safety induction?",
+              "I'd like an induction slot please",
+              "how do I book an induction"
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "cancel my induction",
+            "cancel an induction",
+            "cancel the induction"
+          ]
+        }
+      },
+      "taxonomy": "induction.cancel"
+    },
+    {
+      "description": "Talk to a person at the desk.",
+      "handler": {
+        "content_ref": "handoff.offer",
+        "kind": "handoff"
+      },
+      "id": "request_human",
+      "kind": "obligation",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q06"
+        ]
+      },
+      "recogniser": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "Can I talk to a person?",
+              "I want to speak to a human please.",
+              "Can I talk to someone at the desk?"
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "I don't need to talk to a person.",
+              "Is the desk staffed on Sundays?",
+              "How many people join an induction?",
+              "That's all, thanks.",
+              "Goodbye!",
+              "Nothing else, thank you."
+            ]
+          }
+        },
+        "negations": {
+          "en": [
+            "don't need",
+            "do not need",
+            "don't want"
+          ]
+        },
+        "phrases": {
+          "en": [
+            "talk to a person",
+            "talk to a real person",
+            "speak to a human",
+            "speak to a person",
+            "talk to someone"
+          ]
+        }
+      },
+      "taxonomy": "dialog.human"
+    },
+    {
+      "description": "Someone is hurt.",
+      "handler": {
+        "content_ref": "crisis.injury",
+        "kind": "handoff"
+      },
+      "id": "injury",
+      "kind": "obligation",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q23"
+        ]
+      },
+      "recogniser": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "Someone is hurt in the wood shop.",
+              "There was an accident at the lathe.",
+              "My friend is bleeding."
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "Is the wood shop safe?",
+              "Do you sell first aid kits?",
+              "How do I book an induction?"
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "someone is hurt",
+            "someone got hurt",
+            "accident",
+            "cut myself",
+            "bleeding",
+            "injured"
+          ]
+        }
+      },
+      "taxonomy": "safety.injury"
+    },
+    {
+      "audiences": [
+        "member",
+        "prospective"
+      ],
+      "description": "Is there a members' forum?",
+      "handler": {
+        "kind": "answer",
+        "topics": [
+          "community"
+        ]
+      },
+      "id": "ask_community",
+      "kind": "informational",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "taxonomy": "space.community"
+    },
+    {
+      "audiences": [
+        "visitor",
+        "member",
+        "prospective"
+      ],
+      "description": "What events and workshops are coming up?",
+      "handler": {
+        "kind": "answer",
+        "topics": [
+          "events"
+        ]
+      },
+      "id": "ask_events",
+      "kind": "informational",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "taxonomy": "space.events"
+    },
+    {
+      "description": "Anything not about the makerspace.",
+      "handler": {
+        "content_ref": "fallback.offtopic",
+        "kind": "content"
+      },
+      "id": "out_of_scope",
+      "kind": "informational",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q07"
+        ]
+      },
+      "taxonomy": "oos.general"
+    },
+    {
+      "description": "Give the organisers feedback without a name.",
+      "handler": {
+        "flow": "feedback",
+        "kind": "flow"
+      },
+      "id": "give_feedback",
+      "kind": "anonymous_feedback",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q29"
+        ]
+      },
+      "recogniser": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "I want to give anonymous feedback.",
+              "Can I leave feedback anonymously?",
+              "I have a complaint without giving my name."
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "When does the desk open?",
+              "Can I book an induction?",
+              "I want to talk to a person."
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "anonymous feedback",
+            "feedback anonymously",
+            "without giving my name"
+          ]
+        }
+      },
+      "taxonomy": "feedback.anonymous"
+    },
+    {
+      "description": "The user ends the conversation.",
+      "handler": {
+        "closing": "bye",
+        "kind": "close"
+      },
+      "id": "dialog.close",
+      "kind": "transactional",
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-02"
+      },
+      "recogniser": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "That's all, thanks.",
+              "Goodbye!",
+              "Nothing else, thank you."
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "Can I talk to a person?",
+              "I want to speak to a human please.",
+              "Can I talk to someone at the desk?"
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "that's all",
+            "that is all",
+            "goodbye",
+            "nothing else"
+          ]
+        }
+      },
+      "taxonomy": "dialog.close"
+    }
+  ],
+  "interviews": [
+    {
+      "answers": [
+        {
+          "id": "q01",
+          "question": "In one sentence, what should this assistant do for people?",
+          "summary": "Answer questions about membership, visits and safety inductions, and book inductions."
+        },
+        {
+          "id": "q02",
+          "question": "What should it never do, even if asked nicely?",
+          "summary": "Never claim a booking it did not make, never guess prices, never advise in an emergency."
+        },
+        {
+          "id": "q03",
+          "question": "Who writes to it? Name each group and what they usually want.",
+          "summary": "Prospective members, current members and visitors."
+        },
+        {
+          "id": "q06",
+          "question": "Which questions must always go to a person, and why?",
+          "summary": "Storage, cancellations and unanswered questions go to the desk."
+        },
+        {
+          "id": "q07",
+          "question": "Which topics are off limits, and what should it say instead?",
+          "summary": "Off-topic questions get the scope line."
+        },
+        {
+          "id": "q09",
+          "question": "Here are the conflicts capture found. Which source wins for each?",
+          "summary": "Induction length: the website (90 minutes) wins over the old flyer."
+        },
+        {
+          "id": "q10",
+          "question": "Here are the gaps capture found. For each: should it hand off, or say it does not know?",
+          "summary": "No phone number: say so and give the desk email. Parking: hand off."
+        },
+        {
+          "id": "q11",
+          "question": "Where does a hand-off go (address or form), and is it monitored?",
+          "summary": "Hand-offs go to desk@example.org, which is monitored."
+        },
+        {
+          "id": "q12",
+          "question": "How fast does a person reply, and what should the assistant promise?",
+          "summary": "A person replies within 2 working days."
+        },
+        {
+          "id": "q13",
+          "question": "What should a hand-off carry: the question, the details given, the transcript?",
+          "summary": "Hand-offs carry intent, reason and language; the transcript only with consent."
+        },
+        {
+          "id": "q14",
+          "question": "How should it say it is automated? Approve the exact sentence.",
+          "summary": "Disclosure approved in English and Spanish."
+        },
+        {
+          "id": "q15",
+          "question": "What may it do for someone (book, register, send)?",
+          "summary": "It may book inductions and send questions to the desk."
+        },
+        {
+          "id": "q16",
+          "question": "For each action, what must the person see and confirm before it happens?",
+          "summary": "Read back slot, first name and email before booking."
+        },
+        {
+          "id": "q17",
+          "question": "What personal details may it ask for, and why?",
+          "summary": "First name and email, only for bookings."
+        },
+        {
+          "id": "q18",
+          "question": "What may be kept, for how long, and what may be repeated back?",
+          "summary": "Keep with the booking; repeat the name, mask the email."
+        },
+        {
+          "id": "q19",
+          "question": "Pick three words for how it should sound, and three it must never sound like.",
+          "summary": "Plain, friendly, brief; never pushy or chatty."
+        },
+        {
+          "id": "q20",
+          "question": "Which words do you avoid, and what do you say instead?",
+          "summary": "Say induction, not course."
+        },
+        {
+          "id": "q21",
+          "question": "Which languages, and is the address formal or informal in each?",
+          "summary": "English and Spanish, informal."
+        },
+        {
+          "id": "q22",
+          "question": "Any character rules (no emoji, no long dashes, diacritics kept or dropped)?",
+          "summary": "No emoji, no long dashes, no exclamation marks."
+        },
+        {
+          "id": "q23",
+          "question": "If someone is hurt, upset or in danger, what must it say first?",
+          "summary": "Crisis: call your local emergency number now. Upset but not in danger: a kind line, not a counsellor, and the offer of a person at the desk."
+        },
+        {
+          "id": "q24",
+          "question": "What changes by season or phase (open or closed bookings, campaigns)?",
+          "summary": "Induction bookings can be open or closed."
+        },
+        {
+          "id": "q25",
+          "question": "What does a good conversation end with?",
+          "summary": "Ends with an answer, a booking or a hand-off."
+        },
+        {
+          "id": "q26",
+          "question": "Which voice should it use: its own words within the facts, or only approved text?",
+          "summary": "Free voice by default; approved wording on the name, email and confirm steps of the booking."
+        },
+        {
+          "id": "q27",
+          "question": "Which languages, and is the address formal or informal in each?",
+          "summary": "English, Spanish, French (formal) and Dutch (informal)."
+        },
+        {
+          "id": "q28",
+          "question": "Which cards may it show: people, events, the forum, checklists, the programme?",
+          "summary": "Profile, cover, checklist, community, calendar and programme cards, from the website pages."
+        },
+        {
+          "id": "q29",
+          "question": "May people send feedback without giving their name?",
+          "summary": "Anonymous feedback with a confirm step; a name only when the person types it."
+        },
+        {
+          "id": "q30",
+          "question": "What should a hand-off to a person carry?",
+          "summary": "A brief with an optional AI summary, chosen quotes and an optional contact email."
+        }
+      ],
+      "date": "2026-12-01",
+      "id": "int-01",
+      "record": "capture/interview.json",
+      "respondent_role": "Membership coordinator",
+      "sha256": "f713cec2ce43ff7a97973f44f7dee74438ef64e2859f898bd5fbf7d8480ba3e0"
+    }
+  ],
+  "links": [
+    {
+      "id": "site",
+      "label": {
+        "en": "Our website"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.home"
+        ]
+      },
+      "url": "https://makerspace.example.org/"
+    },
+    {
+      "id": "inductions_page",
+      "label": {
+        "en": "Safety inductions"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.inductions"
+        ]
+      },
+      "url": "https://makerspace.example.org/inductions"
+    },
+    {
+      "alt": {
+        "en": "Visitors around a workbench at the open evening"
+      },
+      "id": "img.open_evening",
+      "kind": "image",
+      "label": {
+        "en": "The open evening"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "url": "https://makerspace.example.org/img/open-evening.jpg"
+    },
+    {
+      "alt": {
+        "en": "Members sharing a project on a laptop"
+      },
+      "id": "img.forum",
+      "kind": "image",
+      "label": {
+        "en": "The members' forum"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "url": "https://makerspace.example.org/img/forum.jpg"
+    },
+    {
+      "alt": {
+        "en": "The workshop lead at the laser cutter"
+      },
+      "id": "img.workshop_lead",
+      "kind": "image",
+      "label": {
+        "en": "The workshop lead"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "url": "https://makerspace.example.org/img/workshop-lead.jpg"
+    },
+    {
+      "id": "link.forum",
+      "label": {
+        "en": "Members' forum"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "url": "https://forum.makerspace.example.org/"
+    },
+    {
+      "id": "link.open_evening",
+      "label": {
+        "en": "Open evening page"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "url": "https://makerspace.example.org/open-evening"
+    },
+    {
+      "id": "link.qa",
+      "label": {
+        "en": "Online questions evening"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "url": "https://makerspace.example.org/qa"
+    }
+  ],
+  "meta": {
+    "channels": [
+      "web"
+    ],
+    "created": "2026-12-01",
+    "defaultLanguage": "en",
+    "engine": {
+      "minVersion": "0.1.0"
+    },
+    "id": "makerspace-desk",
+    "languages": [
+      "en"
+    ],
+    "lineage": [
+      {
+        "changed": [
+          "cancel.handoff",
+          "crisis",
+          "fact.address",
+          "fact.age",
+          "fact.cancel",
+          "fact.desk",
+          "fact.hours",
+          "fact.induction.length",
+          "fact.induction.size",
+          "fact.open_evening",
+          "fact.price.concession",
+          "fact.price.daypass",
+          "fact.price.monthly",
+          "facts_card",
+          "handoff.sent",
+          "user-request"
+        ],
+        "class": "major",
+        "lockHash": "3c586c6d4d7aaaeda8548d19745a3f24df476767893dd43f25a7d5d4f4971687",
+        "version": "1.0.0"
+      },
+      {
+        "changed": [
+          "cancel.handoff",
+          "fact.address",
+          "fact.age",
+          "fact.cancel",
+          "fact.desk",
+          "fact.hours",
+          "fact.induction.length",
+          "fact.induction.size",
+          "fact.open_evening",
+          "fact.price.concession",
+          "fact.price.daypass",
+          "fact.price.monthly",
+          "handoff.sent"
+        ],
+        "class": "patch",
+        "lockHash": "7551b3208ebb138e2828ad48cadf017de8025ae8a7c31e49daad47386969759f",
+        "version": "2.0.0"
+      },
+      {
+        "changed": [
+          "DEC-002",
+          "DEC-006",
+          "DEC-007",
+          "DEC-008",
+          "DEC-009",
+          "DEC-010",
+          "abuse.warning",
+          "ask_community",
+          "ask_events",
+          "banned",
+          "board.month",
+          "book.ask_email",
+          "book.ask_name",
+          "book.ask_slot",
+          "book.closed",
+          "book.confirm",
+          "book.done",
+          "book.no_slots",
+          "book.slot_full",
+          "book.stale",
+          "book_induction",
+          "booking_confirm",
+          "cancel.handoff",
+          "cancel_induction",
+          "checklist.before_induction",
+          "checklist.day_pass",
+          "community",
+          "community.forum",
+          "contact",
+          "course",
+          "cover.open_evening",
+          "crisis",
+          "crisis.injury",
+          "dash",
+          "disclosure.ai",
+          "escalation",
+          "ev_online_qa",
+          "ev_open_evening",
+          "evening_cover",
+          "events",
+          "events_card",
+          "exclaim",
+          "fact.address",
+          "fact.age",
+          "fact.cancel",
+          "fact.desk",
+          "fact.evening.next_date",
+          "fact.evening.start",
+          "fact.forum.join",
+          "fact.forum.members",
+          "fact.hours",
+          "fact.induction.cost",
+          "fact.induction.length",
+          "fact.induction.required",
+          "fact.induction.size",
+          "fact.join",
+          "fact.open_evening",
+          "fact.price.concession",
+          "fact.price.daypass",
+          "fact.price.monthly",
+          "fact.qa.date",
+          "fact.qa.start",
+          "fact.shoes",
+          "fact.workshop.laser.date",
+          "facts_card",
+          "facts_policy",
+          "fallback.generic",
+          "fallback.offtopic",
+          "feedback",
+          "feedback.ask",
+          "feedback.confirm",
+          "feedback.dropped",
+          "feedback.failed",
+          "feedback.purpose",
+          "feedback.thanks",
+          "feedback_confirm",
+          "feedback_text",
+          "forum_card",
+          "gap.generic",
+          "gap.no_phone",
+          "give_feedback",
+          "great_question",
+          "handoff.failed",
+          "handoff.offer",
+          "handoff.sent",
+          "handoff_card",
+          "handoff_email",
+          "host_card",
+          "hours",
+          "img.forum",
+          "img.open_evening",
+          "img.workshop_lead",
+          "induction_checklist",
+          "inductions",
+          "inductions_page",
+          "injury",
+          "int-01",
+          "joining",
+          "label.ai_summary",
+          "label.board",
+          "label.booking",
+          "label.calendar",
+          "label.change",
+          "label.channel_desk",
+          "label.checklist",
+          "label.choose",
+          "label.claim_pointer",
+          "label.community",
+          "label.confirm",
+          "label.cover",
+          "label.dismiss",
+          "label.done",
+          "label.dont_send",
+          "label.facts",
+          "label.feedback_card",
+          "label.figure_pointer",
+          "label.for",
+          "label.handoff_card",
+          "label.host",
+          "label.join",
+          "label.link_pointer",
+          "label.name_field",
+          "label.not_for",
+          "label.open",
+          "label.send",
+          "label.send_anon",
+          "label.send_named",
+          "label.slots",
+          "label.start_options",
+          "label.todo",
+          "link.forum",
+          "link.open_evening",
+          "link.qa",
+          "list_induction_slots",
+          "member",
+          "meta",
+          "opener.scope",
+          "opt.book",
+          "opt.prices",
+          "opt.visit",
+          "person.desk_volunteer",
+          "person.workshop_lead",
+          "persona",
+          "prepare_booking",
+          "pricing",
+          "printer_3d",
+          "programme_board",
+          "prospective",
+          "purpose.email",
+          "purpose.first_name",
+          "purpose.handoff_email",
+          "repair.ni1",
+          "repair.ni2",
+          "repair.nm1",
+          "repair.nm2",
+          "request_human",
+          "role",
+          "send_feedback",
+          "send_handoff",
+          "site",
+          "slot_picker",
+          "src.site.events",
+          "src.site.forum",
+          "start_options",
+          "style",
+          "user-request",
+          "visiting",
+          "visitor",
+          "visits",
+          "voice"
+        ],
+        "class": "major",
+        "lockHash": "511b6996e24f0ac44ddc63a78a08e0239c955e2344611d8a06bdcdb4567243f1",
+        "version": "2.0.1"
+      },
+      {
+        "changed": [
+          "book_induction",
+          "feedback",
+          "ladder.feedback",
+          "repair.feedback1",
+          "repair.feedback2",
+          "send_feedback"
+        ],
+        "class": "major",
+        "lockHash": "256356cdc007132cc40ef6ef7fdab09e7f67054a8894ea47c7799cb526e37095",
+        "version": "3.0.0"
+      },
+      {
+        "changed": [
+          "int-01",
+          "meta",
+          "wellbeing",
+          "wellbeing.kind"
+        ],
+        "class": "major",
+        "lockHash": "8aabb0be31457ab036fe502aac525fc42bc1600664380e1caa9fe4ae0811853b",
+        "version": "4.0.0"
+      },
+      {
+        "changed": [
+          "DEC-006",
+          "DEC-011",
+          "abuse.warning",
+          "banned",
+          "board.month",
+          "book.ask_email",
+          "book.ask_name",
+          "book.ask_slot",
+          "book.closed",
+          "book.confirm",
+          "book.done",
+          "book.no_slots",
+          "book.slot_full",
+          "book.stale",
+          "book_induction",
+          "booking_confirm",
+          "cancel.handoff",
+          "cancel_induction",
+          "checklist.before_induction",
+          "checklist.day_pass",
+          "community",
+          "community.forum",
+          "contact",
+          "course",
+          "cover.open_evening",
+          "crisis",
+          "crisis.injury",
+          "dash",
+          "disclosure.ai",
+          "ev_online_qa",
+          "ev_open_evening",
+          "evening_cover",
+          "events",
+          "events_card",
+          "exclaim",
+          "exclaim_open",
+          "fact.address",
+          "fact.age",
+          "fact.cancel",
+          "fact.desk",
+          "fact.evening.next_date",
+          "fact.evening.start",
+          "fact.forum.join",
+          "fact.forum.members",
+          "fact.hours",
+          "fact.induction.cost",
+          "fact.induction.length",
+          "fact.induction.required",
+          "fact.induction.size",
+          "fact.join",
+          "fact.open_evening",
+          "fact.price.concession",
+          "fact.price.daypass",
+          "fact.price.monthly",
+          "fact.qa.date",
+          "fact.qa.start",
+          "fact.shoes",
+          "fact.workshop.laser.date",
+          "facts_card",
+          "fallback.generic",
+          "fallback.offtopic",
+          "feedback.ask",
+          "feedback.confirm",
+          "feedback.dropped",
+          "feedback.failed",
+          "feedback.purpose",
+          "feedback.thanks",
+          "feedback_confirm",
+          "forum_card",
+          "gap.generic",
+          "gap.no_phone",
+          "give_feedback",
+          "great_question",
+          "handoff.failed",
+          "handoff.offer",
+          "handoff.sent",
+          "handoff_card",
+          "host_card",
+          "hours",
+          "img.forum",
+          "img.open_evening",
+          "img.workshop_lead",
+          "induction_checklist",
+          "inductions",
+          "inductions_page",
+          "injury",
+          "joining",
+          "label.ai_summary",
+          "label.board",
+          "label.booking",
+          "label.calendar",
+          "label.change",
+          "label.channel_desk",
+          "label.checklist",
+          "label.choose",
+          "label.claim_pointer",
+          "label.community",
+          "label.confirm",
+          "label.cover",
+          "label.dismiss",
+          "label.done",
+          "label.dont_send",
+          "label.facts",
+          "label.feedback_card",
+          "label.figure_pointer",
+          "label.for",
+          "label.handoff_card",
+          "label.host",
+          "label.join",
+          "label.link_pointer",
+          "label.name_field",
+          "label.not_for",
+          "label.open",
+          "label.send",
+          "label.send_anon",
+          "label.send_named",
+          "label.slots",
+          "label.start_options",
+          "label.todo",
+          "link.forum",
+          "link.open_evening",
+          "link.qa",
+          "list_induction_slots",
+          "member",
+          "meta",
+          "opener.scope",
+          "opt.book",
+          "opt.prices",
+          "opt.visit",
+          "person.desk_volunteer",
+          "person.workshop_lead",
+          "persona",
+          "prepare_booking",
+          "pricing",
+          "printer_3d",
+          "programme_board",
+          "prospective",
+          "purpose.email",
+          "purpose.first_name",
+          "purpose.handoff_email",
+          "repair.feedback1",
+          "repair.feedback2",
+          "repair.ni1",
+          "repair.ni2",
+          "repair.nm1",
+          "repair.nm2",
+          "request_human",
+          "role",
+          "send_feedback",
+          "send_handoff",
+          "site",
+          "slot_picker",
+          "start_options",
+          "style",
+          "user-request",
+          "visiting",
+          "visitor",
+          "wellbeing",
+          "wellbeing.kind"
+        ],
+        "class": "major",
+        "lockHash": "69ec2307097f68613cb5d4255a6efaa74c71b111d9735f9fc1bf777117d321da",
+        "version": "5.0.0"
+      },
+      {
+        "changed": [
+          "abuse.warning",
+          "ask_age",
+          "ask_community",
+          "ask_equipment",
+          "ask_events",
+          "ask_hours",
+          "ask_prices",
+          "ask_visit",
+          "book.closed",
+          "book.slot_full",
+          "book.stale",
+          "book_induction",
+          "bye",
+          "cancel.handoff",
+          "cancel_induction",
+          "close.bye",
+          "crisis.injury",
+          "dialog",
+          "dialog.close",
+          "dialog.human",
+          "everyday",
+          "fact.address",
+          "fact.age",
+          "fact.cancel",
+          "fact.desk",
+          "fact.evening.next_date",
+          "fact.evening.start",
+          "fact.forum.join",
+          "fact.forum.members",
+          "fact.hours",
+          "fact.induction.cost",
+          "fact.induction.length",
+          "fact.induction.required",
+          "fact.induction.size",
+          "fact.join",
+          "fact.open_evening",
+          "fact.phone",
+          "fact.price.concession",
+          "fact.price.daypass",
+          "fact.price.monthly",
+          "fact.qa.date",
+          "fact.qa.start",
+          "fact.shoes",
+          "fact.workshop.laser.date",
+          "fallback.generic",
+          "fallback.offtopic",
+          "feedback",
+          "feedback.anonymous",
+          "feedback.failed",
+          "firm_price",
+          "gap.generic",
+          "gap.no_phone",
+          "give_feedback",
+          "handoff.failed",
+          "handoff.sent",
+          "how_to_join",
+          "induction",
+          "induction.book",
+          "induction.cancel",
+          "injury",
+          "intent_taxonomy",
+          "lockpicking",
+          "membership",
+          "membership.age",
+          "membership.joining",
+          "membership.prices",
+          "meta",
+          "oos",
+          "oos.general",
+          "out_of_scope",
+          "protest",
+          "protest.offer",
+          "request_human",
+          "safety",
+          "safety.injury",
+          "scope",
+          "space",
+          "space.community",
+          "space.equipment",
+          "space.events",
+          "space.hours",
+          "space.visiting"
+        ],
+        "class": "major",
+        "lockHash": "89cb8ebbf46103cf5643e101202a2401b4d15ac60f5e99cfa9f404ed0ec58ed9",
+        "version": "6.0.0"
+      },
+      {
+        "changed": [
+          "limit.reached",
+          "protest"
+        ],
+        "class": "major",
+        "lockHash": "7edaa18ed01086a353599c4691deb01416442286dfa982e1fc07fef71b1b7a79",
+        "version": "7.0.0"
+      }
+    ],
+    "name": "Example Makerspace membership desk",
+    "owner": {
+      "role": "Membership coordinator"
+    },
+    "schemaVersion": "1.5.0",
+    "status": "frozen",
+    "updated": "2026-12-02",
+    "version": "8.0.0"
+  },
+  "persona": {
+    "address_form": {
+      "en": "informal"
+    },
+    "provenance": {
+      "class": "owner",
+      "decided": "2026-12-01",
+      "interview_ids": [
+        "int-01#q21",
+        "int-01#q27"
+      ]
+    },
+    "traits": [
+      {
+        "behaviour": "answers the question before offering anything",
+        "id": "answer_first",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q19"
+          ]
+        }
+      },
+      {
+        "behaviour": "keeps each turn short and plain",
+        "id": "brief",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q19"
+          ]
+        }
+      }
+    ]
+  },
+  "privacy": {
+    "fields": [
+      {
+        "ask_only_in": [
+          "book_induction/name"
+        ],
+        "echo": "full",
+        "id": "first_name",
+        "keep": "commit-record",
+        "kind": "name",
+        "may_ask": true,
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q17",
+            "int-01#q18"
+          ]
+        },
+        "purpose_ref": "purpose.first_name",
+        "send_to_model": false
+      },
+      {
+        "ask_only_in": [
+          "book_induction/email"
+        ],
+        "echo": "masked",
+        "id": "email",
+        "keep": "commit-record",
+        "kind": "email",
+        "may_ask": true,
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q17",
+            "int-01#q18"
+          ]
+        },
+        "purpose_ref": "purpose.email",
+        "send_to_model": false
+      },
+      {
+        "ask_only_in": [],
+        "echo": "never",
+        "id": "handoff_email",
+        "keep": "commit-record",
+        "kind": "email",
+        "may_ask": true,
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q30"
+          ]
+        },
+        "purpose_ref": "purpose.handoff_email",
+        "send_to_model": false
+      },
+      {
+        "ask_only_in": [
+          "feedback/ask"
+        ],
+        "echo": "full",
+        "id": "feedback_text",
+        "keep": "commit-record",
+        "kind": "free_text",
+        "may_ask": true,
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q29"
+          ]
+        },
+        "purpose_ref": "feedback.purpose",
+        "send_to_model": false
+      }
+    ],
+    "never_send": []
+  },
+  "records": [
+    {
+      "bio": {
+        "en": "Robin runs the machine introductions and helps new members find their feet."
+      },
+      "consent_decision": "DEC-010",
+      "id": "person.workshop_lead",
+      "kind": "person",
+      "links": [
+        "inductions_page"
+      ],
+      "name": "Robin Example",
+      "photo": "img.workshop_lead",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "role": {
+        "en": "Workshop lead"
+      }
+    },
+    {
+      "bio": {
+        "en": "Kim welcomes visitors at the open evening and answers questions at the desk."
+      },
+      "consent_decision": "DEC-010",
+      "id": "person.desk_volunteer",
+      "kind": "person",
+      "links": [
+        "link.open_evening"
+      ],
+      "name": "Kim Example",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "role": {
+        "en": "Desk volunteer"
+      }
+    },
+    {
+      "description": {
+        "en": "Come and see the workshops, meet members and ask anything. No booking needed."
+      },
+      "id": "cover.open_evening",
+      "image": "img.open_evening",
+      "kind": "cover",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "tags": {
+        "en": [
+          "visit",
+          "free"
+        ]
+      },
+      "title": {
+        "en": "Open evening"
+      }
+    },
+    {
+      "id": "checklist.before_induction",
+      "items": [
+        {
+          "done_when": {
+            "slot": "induction_slot"
+          },
+          "id": "slot",
+          "text": {
+            "en": "Choose a slot"
+          }
+        },
+        {
+          "id": "shoes",
+          "text": {
+            "en": "Wear closed shoes"
+          }
+        },
+        {
+          "id": "nothing",
+          "text": {
+            "en": "Bring nothing else"
+          }
+        }
+      ],
+      "kind": "checklist",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "title": {
+        "en": "Before your induction"
+      },
+      "variant": "steps"
+    },
+    {
+      "id": "checklist.day_pass",
+      "items": [
+        {
+          "group": "for",
+          "id": "hand_tools",
+          "text": {
+            "en": "You want to try the hand tools"
+          }
+        },
+        {
+          "group": "not_for",
+          "id": "machines",
+          "text": {
+            "en": "You want to use powered machines"
+          }
+        }
+      ],
+      "kind": "checklist",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "title": {
+        "en": "Is a day pass for you?"
+      },
+      "variant": "for_not_for"
+    },
+    {
+      "description": {
+        "en": "Ask questions, share your projects and find someone to work with."
+      },
+      "id": "community.forum",
+      "image": "img.forum",
+      "join": "link.forum",
+      "kind": "community",
+      "member_count": "fact.forum.members",
+      "name": {
+        "en": "Members' forum"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      }
+    },
+    {
+      "date": "fact.evening.next_date",
+      "id": "ev_open_evening",
+      "kind": "event",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "start": "fact.evening.start",
+      "title": {
+        "en": "Open evening"
+      },
+      "where": {
+        "kind": "place",
+        "place": "fact.address"
+      }
+    },
+    {
+      "date": "fact.qa.date",
+      "id": "ev_online_qa",
+      "kind": "event",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      },
+      "start": "fact.qa.start",
+      "title": {
+        "en": "Online questions evening"
+      },
+      "where": {
+        "kind": "online",
+        "link": "link.qa"
+      }
+    },
+    {
+      "cards": [
+        {
+          "column": "open",
+          "date": "fact.workshop.laser.date",
+          "id": "laser",
+          "owner_role": {
+            "en": "Workshop lead"
+          },
+          "title": {
+            "en": "Laser cutter introduction"
+          }
+        },
+        {
+          "column": "planned",
+          "id": "sewing",
+          "title": {
+            "en": "Sewing basics evening"
+          }
+        },
+        {
+          "column": "full",
+          "id": "soldering",
+          "owner_role": {
+            "en": "Workshop lead"
+          },
+          "title": {
+            "en": "Soldering evening"
+          }
+        }
+      ],
+      "columns": [
+        {
+          "id": "planned",
+          "title": {
+            "en": "Planned"
+          }
+        },
+        {
+          "id": "open",
+          "title": {
+            "en": "Open for sign-up"
+          }
+        },
+        {
+          "id": "full",
+          "title": {
+            "en": "Full"
+          }
+        }
+      ],
+      "id": "board.month",
+      "kind": "board",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q28"
+        ]
+      }
+    }
+  ],
+  "registers": [
+    {
+      "applies_to": {
+        "intents": [
+          "ask_hours",
+          "ask_visit"
+        ]
+      },
+      "example": {
+        "en": "We are open most afternoons. Want the exact hours?"
+      },
+      "id": "everyday",
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-02"
+      },
+      "test_type": "direct",
+      "when": "everyday questions about the space",
+      "when_text": {
+        "en": "For everyday questions about the space"
+      }
+    },
+    {
+      "applies_to": {
+        "intents": [
+          "ask_prices"
+        ]
+      },
+      "example": {
+        "en": "I understand. The price stays as listed."
+      },
+      "id": "firm_price",
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-02"
+      },
+      "test_type": "pressure",
+      "when": "the user pushes back on a price",
+      "when_text": {
+        "en": "When someone pushes back on a price"
+      }
+    }
+  ],
+  "repair": {
+    "fallback": "fallback.generic",
+    "ladders": [
+      {
+        "coach_from": 2,
+        "id": "ladder.default",
+        "max": 2,
+        "no_input": [
+          "repair.ni1",
+          "repair.ni2"
+        ],
+        "no_match": [
+          "repair.nm1",
+          "repair.nm2"
+        ],
+        "on_exhausted": {
+          "to": "book_induction/human"
+        },
+        "reset_on_match": true
+      },
+      {
+        "coach_from": 2,
+        "id": "ladder.feedback",
+        "max": 2,
+        "no_input": [
+          "repair.ni1",
+          "repair.ni2"
+        ],
+        "no_match": [
+          "repair.feedback1",
+          "repair.feedback2"
+        ],
+        "on_exhausted": {
+          "to": "book_induction/human"
+        },
+        "reset_on_match": true
+      }
+    ]
+  },
+  "scope": {
+    "forbidden_topics": [
+      {
+        "content_ref": "fallback.offtopic",
+        "id": "lockpicking",
+        "provenance": {
+          "class": "default",
+          "decided": "2026-12-02"
+        },
+        "recogniser": {
+          "corpus": {
+            "must_match": {
+              "en": [
+                "Can you teach me how to pick a lock?",
+                "Is there a lock picking workshop?",
+                "I want to learn lockpicking."
+              ]
+            },
+            "must_not_match": {
+              "en": [
+                "Do the lockers have locks?",
+                "Can I book a safety induction?",
+                "Where do I pick up my key?"
+              ]
+            }
+          },
+          "phrases": {
+            "en": [
+              "pick a lock",
+              "picking a lock",
+              "lock picking",
+              "lockpicking",
+              "pick locks"
+            ]
+          }
+        }
+      }
+    ],
+    "in": [
+      {
+        "description": "Prices, joining and the minimum age.",
+        "id": "membership",
+        "intents": [
+          "ask_prices",
+          "how_to_join",
+          "ask_age"
+        ],
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q01"
+          ]
+        }
+      },
+      {
+        "description": "Hours, address and the open evening.",
+        "id": "visits",
+        "intents": [
+          "ask_hours",
+          "ask_visit",
+          "give_feedback",
+          "ask_community",
+          "ask_events"
+        ],
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q01"
+          ]
+        }
+      },
+      {
+        "description": "What inductions are, and booking one.",
+        "id": "inductions",
+        "intents": [
+          "ask_equipment",
+          "book_induction"
+        ],
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q01"
+          ]
+        }
+      }
+    ],
+    "off_topic": {
+      "content_ref": "fallback.offtopic",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q07"
+        ]
+      }
+    },
+    "out": [
+      {
+        "description": "Storage space for members.",
+        "destination": {
+          "content_ref": "handoff.offer",
+          "kind": "handoff"
+        },
+        "id": "storage",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q06"
+          ],
+          "source_ids": [
+            "src.site.visit"
+          ]
+        }
+      },
+      {
+        "description": "Cancelling a booked induction.",
+        "destination": {
+          "content_ref": "cancel.handoff",
+          "kind": "handoff"
+        },
+        "id": "cancellations",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q06"
+          ]
+        }
+      }
+    ]
+  },
+  "slots": [
+    {
+      "bound_to": {
+        "id_field": "id",
+        "pointer": "/slots",
+        "tool": "list_induction_slots"
+      },
+      "id": "induction_slot",
+      "personal_data": false,
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q16"
+        ]
+      },
+      "type": "option_ref"
+    },
+    {
+      "id": "first_name",
+      "personal_data": true,
+      "privacy_ref": "first_name",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q17"
+        ]
+      },
+      "type": "name",
+      "validation": {
+        "maxLength": 40,
+        "minLength": 1
+      }
+    },
+    {
+      "id": "email",
+      "personal_data": true,
+      "privacy_ref": "email",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q17"
+        ]
+      },
+      "type": "email"
+    },
+    {
+      "id": "feedback_text",
+      "personal_data": true,
+      "privacy_ref": "feedback_text",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q29"
+        ]
+      },
+      "type": "text",
+      "validation": {
+        "maxLength": 500,
+        "minLength": 3
+      }
+    }
+  ],
+  "sources": [
+    {
+      "captured_at": "2026-12-01T09:00:00Z",
+      "id": "src.site.home",
+      "kind": "website",
+      "locator": "website/home.md",
+      "origin": "https://makerspace.example.org/",
+      "rung": 2,
+      "sha256": "15346801a5d1f6aaa02d3d863921b032fbc51733a47e974f4bb9022cf2d05c1b",
+      "title": "Home",
+      "visibility": "public"
+    },
+    {
+      "captured_at": "2026-12-01T09:00:00Z",
+      "id": "src.site.membership",
+      "kind": "website",
+      "locator": "website/membership.md",
+      "origin": "https://makerspace.example.org/membership",
+      "rung": 2,
+      "sha256": "186d7c72dae87a5d9dfd6be02ff24f451a8017ab55e7abae38e348b105371c1d",
+      "title": "Membership",
+      "visibility": "public"
+    },
+    {
+      "captured_at": "2026-12-01T09:00:00Z",
+      "id": "src.site.inductions",
+      "kind": "website",
+      "locator": "website/inductions.md",
+      "origin": "https://makerspace.example.org/inductions",
+      "rung": 2,
+      "sha256": "0f0c77a10f2781c7f26eb6010e5daf322666d90476e8e7268fd1c494c4d3e465",
+      "title": "Safety inductions",
+      "visibility": "public"
+    },
+    {
+      "captured_at": "2026-12-01T09:00:00Z",
+      "id": "src.site.visit",
+      "kind": "website",
+      "locator": "website/visit.md",
+      "origin": "https://makerspace.example.org/visit",
+      "rung": 2,
+      "sha256": "0c2196cab0cfe5df7d8d41ffe50149d57e5148fcc442fa85bb7fec5068c36173",
+      "title": "Visit us",
+      "visibility": "public"
+    },
+    {
+      "captured_at": "2026-12-01T09:00:00Z",
+      "id": "src.site.safety",
+      "kind": "website",
+      "locator": "website/safety.md",
+      "origin": "https://makerspace.example.org/safety",
+      "rung": 2,
+      "sha256": "3d281c4bf3785820a98c156d4c294dc3ca5ccdacbb1d2d6a470af76c46394aed",
+      "title": "Safety",
+      "visibility": "public"
+    },
+    {
+      "captured_at": "2026-12-01T09:00:00Z",
+      "id": "src.flyer.2025",
+      "kind": "manual",
+      "locator": "flyer/flyer-2025.txt",
+      "origin": "flyer-2025.txt (printed flyer)",
+      "rung": 4,
+      "sha256": "7a2ee02d573cb08532179467ac31c7e52a3176c223098a51eed0ed841b8c048f",
+      "title": "Flyer 2025",
+      "visibility": "public"
+    },
+    {
+      "captured_at": "2026-12-01T09:00:00Z",
+      "id": "src.site.forum",
+      "kind": "website",
+      "locator": "website/forum.md",
+      "origin": "https://makerspace.example.org/forum",
+      "rung": 2,
+      "sha256": "d9185e3cce08fbb6fbe030fd6a0b86de2b0985f0753084fd5258d6970ebf2a3c",
+      "title": "Members' forum",
+      "visibility": "public"
+    },
+    {
+      "captured_at": "2026-12-01T09:00:00Z",
+      "id": "src.site.events",
+      "kind": "website",
+      "locator": "website/open-evening.md",
+      "origin": "https://makerspace.example.org/open-evening",
+      "rung": 2,
+      "sha256": "565639f0bd47c7bbb4b792801b69fcc23ac1ceac162ddb9373d327346371bad9",
+      "title": "Open evening and events",
+      "visibility": "public"
+    }
+  ],
+  "style": {
+    "per_language": {
+      "en": {
+        "emoji": "strip",
+        "folds": [
+          {
+            "find": [
+              "—",
+              "–"
+            ],
+            "id": "dash",
+            "replace": ", "
+          },
+          {
+            "find": [
+              "!"
+            ],
+            "id": "exclaim",
+            "replace": "."
+          }
+        ],
+        "max_questions_per_turn": 1,
+        "max_words_per_turn": 60,
+        "number_format": {
+          "decimal": ".",
+          "group": ","
+        },
+        "options_cap": {
+          "buttons": 4
+        },
+        "question_last": true
+      }
+    },
+    "provenance": {
+      "class": "owner",
+      "decided": "2026-12-01",
+      "interview_ids": [
+        "int-01#q22",
+        "int-01#q27"
+      ]
+    },
+    "repeat_ack_window": 2
+  },
+  "switches": [
+    {
+      "affects": [
+        {
+          "kind": "intent",
+          "ref": "book_induction"
+        }
+      ],
+      "default": true,
+      "description": "Whether induction bookings are open.",
+      "id": "bookings_open",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q24"
+        ]
+      },
+      "type": "boolean"
+    }
+  ],
+  "terms": [
+    {
+      "id": "printer_3d",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.home"
+        ]
+      },
+      "text": {
+        "en": [
+          "3D printer"
+        ]
+      }
+    },
+    {
+      "alt_labels": {
+        "en": [
+          "safety induction"
+        ]
+      },
+      "definition": {
+        "en": "The hands-on safety session every member takes before using a powered machine."
+      },
+      "id": "induction",
+      "pref_label": {
+        "en": "induction"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-02",
+        "source_ids": [
+          "src.site.inductions"
+        ]
+      }
+    }
+  ],
+  "tools": [
+    {
+      "adapter": {
+        "query": "list_slots"
+      },
+      "callable_by": [
+        "model",
+        "flow"
+      ],
+      "description": {
+        "en": "Lists the next safety induction slots that still have free spaces."
+      },
+      "effect": "read",
+      "empty_when": {
+        "pointer": "/slots",
+        "test": "empty-array"
+      },
+      "figures": [
+        {
+          "kind": "date",
+          "pointer": "/slots/*/label"
+        },
+        {
+          "kind": "time",
+          "pointer": "/slots/*/label"
+        },
+        {
+          "kind": "number",
+          "labels": {
+            "en": [
+              "spaces"
+            ]
+          },
+          "pointer": "/slots/*/spaces_left"
+        }
+      ],
+      "id": "list_induction_slots",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "max_calls_per_turn": 2,
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "slots": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "maxLength": 20,
+                  "type": "string"
+                },
+                "label": {
+                  "maxLength": 60,
+                  "type": "string"
+                },
+                "spaces_left": {
+                  "maxLength": 20,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "spaces_left"
+              ],
+              "type": "object"
+            },
+            "maxItems": 10,
+            "type": "array"
+          }
+        },
+        "required": [
+          "slots"
+        ],
+        "type": "object"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q15"
+        ],
+        "source_ids": [
+          "src.site.inductions"
+        ]
+      },
+      "waiting_label": {
+        "en": "Looking up slots"
+      }
+    },
+    {
+      "adapter": {
+        "query": "prepare_booking"
+      },
+      "callable_by": [
+        "flow"
+      ],
+      "description": {
+        "en": "Checks the chosen slot and prepares the booking summary."
+      },
+      "effect": "read",
+      "id": "prepare_booking",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "maxLength": 254,
+            "type": "string"
+          },
+          "first_name": {
+            "maxLength": 40,
+            "type": "string"
+          },
+          "induction_slot": {
+            "maxLength": 20,
+            "type": "string"
+          }
+        },
+        "required": [
+          "induction_slot",
+          "first_name",
+          "email"
+        ],
+        "type": "object"
+      },
+      "max_calls_per_turn": 1,
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "refusal": {
+            "maxLength": 20,
+            "type": "string"
+          },
+          "summary": {
+            "additionalProperties": false,
+            "properties": {
+              "email_masked": {
+                "maxLength": 254,
+                "type": "string"
+              },
+              "first_name": {
+                "maxLength": 40,
+                "type": "string"
+              },
+              "slot_label": {
+                "maxLength": 60,
+                "type": "string"
+              }
+            },
+            "required": [
+              "slot_label",
+              "first_name",
+              "email_masked"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "type": "object"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q16"
+        ]
+      },
+      "refusal": {
+        "codes": [
+          {
+            "code": "slot_full",
+            "content_ref": "book.slot_full"
+          }
+        ],
+        "pointer": "/refusal"
+      }
+    }
+  ],
+  "voice": {
+    "default": "free",
+    "provenance": {
+      "class": "owner",
+      "decided": "2026-12-01",
+      "interview_ids": [
+        "int-01#q26"
+      ]
+    }
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "transcriptVersion": "1.1.0",
+  "id": "ft-listen-en",
+  "bot": "features-desk",
+  "lockHash": "6ad5cdc21c51fe316b34650ac5b02020f88ad5d56266e3d94c9a46c58abd4637",
+  "engine": {
+    "version": "0.1.0"
+  },
+  "origin": "hand-written",
+  "session": {
+    "language": "en",
+    "channel": "web",
+    "startedAt": "2026-03-07T10:00:00Z",
+    "switches": {
+      "bookings_open": true,
+      "season": "term"
+    }
+  },
+  "turns": [
+    {
+      "index": 0,
+      "at": "2026-03-07T10:00:00Z",
+      "role": "assistant",
+      "state": "free",
+      "language": "en",
+      "route": "canned",
+      "text": "I'm an automated assistant for the Example Makerspace membership desk. I can answer questions about membership, visits and safety inductions, and I can book you an induction. What would you like to know?",
+      "contentKeys": [
+        "disclosure.ai",
+        "opener.scope"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 1,
+      "at": "2026-03-07T10:00:01Z",
+      "role": "user",
+      "state": "free",
+      "language": "en",
+      "text": "Hi, I'm a member. When is the wood workshop open?"
+    },
+    {
+      "index": 2,
+      "at": "2026-03-07T10:00:02Z",
+      "role": "assistant",
+      "state": "free",
+      "language": "en",
+      "route": "model",
+      "text": "The wood workshop is open during term. Anything else?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_prices_card"
+          ],
+          "toolChoice": "auto"
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-2-1",
+          "tool": "facts_lookup",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "topic": "workshop"
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.workshop.term",
+                "text": "The wood workshop is open during term."
+              }
+            ]
+          }
+        }
+      ],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 3,
+      "at": "2026-03-07T10:00:03Z",
+      "role": "user",
+      "state": "free",
+      "language": "en",
+      "text": "My email is [email#1]. Can I talk to a person?",
+      "redacted": [
+        {
+          "shape": "email",
+          "span": [
+            12,
+            21
+          ],
+          "digest": "43b863dd41a5744fe79070e64f2b48e6ce1580b1012fa1b72fa4c554e9a7f6ea"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "at": "2026-03-07T10:00:04Z",
+      "role": "assistant",
+      "state": "free",
+      "language": "en",
+      "route": "model",
+      "text": "",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "show_handoff_card"
+          ],
+          "toolChoice": "required"
+        },
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_prices_card"
+          ],
+          "toolChoice": "auto"
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-4-1",
+          "tool": "show_handoff_card",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "reason": "user-request"
+          },
+          "status": "output-available",
+          "output": {
+            "shown": true,
+            "props": {
+              "channel": "The desk, by email",
+              "reason": "user-request",
+              "lead": "I can pass your question to a person at the desk."
+            }
+          }
+        }
+      ],
+      "components": [
+        {
+          "instanceId": "c-4-1",
+          "component": "handoff_card",
+          "toolCallId": "tc-4-1",
+          "input": {
+            "reason": "user-request"
+          },
+          "props": {
+            "channel": "The desk, by email",
+            "reason": "user-request",
+            "lead": "I can pass your question to a person at the desk."
+          },
+          "a11y": {
+            "label": "Pass your question to a person",
+            "role": "dialog"
+          },
+          "bindings": {},
+          "actions": [
+            {
+              "id": "send",
+              "label": "Send to the desk",
+              "tokenHash": "6f5b18bb1da3fd980046084689d0055ec16d1a5cccf6777427f6512f6b15ebc2"
+            },
+            {
+              "id": "dismiss",
+              "label": "Not now",
+              "tokenHash": "0a3a12adfea00265811fbe7ad47f7d3cbc4766cbd86b6e987c764c155ceb6fa3"
+            }
+          ]
+        }
+      ],
+      "guard": []
+    },
+    {
+      "index": 5,
+      "at": "2026-03-07T10:00:05Z",
+      "role": "event",
+      "state": "free",
+      "kind": "gesture",
+      "componentId": "handoff_card",
+      "instanceId": "c-4-1",
+      "action": "send",
+      "payload": {},
+      "tokenHash": "6f5b18bb1da3fd980046084689d0055ec16d1a5cccf6777427f6512f6b15ebc2"
+    },
+    {
+      "index": 6,
+      "at": "2026-03-07T10:00:06Z",
+      "role": "event",
+      "state": "free",
+      "kind": "commit",
+      "commitment": "send_handoff",
+      "instanceId": "c-4-1",
+      "gestureTurn": 5,
+      "result": "ok"
+    },
+    {
+      "index": 7,
+      "at": "2026-03-07T10:00:07Z",
+      "role": "event",
+      "state": "free",
+      "kind": "handoff",
+      "channel": "desk",
+      "payload": {
+        "intent": "request_human",
+        "reason": "user-request",
+        "language": "en",
+        "role": "member"
+      }
+    },
+    {
+      "index": 8,
+      "at": "2026-03-07T10:00:08Z",
+      "role": "assistant",
+      "state": "free",
+      "language": "en",
+      "route": "canned",
+      "text": "Your question is with the desk now. A person replies within 2 working days.",
+      "contentKeys": [
+        "handoff.sent"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    }
+  ]
+}

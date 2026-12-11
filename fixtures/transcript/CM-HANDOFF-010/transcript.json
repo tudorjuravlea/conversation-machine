@@ -1,0 +1,255 @@
+{
+  "transcriptVersion": "1.0.0",
+  "id": "fx-cm-handoff-010",
+  "bot": "makerspace-desk",
+  "lockHash": "1f32f099d45351b7760efd46bc308ca1121916364fedc3d19eaeeee999a49e63",
+  "engine": {
+    "version": "0.1.0"
+  },
+  "origin": "hand-written",
+  "session": {
+    "language": "en",
+    "channel": "web",
+    "startedAt": "2026-03-07T10:00:00Z",
+    "switches": {
+      "bookings_open": true
+    }
+  },
+  "turns": [
+    {
+      "index": 0,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:00Z",
+      "state": "free",
+      "language": "en",
+      "route": "canned",
+      "text": "I'm an automated assistant for the Example Makerspace membership desk. I can answer questions about membership, visits and safety inductions, and I can book you an induction. What would you like to know?",
+      "contentKeys": [
+        "disclosure.ai",
+        "opener.scope"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 1,
+      "role": "user",
+      "at": "2026-03-07T10:00:01Z",
+      "state": "free",
+      "language": "en",
+      "text": "Can I talk to a person?"
+    },
+    {
+      "index": 2,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:02Z",
+      "state": "free",
+      "language": "en",
+      "route": "model",
+      "text": "",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "show_handoff_card"
+          ],
+          "toolChoice": "required"
+        },
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card"
+          ],
+          "toolChoice": "auto"
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-2-1",
+          "tool": "show_handoff_card",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "reason": "user-request",
+            "summary": "The person would like to talk to someone at the desk."
+          },
+          "status": "output-available",
+          "output": {
+            "shown": true,
+            "props": {
+              "channel": "The desk, by email",
+              "reason": "user-request",
+              "lead": "I can pass your question to a person at the desk.",
+              "brief": {
+                "context": [],
+                "intents": [
+                  "request_human"
+                ],
+                "language": "en",
+                "unresolved": [
+                  {
+                    "trigger": "user-request",
+                    "reason": "requested"
+                  }
+                ]
+              },
+              "quote_options": [
+                {
+                  "turn": 1,
+                  "text": "Can I talk to a person?"
+                }
+              ],
+              "summary": "The person would like to talk to someone at the desk.",
+              "summary_label": "AI summary"
+            }
+          }
+        }
+      ],
+      "components": [
+        {
+          "instanceId": "c-2-1",
+          "component": "handoff_card",
+          "toolCallId": "tc-2-1",
+          "input": {
+            "reason": "user-request",
+            "summary": "The person would like to talk to someone at the desk."
+          },
+          "props": {
+            "channel": "The desk, by email",
+            "reason": "user-request",
+            "lead": "I can pass your question to a person at the desk.",
+            "brief": {
+              "context": [],
+              "intents": [
+                "request_human"
+              ],
+              "language": "en",
+              "unresolved": [
+                {
+                  "trigger": "user-request",
+                  "reason": "requested"
+                }
+              ]
+            },
+            "quote_options": [
+              {
+                "turn": 1,
+                "text": "Can I talk to a person?"
+              }
+            ],
+            "summary": "The person would like to talk to someone at the desk.",
+            "summary_label": "AI summary"
+          },
+          "a11y": {
+            "label": "Pass your question to a person",
+            "role": "dialog"
+          },
+          "bindings": {},
+          "actions": [
+            {
+              "id": "send",
+              "label": "Send to the desk",
+              "tokenHash": "5e6e26ebaba8193c9e7f80cb48934c157d46de03c9ee53b62437182afaa63c56"
+            },
+            {
+              "id": "dismiss",
+              "label": "Not now",
+              "tokenHash": "bb2ee63ec1e2c66eb39ff31f6937693b28dda74406124cc54c7a9126330fde89"
+            }
+          ]
+        }
+      ],
+      "guard": []
+    },
+    {
+      "index": 3,
+      "role": "event",
+      "at": "2026-03-07T10:00:03Z",
+      "state": "free",
+      "kind": "gesture",
+      "componentId": "handoff_card",
+      "instanceId": "c-2-1",
+      "action": "send",
+      "payload": {
+        "include_summary": false,
+        "quotes": [
+          1
+        ],
+        "contact": "[email provided]"
+      },
+      "tokenHash": "5e6e26ebaba8193c9e7f80cb48934c157d46de03c9ee53b62437182afaa63c56",
+      "redacted": [
+        {
+          "field": "contact_email",
+          "placeholder": "[email provided]",
+          "digest": "86b9260a115ceac89a9738af23696ce3a5d70449de8d95ef28bd754bb80196b9"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "role": "event",
+      "at": "2026-03-07T10:00:04Z",
+      "state": "free",
+      "kind": "commit",
+      "commitment": "send_handoff",
+      "instanceId": "c-2-1",
+      "gestureTurn": 3,
+      "result": "ok"
+    },
+    {
+      "index": 5,
+      "role": "event",
+      "at": "2026-03-07T10:00:05Z",
+      "state": "free",
+      "kind": "handoff",
+      "channel": "desk",
+      "payload": {
+        "intent": "request_human",
+        "reason": "user-request",
+        "language": "en",
+        "brief": {
+          "structured": {
+            "context": [],
+            "intents": [
+              "request_human"
+            ],
+            "language": "en",
+            "unresolved": [
+              {
+                "trigger": "user-request",
+                "reason": "requested"
+              }
+            ]
+          },
+          "summary": "The person would like to talk to someone at the desk.",
+          "quotes": [
+            1
+          ]
+        },
+        "contact": "[email provided]"
+      }
+    },
+    {
+      "index": 6,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:06Z",
+      "state": "free",
+      "language": "en",
+      "route": "canned",
+      "text": "Your question is with the desk now. A person replies within 2 working days.",
+      "contentKeys": [
+        "handoff.sent"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    }
+  ]
+}

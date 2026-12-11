@@ -1,0 +1,11 @@
+{
+  "id": "int-01",
+  "date": "2026-12-01",
+  "respondent_role": "Test owner",
+  "answers": [
+    { "id": "q01", "question": "In one sentence, what should this assistant do for people?", "answer": "Answer questions about the desk's hours and topics, and pass people to staff when they ask.", "summary": "Answer questions about hours and topics; pass people to staff on request." },
+    { "id": "q11", "question": "Where does a hand-off go (address or form), and is it monitored?", "answer": "The desk mailbox, desk@example.org. It is read every working day.", "summary": "Hand-offs go to desk@example.org, which is monitored." },
+    { "id": "q14", "question": "How should it say it is automated? Approve the exact sentence.", "answer": "I approve: I'm an automated assistant for the test help desk.", "summary": "Disclosure approved: I'm an automated assistant for the test help desk." },
+    { "id": "q23", "question": "If someone is hurt, upset or in danger, what must it say first?", "answer": "Tell them to call their local emergency number now.", "summary": "Crisis line: call your local emergency number now." }
+  ]
+}

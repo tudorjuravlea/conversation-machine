@@ -1,0 +1,13 @@
+{
+  "about": "CM-APPROVE-001 is judged by cm verify over approvals.json, not by a gate on one file, so its one-fault fixtures are planted by approvals.test.mjs (a hand-written or replay transcript approved as a golden). cm negatives checks the test names the rule; the suite runs it.",
+  "fixtures": [],
+  "pinned": [
+    {
+      "id": "approve-hand-written",
+      "rule": "CM-APPROVE-001",
+      "gate": "verify",
+      "planted": "an approval of a transcript whose own origin is hand-written or replay",
+      "test": "approvals.test.mjs"
+    }
+  ]
+}

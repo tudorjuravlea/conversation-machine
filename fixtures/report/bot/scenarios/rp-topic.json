@@ -1,0 +1,11 @@
+{
+  "scenarioVersion": "1.0.0",
+  "id": "rp-topic",
+  "language": "en",
+  "clock": "2026-12-01T10:00:00Z",
+  "exchanges": [
+    {
+      "user": "I need help with something."
+    }
+  ]
+}

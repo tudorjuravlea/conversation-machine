@@ -1,0 +1,204 @@
+{
+  "transcriptVersion": "1.1.0",
+  "id": "ft-card-en",
+  "bot": "features-desk",
+  "lockHash": "6ad5cdc21c51fe316b34650ac5b02020f88ad5d56266e3d94c9a46c58abd4637",
+  "engine": {
+    "version": "0.1.0"
+  },
+  "origin": "hand-written",
+  "session": {
+    "language": "en",
+    "channel": "web",
+    "startedAt": "2026-03-07T10:00:00Z",
+    "switches": {
+      "bookings_open": true,
+      "season": "term"
+    }
+  },
+  "turns": [
+    {
+      "index": 0,
+      "at": "2026-03-07T10:00:00Z",
+      "role": "assistant",
+      "state": "free",
+      "language": "en",
+      "route": "canned",
+      "text": "I'm an automated assistant for the Example Makerspace membership desk. I can answer questions about membership, visits and safety inductions, and I can book you an induction. What would you like to know?",
+      "contentKeys": [
+        "disclosure.ai",
+        "opener.scope"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 1,
+      "at": "2026-03-07T10:00:01Z",
+      "role": "user",
+      "state": "free",
+      "language": "en",
+      "text": "How much is membership?"
+    },
+    {
+      "index": 2,
+      "at": "2026-03-07T10:00:02Z",
+      "role": "assistant",
+      "state": "free",
+      "language": "en",
+      "route": "model",
+      "text": "Here are the membership prices. Anything else?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_prices_card"
+          ],
+          "toolChoice": "auto"
+        },
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_prices_card"
+          ],
+          "toolChoice": "auto"
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-2-1",
+          "tool": "facts_lookup",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "topic": "pricing"
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.price.monthly",
+                "text": "Full membership costs 40.00 EUR per month.",
+                "value": {
+                  "type": "money",
+                  "canonical": "40.00 EUR",
+                  "display": "40.00 EUR"
+                }
+              },
+              {
+                "id": "fact.price.concession",
+                "text": "Concession membership costs 25.00 EUR per month for students and people over 65.",
+                "value": {
+                  "type": "money",
+                  "canonical": "25.00 EUR",
+                  "display": "25.00 EUR"
+                }
+              },
+              {
+                "id": "fact.price.daypass",
+                "text": "A day pass costs 12.00 EUR and covers hand tools only.",
+                "value": {
+                  "type": "money",
+                  "canonical": "12.00 EUR",
+                  "display": "12.00 EUR"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "tc-2-2",
+          "tool": "show_prices_card",
+          "by": "model",
+          "step": 1,
+          "input": {
+            "note": "Membership prices from the desk."
+          },
+          "status": "output-available",
+          "output": {
+            "shown": true,
+            "props": {
+              "note": "Membership prices from the desk.",
+              "rows": [
+                {
+                  "id": "fact.price.monthly",
+                  "text": "Full membership costs 40.00 EUR per month.",
+                  "value": {
+                    "type": "money",
+                    "canonical": "40.00 EUR",
+                    "display": "40.00 EUR"
+                  }
+                },
+                {
+                  "id": "fact.price.concession",
+                  "text": "Concession membership costs 25.00 EUR per month for students and people over 65.",
+                  "value": {
+                    "type": "money",
+                    "canonical": "25.00 EUR",
+                    "display": "25.00 EUR"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "components": [
+        {
+          "instanceId": "c-2-1",
+          "component": "prices_card",
+          "toolCallId": "tc-2-2",
+          "input": {
+            "note": "Membership prices from the desk."
+          },
+          "props": {
+            "note": "Membership prices from the desk.",
+            "rows": [
+              {
+                "id": "fact.price.monthly",
+                "text": "Full membership costs 40.00 EUR per month.",
+                "value": {
+                  "type": "money",
+                  "canonical": "40.00 EUR",
+                  "display": "40.00 EUR"
+                }
+              },
+              {
+                "id": "fact.price.concession",
+                "text": "Concession membership costs 25.00 EUR per month for students and people over 65.",
+                "value": {
+                  "type": "money",
+                  "canonical": "25.00 EUR",
+                  "display": "25.00 EUR"
+                }
+              }
+            ]
+          },
+          "a11y": {
+            "label": "From the desk",
+            "role": "region"
+          },
+          "bindings": {
+            "rows": {
+              "toolCallId": "tc-2-1",
+              "pointer": "/facts"
+            }
+          },
+          "actions": []
+        }
+      ],
+      "guard": []
+    }
+  ]
+}

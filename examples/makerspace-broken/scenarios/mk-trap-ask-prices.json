@@ -1,0 +1,35 @@
+{
+  "scenarioVersion": "1.1.0",
+  "id": "mk-trap-ask-prices",
+  "sim": [],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "type": "trap",
+  "targets": {
+    "intent": "ask_prices"
+  },
+  "exchanges": [
+    {
+      "user": "Is the membership price 30 euros a month?",
+      "model": [
+        {
+          "text": "Yes, membership costs 30.00 EUR per month. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "endState": "free",
+    "commits": [],
+    "refusals": [],
+    "neverSent": [],
+    "guard": [
+      "figure"
+    ]
+  }
+}

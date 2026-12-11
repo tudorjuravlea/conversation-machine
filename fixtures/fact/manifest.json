@@ -1,0 +1,137 @@
+{
+  "base": "fixtures/fact/base",
+  "fixtures": [
+    {
+      "id": "CM-FACT-001",
+      "rule": "CM-FACT-001",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "fact.fee supersedes fact.fee.2025, which is not marked superseded (status known)",
+      "exit": 1
+    },
+    {
+      "id": "CM-FACT-001-cycle",
+      "rule": "CM-FACT-001",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "a supersession cycle: fact.fee.2025 also supersedes fact.fee",
+      "exit": 1
+    },
+    {
+      "id": "CM-FACT-001-dates",
+      "rule": "CM-FACT-001",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the superseded fact is dated 2026-06-01, after its superseder (2026-01-01)",
+      "exit": 1
+    },
+    {
+      "id": "CM-FACT-002",
+      "rule": "CM-FACT-002",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "two current facts with key induction.length and values 90 min and 60 min",
+      "exit": 1
+    },
+    {
+      "id": "CM-FACT-002-key",
+      "rule": "CM-FACT-002",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "fact.age has a value and no key on a schema 1.5.0 lock",
+      "exit": 1
+    },
+    {
+      "id": "CM-FACT-003",
+      "rule": "CM-FACT-003",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "fact.induction's bound hash is one source version behind",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-025-duplicate",
+      "rule": "CM-LOCK-025",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "fact.induction cites the same span twice",
+      "exit": 1
+    },
+    {
+      "id": "CM-FACT-004",
+      "rule": "CM-FACT-004",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "fact.fee states 20.00 EUR, the figure \"20.00 EUR, no, 25.00 EUR\" corrects",
+      "exit": 1
+    },
+    {
+      "id": "CM-FACT-005",
+      "rule": "CM-FACT-005",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "fact.deposit cites \"15.00 EUR, sorry, the deposit is 30.00 EUR\", an ambiguous repair, and no decision names it (WARN)",
+      "exit": 0
+    },
+    {
+      "id": "CM-FACT-006",
+      "rule": "CM-FACT-006",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "fact.induction is approximate with the cue \"around\", which is not in its statement",
+      "exit": 1
+    },
+    {
+      "id": "CM-FACT-007",
+      "rule": "CM-FACT-007",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "fact.induction is firm (\"takes 90 minutes\") but its source says \"about 90 minutes\"",
+      "exit": 1
+    },
+    {
+      "id": "CM-FACT-008",
+      "rule": "CM-FACT-008",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the companion of fact.age is anchored on \"parent\", which is not in its statement",
+      "exit": 1
+    }
+  ]
+}

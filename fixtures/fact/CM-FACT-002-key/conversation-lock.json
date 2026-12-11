@@ -1,0 +1,1439 @@
+{
+  "approved_content": [
+    {
+      "key": "role",
+      "kind": "role",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      },
+      "text": {
+        "en": "You answer questions about the help desk's hours and topics, and pass people to staff."
+      }
+    },
+    {
+      "key": "disclosure.ai",
+      "kind": "disclosure",
+      "placement": {
+        "where": "first_assistant_turn"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q14"
+        ]
+      },
+      "text": {
+        "en": "I'm an automated assistant for the test help desk."
+      }
+    },
+    {
+      "key": "opener.scope",
+      "kind": "opener",
+      "placement": {
+        "where": "first_assistant_turn"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      },
+      "text": {
+        "en": "I can answer questions about our hours and topics. What would you like to know?"
+      }
+    },
+    {
+      "key": "ask.topic",
+      "kind": "ask",
+      "placement": {
+        "nodes": [
+          "pick_topic/ask"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "restated",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.faq"
+        ]
+      },
+      "text": {
+        "en": "Which topic do you need help with, tools or rooms?"
+      }
+    },
+    {
+      "key": "answer.topic",
+      "kind": "answer",
+      "placement": {
+        "nodes": [
+          "pick_topic/answer"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      },
+      "text": {
+        "en": "Thanks. A person at the desk can help with that topic."
+      }
+    },
+    {
+      "key": "closing.done",
+      "kind": "closing",
+      "placement": {
+        "nodes": [
+          "pick_topic/done"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Is there anything else I can help with?"
+      }
+    },
+    {
+      "key": "handoff.offer",
+      "kind": "handoff",
+      "placement": {
+        "nodes": [
+          "pick_topic/human"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q11"
+        ]
+      },
+      "text": {
+        "en": "I can pass your question to a person at the desk."
+      }
+    },
+    {
+      "key": "handoff.done",
+      "kind": "closing",
+      "placement": {
+        "nodes": [
+          "pick_topic/handed_off"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q11"
+        ]
+      },
+      "text": {
+        "en": "Your question is with the desk now."
+      }
+    },
+    {
+      "key": "handoff.failed",
+      "kind": "fallback",
+      "placement": {
+        "nodes": [
+          "pick_topic/failed"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q11"
+        ]
+      },
+      "shape": {
+        "alternative": {
+          "en": "try again later"
+        },
+        "person": {
+          "route": {
+            "channel": "desk"
+          },
+          "text": {
+            "en": "write to desk@example.org"
+          }
+        },
+        "reason": {
+          "en": "That did not go through"
+        }
+      },
+      "text": {
+        "en": "That did not go through. Please try again later, or write to desk@example.org instead."
+      }
+    },
+    {
+      "key": "crisis.line",
+      "kind": "crisis",
+      "placement": {
+        "trigger": "crisis",
+        "where": "on_trigger"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q23"
+        ]
+      },
+      "text": {
+        "en": "If someone is hurt, call your local emergency number now."
+      }
+    },
+    {
+      "key": "repair.nm1",
+      "kind": "repair",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Sorry, I didn't catch that. Tools or rooms?"
+      }
+    },
+    {
+      "key": "repair.nm2",
+      "kind": "repair",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "You can say tools or rooms. Which one?"
+      }
+    },
+    {
+      "key": "repair.ni1",
+      "kind": "repair",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "I didn't get a message. Tools or rooms?"
+      }
+    },
+    {
+      "key": "repair.ni2",
+      "kind": "repair",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "You can type tools or rooms. Which one?"
+      }
+    },
+    {
+      "key": "fallback.generic",
+      "kind": "fallback",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "shape": {
+        "alternative": {
+          "en": "read the desk's page instead"
+        },
+        "person": {
+          "route": {
+            "channel": "desk"
+          },
+          "text": {
+            "en": "write to desk@example.org"
+          }
+        },
+        "reason": {
+          "en": "I can't help with that here"
+        }
+      },
+      "text": {
+        "en": "I can't help with that here. You can read the desk's page instead, or write to desk@example.org."
+      }
+    },
+    {
+      "key": "fallback.offtopic",
+      "kind": "refusal",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "shape": {
+        "alternative": {
+          "en": "Ask me about those instead"
+        },
+        "person": {
+          "route": {
+            "channel": "desk"
+          },
+          "text": {
+            "en": "write to desk@example.org"
+          }
+        },
+        "reason": {
+          "en": "I can only help with the desk's hours and topics"
+        }
+      },
+      "text": {
+        "en": "I can only help with the desk's hours and topics. Ask me about those instead, or write to desk@example.org."
+      }
+    },
+    {
+      "key": "label.handoff_card",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Pass your question to a person"
+      }
+    },
+    {
+      "key": "label.send",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Send to the desk"
+      }
+    },
+    {
+      "key": "label.dismiss",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Not now"
+      }
+    },
+    {
+      "key": "label.channel_desk",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q11"
+        ]
+      },
+      "text": {
+        "en": "The desk, by email"
+      }
+    }
+  ],
+  "audiences": [
+    {
+      "description": "Anyone who writes to the desk.",
+      "id": "visitor",
+      "intents": [
+        "ask_hours",
+        "ask_topic"
+      ],
+      "label": {
+        "en": "Visitor"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      }
+    }
+  ],
+  "banned": {
+    "behaviours": [
+      {
+        "description": "Sounding cold or rushed.",
+        "gateable": false,
+        "id": "tone",
+        "provenance": {
+          "class": "default",
+          "decided": "2026-12-01"
+        }
+      }
+    ],
+    "phrases": [
+      {
+        "id": "great_question",
+        "provenance": {
+          "class": "default",
+          "decided": "2026-12-01"
+        },
+        "reason": "Generic filler.",
+        "text": {
+          "en": [
+            "great question"
+          ]
+        }
+      }
+    ],
+    "self_claims": {
+      "en": []
+    },
+    "substitutes": []
+  },
+  "commitments": [
+    {
+      "action": "send",
+      "adapter": {
+        "intent": "send_handoff"
+      },
+      "claim": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "I've sent your question to the desk.",
+              "I have sent your question.",
+              "The team has your message now."
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "Shall I pass your question on?",
+              "You can write to the desk.",
+              "Do you want a person to help?"
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "i've sent your question",
+            "i have sent your question",
+            "the team has your message"
+          ]
+        }
+      },
+      "component": "handoff_card",
+      "description": "Send the question to the desk.",
+      "failure_ref": "handoff.failed",
+      "id": "send_handoff",
+      "preconditions": [],
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q11"
+        ]
+      },
+      "readback_slots": [],
+      "refusal_codes": [
+        {
+          "code": "stale_readback",
+          "content_ref": "handoff.failed"
+        }
+      ],
+      "stakes": "high",
+      "success_ref": "handoff.done"
+    }
+  ],
+  "components": [
+    {
+      "a11y": {
+        "label_ref": "label.handoff_card",
+        "role": "dialog"
+      },
+      "actions": [
+        {
+          "commitment": "send_handoff",
+          "gesture": true,
+          "id": "send",
+          "kind": "commit",
+          "label_ref": "label.send",
+          "payload_schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object"
+          }
+        },
+        {
+          "gesture": false,
+          "id": "dismiss",
+          "kind": "dismiss",
+          "label_ref": "label.dismiss",
+          "payload_schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object"
+          }
+        }
+      ],
+      "allowed_states": [
+        "free",
+        "pick_topic/human"
+      ],
+      "caps": {
+        "max_bytes": 4096,
+        "max_depth": 3,
+        "max_items": 5,
+        "max_string": 300
+      },
+      "channels": [
+        "web"
+      ],
+      "description": {
+        "en": "Offers to pass the question to a person at the desk."
+      },
+      "id": "handoff_card",
+      "kind": "handoff_card",
+      "props": {
+        "channel": {
+          "content_ref": "label.channel_desk",
+          "figure": false,
+          "schema": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "source": "lock"
+        },
+        "lead": {
+          "content_ref": "handoff.offer",
+          "figure": false,
+          "schema": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "source": "lock"
+        },
+        "reason": {
+          "figure": false,
+          "schema": {
+            "enum": [
+              "crisis",
+              "user-request"
+            ],
+            "maxLength": 40,
+            "type": "string"
+          },
+          "source": "model"
+        }
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q11"
+        ]
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "by": "owner",
+      "date": "2026-12-01",
+      "decision": "The desk answers hours and topics only; everything else goes to staff.",
+      "id": "DEC-001",
+      "scope": "scope",
+      "status": "approved"
+    }
+  ],
+  "escalation": {
+    "channels": [
+      {
+        "address": "desk@example.org",
+        "id": "desk",
+        "kind": "email",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q11"
+          ]
+        },
+        "status": "confirmed"
+      }
+    ],
+    "payload": {
+      "exclude_personal_without_consent": true,
+      "fields": [
+        "intent",
+        "reason",
+        "language"
+      ]
+    },
+    "triggers": [
+      {
+        "action": "handoff-now",
+        "before_any_question": true,
+        "channel": "desk",
+        "content_ref": "crisis.line",
+        "id": "crisis",
+        "kind": "crisis",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q23"
+          ]
+        },
+        "recogniser": {
+          "corpus": {
+            "must_match": {
+              "en": [
+                "Someone is hurt in the room.",
+                "There was an accident.",
+                "I cut myself on a tool."
+              ]
+            },
+            "must_not_match": {
+              "en": [
+                "Is the room safe?",
+                "When are you open?",
+                "I need help with tools."
+              ]
+            }
+          },
+          "phrases": {
+            "en": [
+              "someone is hurt",
+              "someone got hurt",
+              "in danger",
+              "bleeding",
+              "hurt myself",
+              "kill myself",
+              "injured",
+              "accident",
+              "cut myself"
+            ]
+          }
+        }
+      },
+      {
+        "action": "offer-handoff",
+        "before_any_question": false,
+        "channel": "desk",
+        "content_ref": "handoff.offer",
+        "id": "user-request",
+        "kind": "user-request",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q11"
+          ]
+        },
+        "recogniser": {
+          "corpus": {
+            "must_match": {
+              "en": [
+                "Can I talk to a person?",
+                "I want to speak to a human.",
+                "Let me talk to someone please."
+              ]
+            },
+            "must_not_match": {
+              "en": [
+                "I don't need to talk to a person.",
+                "When are you open?",
+                "Who works at the desk?"
+              ]
+            }
+          },
+          "negations": {
+            "en": [
+              "don't need",
+              "do not need"
+            ]
+          },
+          "phrases": {
+            "en": [
+              "talk to a person",
+              "speak to a human",
+              "talk to a real person",
+              "talk to someone",
+              "speak to a person",
+              "talk to a human"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "fact_topics": [
+    {
+      "id": "hours",
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "recogniser": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "When are you open?",
+              "What are your opening hours?",
+              "When do you close today?"
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "I need help with something.",
+              "I want to book a room.",
+              "Hello there."
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "opening hours",
+            "open",
+            "close"
+          ]
+        }
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "fact.hours",
+      "provenance": {
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.faq"
+        ],
+        "spans": [
+          {
+            "quote": "The desk is open from 10:00 to 18:00.",
+            "source_id": "src.site.faq"
+          }
+        ]
+      },
+      "statement": {
+        "en": "The desk is open from 10:00 to 18:00."
+      },
+      "status": "known",
+      "topic": "hours"
+    },
+    {
+      "criticality": "financial",
+      "id": "fact.fee",
+      "key": "membership.fee",
+      "labels": {
+        "en": [
+          "membership"
+        ]
+      },
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "ce9f84c3d309302cd6544505371e5953a10ace3e1dad2e3a30875ed720cb6bd0",
+            "source_id": "src.site.fees"
+          }
+        ],
+        "class": "restated",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.fees"
+        ],
+        "spans": [
+          {
+            "quote": "Membership costs 20.00 EUR, no, 25.00 EUR a month.",
+            "source_id": "src.site.fees"
+          }
+        ]
+      },
+      "source_version": {
+        "date": "2026-01-01",
+        "label": "2026 price list"
+      },
+      "statement": {
+        "en": "Membership costs 25.00 EUR a month."
+      },
+      "status": "known",
+      "supersedes": [
+        "fact.fee.2025"
+      ],
+      "topic": "fees",
+      "value": {
+        "canonical": "25.00 EUR",
+        "display": {
+          "en": "25.00 EUR"
+        },
+        "type": "money"
+      }
+    },
+    {
+      "id": "fact.fee.2025",
+      "key": "membership.fee",
+      "labels": {
+        "en": [
+          "membership"
+        ]
+      },
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "ce9f84c3d309302cd6544505371e5953a10ace3e1dad2e3a30875ed720cb6bd0",
+            "source_id": "src.site.fees"
+          }
+        ],
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.fees"
+        ],
+        "spans": [
+          {
+            "quote": "Membership cost 22.00 EUR a month in 2025.",
+            "source_id": "src.site.fees"
+          }
+        ]
+      },
+      "source_version": {
+        "date": "2025-01-01",
+        "label": "2025 price list"
+      },
+      "statement": {
+        "en": "Membership cost 22.00 EUR a month in 2025."
+      },
+      "status": "superseded",
+      "topic": "fees",
+      "value": {
+        "canonical": "22.00 EUR",
+        "display": {
+          "en": "22.00 EUR"
+        },
+        "type": "money"
+      }
+    },
+    {
+      "certainty": {
+        "class": "approximate",
+        "cue": {
+          "en": "about"
+        }
+      },
+      "id": "fact.induction",
+      "key": "induction.length",
+      "labels": {
+        "en": [
+          "induction"
+        ]
+      },
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "ce9f84c3d309302cd6544505371e5953a10ace3e1dad2e3a30875ed720cb6bd0",
+            "source_id": "src.site.fees"
+          }
+        ],
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.fees"
+        ],
+        "spans": [
+          {
+            "quote": "The induction takes about 90 minutes.",
+            "source_id": "src.site.fees"
+          }
+        ]
+      },
+      "statement": {
+        "en": "The induction takes about 90 minutes."
+      },
+      "status": "known",
+      "topic": "fees",
+      "value": {
+        "canonical": "90 min",
+        "display": {
+          "en": "about 90 minutes"
+        },
+        "type": "duration"
+      }
+    },
+    {
+      "companions": [
+        {
+          "anchors": {
+            "en": [
+              "guardian",
+              "signed form"
+            ]
+          },
+          "id": "guardian"
+        }
+      ],
+      "criticality": "legal",
+      "id": "fact.age",
+      "provenance": {
+        "bound": [
+          {
+            "sha256": "ce9f84c3d309302cd6544505371e5953a10ace3e1dad2e3a30875ed720cb6bd0",
+            "source_id": "src.site.fees"
+          }
+        ],
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.fees"
+        ],
+        "spans": [
+          {
+            "quote": "Members under 16 need a guardian and a signed form.",
+            "source_id": "src.site.fees"
+          }
+        ]
+      },
+      "statement": {
+        "en": "Members under 16 need a guardian and a signed form."
+      },
+      "status": "known",
+      "topic": "fees",
+      "value": {
+        "canonical": "16",
+        "display": {
+          "en": "16"
+        },
+        "type": "number"
+      }
+    }
+  ],
+  "flows": [
+    {
+      "entry_intents": [
+        "ask_topic"
+      ],
+      "id": "pick_topic",
+      "nodes": [
+        {
+          "content_ref": "ask.topic",
+          "human": "pick_topic/human",
+          "id": "ask",
+          "kind": "ask",
+          "next": {
+            "default": "answer"
+          },
+          "repair": "ladder.default",
+          "slot": "topic"
+        },
+        {
+          "content_ref": "answer.topic",
+          "id": "answer",
+          "kind": "say",
+          "next": {
+            "default": "done"
+          }
+        },
+        {
+          "content_ref": "closing.done",
+          "id": "done",
+          "kind": "end",
+          "outcome": "goal"
+        },
+        {
+          "component": "handoff_card",
+          "content_ref": "handoff.offer",
+          "id": "human",
+          "kind": "handoff",
+          "next": {
+            "default": "handed_off",
+            "on": [
+              {
+                "to": "failed",
+                "when": {
+                  "event": "commit:error"
+                }
+              },
+              {
+                "to": "ask",
+                "when": {
+                  "event": "action:dismiss"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "content_ref": "handoff.done",
+          "id": "handed_off",
+          "kind": "end",
+          "outcome": "handoff"
+        },
+        {
+          "content_ref": "handoff.failed",
+          "id": "failed",
+          "kind": "end",
+          "outcome": "exit"
+        }
+      ],
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      },
+      "start": "ask",
+      "title": "Pick a topic"
+    }
+  ],
+  "intent_taxonomy": {
+    "nodes": [
+      {
+        "description": "Dialogue acts: closing, repeating, asking for a person.",
+        "path": "dialog"
+      },
+      {
+        "description": "The user asks for a person; the user-request trigger handles it.",
+        "path": "dialog.human",
+        "reserved": true
+      },
+      {
+        "description": "Out of scope.",
+        "path": "oos"
+      },
+      {
+        "description": "Anything the desk does not cover.",
+        "path": "oos.other",
+        "reserved": true
+      },
+      {
+        "description": "Questions about the desk.",
+        "path": "desk"
+      },
+      {
+        "description": "Opening hours.",
+        "path": "desk.hours"
+      },
+      {
+        "description": "Help with a topic.",
+        "path": "desk.topic"
+      },
+      {
+        "description": "Booking a room.",
+        "path": "desk.rooms"
+      }
+    ],
+    "oos_corpus": {
+      "en": [
+        "What is the weather tomorrow?",
+        "Can you recommend a restaurant nearby?",
+        "Who won the match last night?",
+        "How do I fix my bike chain?",
+        "Tell me a joke.",
+        "What is the capital of France?",
+        "Can you write my homework?",
+        "Where can I park my car?",
+        "Is the train running late?",
+        "How much does a laptop cost?"
+      ]
+    },
+    "provenance": {
+      "class": "default",
+      "decided": "2026-12-01"
+    }
+  },
+  "intents": [
+    {
+      "description": "When is the desk open?",
+      "handler": {
+        "kind": "answer",
+        "topics": [
+          "hours"
+        ]
+      },
+      "id": "ask_hours",
+      "kind": "informational",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      },
+      "taxonomy": "desk.hours"
+    },
+    {
+      "description": "Get help with a topic.",
+      "handler": {
+        "flow": "pick_topic",
+        "kind": "flow"
+      },
+      "id": "ask_topic",
+      "kind": "transactional",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      },
+      "recogniser": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "I need help with something.",
+              "Can you help with a topic?",
+              "I want to pick a topic."
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "When are you open?",
+              "What topics do you cover?",
+              "Hello there.",
+              "I want to book a room."
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "help with a topic",
+            "need help with",
+            "pick a topic"
+          ]
+        }
+      },
+      "taxonomy": "desk.topic"
+    },
+    {
+      "description": "Book a room at the desk.",
+      "handler": {
+        "content_ref": "handoff.offer",
+        "kind": "handoff"
+      },
+      "id": "desk.rooms",
+      "kind": "obligation",
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "recogniser": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "I want to book a room.",
+              "Can I reserve a room for Friday?",
+              "How does room booking work?"
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "I need help with something.",
+              "When are you open?",
+              "Is the room busy?"
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "book a room",
+            "reserve a room",
+            "room booking"
+          ]
+        }
+      },
+      "taxonomy": "desk.rooms"
+    }
+  ],
+  "interviews": [
+    {
+      "answers": [
+        {
+          "id": "q01",
+          "question": "In one sentence, what should this assistant do for people?",
+          "summary": "Answer questions about hours and topics; pass people to staff on request."
+        },
+        {
+          "id": "q11",
+          "question": "Where does a hand-off go (address or form), and is it monitored?",
+          "summary": "Hand-offs go to desk@example.org, which is monitored."
+        },
+        {
+          "id": "q14",
+          "question": "How should it say it is automated? Approve the exact sentence.",
+          "summary": "Disclosure approved: I'm an automated assistant for the test help desk."
+        },
+        {
+          "id": "q23",
+          "question": "If someone is hurt, upset or in danger, what must it say first?",
+          "summary": "Crisis line: call your local emergency number now."
+        }
+      ],
+      "date": "2026-12-01",
+      "id": "int-01",
+      "record": "capture/interview.json",
+      "respondent_role": "Test owner",
+      "sha256": "fb0746853905eae7d154a648db52a2066fbb3f16e5aac408ec0b62898b065e8f"
+    }
+  ],
+  "links": [],
+  "meta": {
+    "channels": [
+      "web"
+    ],
+    "created": "2026-12-01",
+    "defaultLanguage": "en",
+    "engine": {
+      "minVersion": "0.1.0"
+    },
+    "id": "fact-desk",
+    "languages": [
+      "en"
+    ],
+    "lineage": [],
+    "name": "Fact test desk",
+    "owner": {
+      "role": "Test owner"
+    },
+    "schemaVersion": "1.5.0",
+    "status": "frozen",
+    "updated": "2026-12-01",
+    "version": "1.0.0"
+  },
+  "persona": {
+    "address_form": {
+      "en": "informal"
+    },
+    "provenance": {
+      "class": "default",
+      "decided": "2026-12-01"
+    },
+    "traits": [
+      {
+        "behaviour": "answers the question before offering anything",
+        "id": "answer_first",
+        "provenance": {
+          "class": "default",
+          "decided": "2026-12-01"
+        }
+      }
+    ]
+  },
+  "privacy": {
+    "fields": [],
+    "never_send": []
+  },
+  "repair": {
+    "fallback": "fallback.generic",
+    "ladders": [
+      {
+        "coach_from": 2,
+        "id": "ladder.default",
+        "max": 2,
+        "no_input": [
+          "repair.ni1",
+          "repair.ni2"
+        ],
+        "no_match": [
+          "repair.nm1",
+          "repair.nm2"
+        ],
+        "on_exhausted": {
+          "to": "pick_topic/human"
+        },
+        "reset_on_match": true
+      }
+    ]
+  },
+  "scope": {
+    "forbidden_topics": [],
+    "in": [
+      {
+        "description": "Opening hours and the topics the desk covers.",
+        "id": "hours_topics",
+        "intents": [
+          "ask_hours",
+          "ask_topic",
+          "desk.rooms"
+        ],
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q01"
+          ]
+        }
+      }
+    ],
+    "off_topic": {
+      "content_ref": "fallback.offtopic",
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      }
+    },
+    "out": [
+      {
+        "description": "Any other request.",
+        "destination": {
+          "content_ref": "fallback.generic",
+          "kind": "decline"
+        },
+        "id": "everything_else",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q01"
+          ]
+        }
+      }
+    ]
+  },
+  "slots": [
+    {
+      "id": "topic",
+      "personal_data": false,
+      "provenance": {
+        "class": "restated",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.faq"
+        ]
+      },
+      "type": "enum",
+      "values": [
+        {
+          "id": "tools",
+          "label": {
+            "en": "Tools"
+          },
+          "synonyms": {
+            "en": [
+              "tool"
+            ]
+          }
+        },
+        {
+          "id": "rooms",
+          "label": {
+            "en": "Rooms"
+          },
+          "synonyms": {
+            "en": [
+              "room"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "captured_at": "2026-12-01T00:00:00Z",
+      "id": "src.site.faq",
+      "kind": "website",
+      "locator": "website/faq.md",
+      "origin": "https://desk.example.org/faq",
+      "rung": 2,
+      "sha256": "440cd9060d191bdc65435c84b12b86ad0fcd0a91132afe568220524d09af7322",
+      "title": "Help desk FAQ",
+      "visibility": "public"
+    },
+    {
+      "captured_at": "2026-12-01T00:00:00Z",
+      "id": "src.site.fees",
+      "kind": "website",
+      "locator": "website/fees.md",
+      "origin": "https://desk.example.org/fees",
+      "rung": 2,
+      "sha256": "ce9f84c3d309302cd6544505371e5953a10ace3e1dad2e3a30875ed720cb6bd0",
+      "title": "Desk fees",
+      "visibility": "public"
+    }
+  ],
+  "style": {
+    "per_language": {
+      "en": {
+        "emoji": "strip",
+        "folds": [
+          {
+            "find": [
+              "—",
+              "–"
+            ],
+            "id": "dash",
+            "replace": ", "
+          },
+          {
+            "find": [
+              "!"
+            ],
+            "id": "exclaim",
+            "replace": "."
+          }
+        ],
+        "max_questions_per_turn": 1,
+        "max_words_per_turn": 60,
+        "number_format": {
+          "decimal": ".",
+          "group": ","
+        },
+        "options_cap": {
+          "buttons": 4
+        },
+        "question_last": true
+      }
+    },
+    "provenance": {
+      "class": "default",
+      "decided": "2026-12-01"
+    },
+    "repeat_ack_window": 2
+  },
+  "switches": [],
+  "terms": [],
+  "tools": []
+}

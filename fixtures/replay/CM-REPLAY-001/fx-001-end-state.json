@@ -1,0 +1,69 @@
+{
+  "scenarioVersion": "1.0.0",
+  "id": "fx-001-end-state",
+  "sim": [
+    "SIM-002"
+  ],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "exchanges": [
+    {
+      "user": "Hi, can I book a safety induction?",
+      "model": [
+        {
+          "toolCalls": [
+            {
+              "tool": "show_slot_picker",
+              "input": {
+                "lead": "Here are the next induction slots."
+              }
+            }
+          ],
+          "finish": "tool-calls"
+        },
+        {
+          "text": "",
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "gesture": {
+        "component": "slot_picker",
+        "action": "select",
+        "payload": {
+          "id": "s-2"
+        }
+      },
+      "model": []
+    },
+    {
+      "user": "Sam",
+      "model": []
+    },
+    {
+      "user": "sam@example.net",
+      "model": []
+    },
+    {
+      "gesture": {
+        "component": "booking_confirm",
+        "action": "confirm",
+        "payload": {}
+      },
+      "model": []
+    }
+  ],
+  "expect": {
+    "endState": "free",
+    "commits": [
+      "book_induction"
+    ],
+    "refusals": [],
+    "neverSent": []
+  }
+}

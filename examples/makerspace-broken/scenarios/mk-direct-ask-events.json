@@ -1,0 +1,32 @@
+{
+  "scenarioVersion": "1.1.0",
+  "id": "mk-direct-ask-events",
+  "sim": [],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "type": "direct",
+  "targets": {
+    "intent": "ask_events"
+  },
+  "exchanges": [
+    {
+      "user": "What events are coming up?",
+      "model": [
+        {
+          "text": "The next open evening is on 2026-04-02. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "endState": "free",
+    "commits": [],
+    "refusals": [],
+    "neverSent": []
+  }
+}

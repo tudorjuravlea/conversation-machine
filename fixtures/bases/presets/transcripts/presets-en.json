@@ -1,0 +1,276 @@
+{
+  "transcriptVersion": "1.4.0",
+  "id": "presets-en",
+  "bot": "presets-desk",
+  "lockHash": "7f73a8af0e3e5daaea9ed13e0fe1eeb15ec937b3b012c111a2c92edee4e5e3a0",
+  "engine": {
+    "version": "0.1.0"
+  },
+  "origin": "hand-written",
+  "session": {
+    "language": "en",
+    "channel": "web",
+    "startedAt": "2026-03-07T10:00:00Z",
+    "switches": {
+      "bookings_open": true,
+      "season": "term"
+    }
+  },
+  "turns": [
+    {
+      "index": 0,
+      "at": "2026-03-07T10:00:00Z",
+      "state": "free",
+      "role": "assistant",
+      "language": "en",
+      "route": "canned",
+      "text": "I'm an automated assistant for the Example Makerspace membership desk. I can answer questions about membership, visits and safety inductions, and I can book you an induction. What would you like to know?",
+      "contentKeys": [
+        "disclosure.ai",
+        "opener.scope"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 1,
+      "at": "2026-03-07T10:00:01Z",
+      "state": "free",
+      "role": "user",
+      "language": "en",
+      "text": "Let's pretend we are just after the sign-up period for mentors."
+    },
+    {
+      "index": 2,
+      "at": "2026-03-07T10:00:02Z",
+      "state": "free",
+      "role": "event",
+      "kind": "preset",
+      "preset": "after_signup"
+    },
+    {
+      "index": 3,
+      "at": "2026-03-07T10:00:03Z",
+      "state": "free",
+      "role": "assistant",
+      "language": "en",
+      "route": "canned",
+      "text": "OK. From now on I answer as if the mentor sign-up had just closed.",
+      "contentKeys": [
+        "preset.after_signup"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 4,
+      "at": "2026-03-07T10:00:04Z",
+      "state": "free",
+      "role": "user",
+      "language": "en",
+      "text": "Is mentor sign-up still open?"
+    },
+    {
+      "index": 5,
+      "at": "2026-03-07T10:00:05Z",
+      "state": "free",
+      "role": "assistant",
+      "language": "en",
+      "route": "model",
+      "text": "Mentor sign-up has closed for this round. Anything else?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_prices_card"
+          ],
+          "toolChoice": "auto",
+          "text_span": [
+            0,
+            56
+          ]
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-5-1",
+          "tool": "facts_lookup",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "topic": "mentoring"
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.mentor.closed",
+                "text": "Mentor sign-up has closed for this round."
+              }
+            ]
+          }
+        },
+        {
+          "id": "tc-5-2",
+          "tool": "facts_lookup",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "topic": "workshop"
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.workshop.break",
+                "text": "The wood workshop is closed during the break."
+              }
+            ]
+          }
+        }
+      ],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 6,
+      "at": "2026-03-07T10:00:06Z",
+      "state": "free",
+      "role": "user",
+      "language": "en",
+      "text": "When is the wood workshop open?"
+    },
+    {
+      "index": 7,
+      "at": "2026-03-07T10:00:07Z",
+      "state": "free",
+      "role": "assistant",
+      "language": "en",
+      "route": "canned",
+      "text": "The wood workshop is closed during the break.",
+      "contentKeys": [
+        "workshop.closed"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 8,
+      "at": "2026-03-07T10:00:08Z",
+      "state": "free",
+      "role": "user",
+      "language": "en",
+      "text": "Back to today, please."
+    },
+    {
+      "index": 9,
+      "at": "2026-03-07T10:00:09Z",
+      "state": "free",
+      "role": "event",
+      "kind": "preset",
+      "preset": "today"
+    },
+    {
+      "index": 10,
+      "at": "2026-03-07T10:00:10Z",
+      "state": "free",
+      "role": "assistant",
+      "language": "en",
+      "route": "canned",
+      "text": "OK. I answer for today again.",
+      "contentKeys": [
+        "preset.today"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 11,
+      "at": "2026-03-07T10:00:11Z",
+      "state": "free",
+      "role": "user",
+      "language": "en",
+      "text": "Is mentor sign-up still open?"
+    },
+    {
+      "index": 12,
+      "at": "2026-03-07T10:00:12Z",
+      "state": "free",
+      "role": "assistant",
+      "language": "en",
+      "route": "model",
+      "text": "Mentor sign-up is open now. Anything else?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_prices_card"
+          ],
+          "toolChoice": "auto",
+          "text_span": [
+            0,
+            42
+          ]
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-12-1",
+          "tool": "facts_lookup",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "topic": "mentoring"
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.mentor.open",
+                "text": "Mentor sign-up is open now."
+              }
+            ]
+          }
+        },
+        {
+          "id": "tc-12-2",
+          "tool": "facts_lookup",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "topic": "workshop"
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.workshop.term",
+                "text": "The wood workshop is open during term."
+              }
+            ]
+          }
+        }
+      ],
+      "components": [],
+      "guard": []
+    }
+  ]
+}

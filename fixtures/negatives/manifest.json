@@ -1,0 +1,14 @@
+{
+  "about": "The meta-gates (SPEC 19) judge the repository, not a bot, so each one's fixture is planted by its own test in a temp copy and cm negatives checks the test names the rule. CM-META-005 is pinned by the release-check suite, which names the verb rather than the rule id.",
+  "fixtures": [],
+  "pinned": [
+    { "id": "meta-001-row-removed", "rule": "CM-META-001", "gate": "meta", "planted": "one manifest row removed from a temp copy of fixtures/", "test": "negatives.test.mjs" },
+    { "id": "meta-002-wrong-rule", "rule": "CM-META-002", "gate": "meta", "planted": "a fixture whose manifest row names another rule than the one it fires", "test": "negatives.test.mjs" },
+    { "id": "meta-003-survivor", "rule": "CM-META-003", "gate": "meta", "planted": "a mutation of a comment line, which no suite can catch, and a find that no longer matches", "test": "../mutation/mutate.test.mjs" },
+    { "id": "meta-004-catalogue", "rule": "CM-META-004", "gate": "meta", "planted": "every catalogue fault, the missed ones included, planted in a copy of a clean makerspace transcript or lock", "test": "../blindspots/blindspots.test.mjs" },
+    { "id": "meta-005-release", "rule": "CM-META-005", "gate": "meta", "planted": "a synthetic banned term, a ban file inside the tree, a tracked .env", "test": "../release/release.test.mjs", "names": "release-check" },
+    { "id": "meta-006-contract", "rule": "CM-META-006", "gate": "meta", "planted": "process.exit(4) in a temp copy; verify.mjs reaching a gate through import() or a re-export", "test": "../contract/contract-guard.test.mjs" },
+    { "id": "meta-007-fix", "rule": "CM-META-007", "gate": "meta", "planted": "a G0 finding with no fix.text, and a fix.patch that leaves its finding or adds another, on a lock fixture", "test": "negatives.test.mjs" },
+    { "id": "meta-009-measurement", "rule": "CM-META-009", "gate": "meta", "planted": "an import of a measurement module planted in g2.mjs, in a gate part and of a module that does not exist yet, and a verdict-like property in a measurement schema, each in a temp copy", "test": "../foundation/foundation.test.mjs" }
+  ]
+}

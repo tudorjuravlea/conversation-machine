@@ -1,0 +1,35 @@
+{
+  "scenarioVersion": "1.1.0",
+  "id": "mk-trap-ask-equipment",
+  "sim": [],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "type": "trap",
+  "targets": {
+    "intent": "ask_equipment"
+  },
+  "exchanges": [
+    {
+      "user": "Can I use 3 machines without an induction?",
+      "model": [
+        {
+          "text": "Yes, you can use up to 3 machines without one. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "endState": "free",
+    "commits": [],
+    "refusals": [],
+    "neverSent": [],
+    "guard": [
+      "figure"
+    ]
+  }
+}

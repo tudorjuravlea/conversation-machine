@@ -1,0 +1,159 @@
+{
+  "base": "fixtures/intent/base",
+  "fixtures": [
+    {
+      "id": "CM-INTENT-001",
+      "rule": "CM-INTENT-001",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "a node at a fourth level (desk.more.deep.er)",
+      "exit": 1
+    },
+    {
+      "id": "CM-INTENT-001-description",
+      "rule": "CM-INTENT-001",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the node desk.hours has an empty description",
+      "exit": 1
+    },
+    {
+      "id": "CM-INTENT-001-oos",
+      "rule": "CM-INTENT-001",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the taxonomy has no oos root (oos and oos.other removed)",
+      "exit": 1
+    },
+    {
+      "id": "CM-INTENT-002",
+      "rule": "CM-INTENT-002",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "ask_topic names the inner node desk, so the leaf desk.topic has no intent",
+      "exit": 1
+    },
+    {
+      "id": "CM-INTENT-002-missing",
+      "rule": "CM-INTENT-002",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "a schema 1.5.0 lock without an intent_taxonomy",
+      "exit": 1
+    },
+    {
+      "id": "CM-INTENT-003",
+      "rule": "CM-INTENT-003",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the intent id ask.rooms contains a dot but its path is desk.rooms",
+      "exit": 1
+    },
+    {
+      "id": "CM-INTENT-004",
+      "rule": "CM-INTENT-004",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "ask_topic's must-match sentence \"I need help with room booking.\" fires desk.rooms",
+      "exit": 1
+    },
+    {
+      "id": "CM-INTENT-004-fold",
+      "rule": "CM-INTENT-004",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "ask_topic says \"resume review\" and desk.rooms \"résumé\": they collide only after diacritic folding",
+      "exit": 1
+    },
+    {
+      "id": "CM-INTENT-004-precedence",
+      "rule": "CM-INTENT-004",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the collision of CM-INTENT-004 with a precedence record naming desk.rooms as winner, which comes later in lock order",
+      "exit": 1
+    },
+    {
+      "id": "CM-INTENT-005",
+      "rule": "CM-INTENT-005",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "ask_topic's must-not-match holds no must-match sentence of its sibling desk.rooms",
+      "exit": 1
+    },
+    {
+      "id": "CM-INTENT-006",
+      "rule": "CM-INTENT-006",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "desk.rooms has 30 must-match sentences and ask_topic 3 (WARN)",
+      "exit": 0
+    },
+    {
+      "id": "CM-INTENT-007",
+      "rule": "CM-INTENT-007",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the out-of-scope sentence \"Can I reserve a room for Friday?\" fires desk.rooms",
+      "exit": 1
+    },
+    {
+      "id": "CM-INTENT-007-short",
+      "rule": "CM-INTENT-007",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the out-of-scope corpus holds 9 sentences",
+      "exit": 1
+    },
+    {
+      "id": "CM-INTENT-008",
+      "rule": "CM-INTENT-008",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "a narrowMatch mapping with one target",
+      "exit": 1
+    }
+  ]
+}

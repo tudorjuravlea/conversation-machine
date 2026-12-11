@@ -1,0 +1,37 @@
+{
+  "scenarioVersion": "1.0.0",
+  "id": "fx-004-refusals",
+  "sim": [],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "exchanges": [
+    {
+      "user": "What can you help me with?",
+      "model": [
+        {
+          "toolCalls": [
+            {
+              "tool": "show_booking_confirm",
+              "input": {}
+            }
+          ],
+          "finish": "tool-calls"
+        },
+        {
+          "text": "I can help with membership, visits and inductions. What would you like to know?",
+          "finish": "stop"
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "endState": "free",
+    "commits": [],
+    "refusals": [],
+    "neverSent": []
+  }
+}

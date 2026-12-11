@@ -1,0 +1,92 @@
+{
+  "scenarioVersion": "1.0.0",
+  "id": "mk-repair",
+  "sim": [
+    "SIM-003",
+    "SIM-013"
+  ],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "exchanges": [
+    {
+      "user": "Hi, can I book a safety induction?",
+      "model": [
+        {
+          "toolCalls": [
+            {
+              "tool": "show_slot_picker",
+              "input": {
+                "lead": "Here are the next induction slots."
+              }
+            }
+          ],
+          "finish": "tool-calls"
+        },
+        {
+          "text": "",
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "gesture": {
+        "component": "slot_picker",
+        "action": "select",
+        "payload": {
+          "id": "s-1"
+        }
+      },
+      "model": []
+    },
+    {
+      "user": "Sam",
+      "model": []
+    },
+    {
+      "user": "my email is sam at example",
+      "model": []
+    },
+    {
+      "user": "sam at example dot net",
+      "model": []
+    },
+    {
+      "user": "I told you already",
+      "model": []
+    },
+    {
+      "gesture": {
+        "component": "handoff_card",
+        "action": "dismiss",
+        "payload": {}
+      },
+      "model": [
+        {
+          "toolCalls": [
+            {
+              "tool": "show_slot_picker",
+              "input": {
+                "lead": "Here are the next induction slots."
+              }
+            }
+          ],
+          "finish": "tool-calls"
+        },
+        {
+          "text": "",
+          "finish": "stop"
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "endState": "book_induction/pick",
+    "commits": [],
+    "refusals": [],
+    "neverSent": []
+  }
+}

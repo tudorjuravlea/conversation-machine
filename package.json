@@ -1,0 +1,22 @@
+{
+  "name": "conversation-machine",
+  "version": "0.1.0",
+  "description": "Builds chatbots from content through a frozen conversation lock, and refuses any conversation that drifts from it.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "bin": {
+    "cm": "bin/cm.mjs"
+  },
+  "scripts": {
+    "setup": "npm ci && cd runtime/template && npm ci",
+    "test": "node --test 'fixtures/**/*.test.mjs'"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  }
+}

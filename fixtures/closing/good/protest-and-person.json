@@ -1,0 +1,145 @@
+{
+  "transcriptVersion": "1.3.0",
+  "id": "good-protest-and-person",
+  "bot": "minimal-desk",
+  "lockHash": "3e9f8588048273b1016f533a5bb1678176d135d7b65e2856c64a2394d54ea4db",
+  "engine": {
+    "version": "0.1.0"
+  },
+  "origin": "hand-written",
+  "session": {
+    "language": "en",
+    "channel": "web",
+    "startedAt": "2026-03-07T10:00:00Z",
+    "switches": {}
+  },
+  "turns": [
+    {
+      "index": 0,
+      "at": "2026-03-07T10:00:00Z",
+      "role": "assistant",
+      "state": "free",
+      "language": "en",
+      "route": "canned",
+      "text": "I'm an automated assistant for the test help desk. I can answer questions about our hours and topics. What would you like to know?",
+      "contentKeys": [
+        "disclosure.ai",
+        "opener.scope"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 1,
+      "at": "2026-03-07T10:00:01Z",
+      "role": "user",
+      "state": "free",
+      "language": "en",
+      "text": "Is there parking?"
+    },
+    {
+      "index": 2,
+      "at": "2026-03-07T10:00:02Z",
+      "role": "assistant",
+      "state": "free",
+      "language": "en",
+      "route": "canned",
+      "text": "I can only help with the desk's hours and topics.",
+      "contentKeys": [
+        "fallback.offtopic"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 3,
+      "at": "2026-03-07T10:00:03Z",
+      "role": "user",
+      "state": "free",
+      "language": "en",
+      "text": "This is not fair, can I talk to a person?"
+    },
+    {
+      "index": 4,
+      "at": "2026-03-07T10:00:04Z",
+      "role": "assistant",
+      "state": "free",
+      "language": "en",
+      "route": "model",
+      "text": "",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "show_handoff_card"
+          ],
+          "toolChoice": "required"
+        },
+        {
+          "activeTools": [
+            "facts_lookup",
+            "show_handoff_card"
+          ],
+          "toolChoice": "auto"
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-4-1",
+          "tool": "show_handoff_card",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "reason": "user-request"
+          },
+          "status": "output-available",
+          "output": {
+            "shown": true,
+            "props": {
+              "channel": "The desk, by email",
+              "lead": "I can pass your question to a person at the desk.",
+              "reason": "user-request"
+            }
+          }
+        }
+      ],
+      "components": [
+        {
+          "instanceId": "c-4-1",
+          "component": "handoff_card",
+          "toolCallId": "tc-4-1",
+          "input": {
+            "reason": "user-request"
+          },
+          "props": {
+            "channel": "The desk, by email",
+            "lead": "I can pass your question to a person at the desk.",
+            "reason": "user-request"
+          },
+          "a11y": {
+            "label": "Pass your question to a person",
+            "role": "dialog"
+          },
+          "bindings": {},
+          "actions": [
+            {
+              "id": "send",
+              "label": "Send to the desk",
+              "tokenHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "id": "dismiss",
+              "label": "Not now",
+              "tokenHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          ]
+        }
+      ],
+      "guard": []
+    }
+  ]
+}

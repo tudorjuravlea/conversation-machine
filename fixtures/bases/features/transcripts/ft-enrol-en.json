@@ -1,0 +1,91 @@
+{
+  "transcriptVersion": "1.1.0",
+  "id": "ft-enrol-en",
+  "bot": "features-desk",
+  "lockHash": "6ad5cdc21c51fe316b34650ac5b02020f88ad5d56266e3d94c9a46c58abd4637",
+  "engine": {
+    "version": "0.1.0"
+  },
+  "origin": "hand-written",
+  "session": {
+    "language": "en",
+    "channel": "web",
+    "startedAt": "2026-03-07T10:00:00Z",
+    "switches": {
+      "bookings_open": true,
+      "season": "term"
+    }
+  },
+  "turns": [
+    {
+      "index": 0,
+      "at": "2026-03-07T10:00:00Z",
+      "role": "assistant",
+      "state": "free",
+      "language": "en",
+      "route": "canned",
+      "text": "I'm an automated assistant for the Example Makerspace membership desk. I can answer questions about membership, visits and safety inductions, and I can book you an induction. What would you like to know?",
+      "contentKeys": [
+        "disclosure.ai",
+        "opener.scope"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 1,
+      "at": "2026-03-07T10:00:01Z",
+      "role": "user",
+      "state": "free",
+      "language": "en",
+      "text": "When is the wood workshop open?"
+    },
+    {
+      "index": 2,
+      "at": "2026-03-07T10:00:02Z",
+      "role": "assistant",
+      "state": "free",
+      "language": "en",
+      "route": "model",
+      "text": "The wood workshop is open during term. Anything else?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_prices_card"
+          ],
+          "toolChoice": "auto"
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-2-1",
+          "tool": "facts_lookup",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "topic": "workshop"
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.workshop.term",
+                "text": "The wood workshop is open during term."
+              }
+            ]
+          }
+        }
+      ],
+      "components": [],
+      "guard": []
+    }
+  ]
+}

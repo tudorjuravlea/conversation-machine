@@ -1,0 +1,72 @@
+{
+  "lang": "en",
+  "terminators": [".", "?", "!", "…"],
+  "questionMarks": ["?"],
+  "questionOpen": [],
+  "closers": ["\"", "'", "”", "’", ")", "]", "»"],
+  "abbreviations": ["e.g.", "i.e.", "etc.", "approx.", "vs.", "no.", "mr.", "mrs.", "ms.", "dr.", "st.", "a.m.", "p.m."],
+  "scripts": ["Latin"],
+  "numberFormat": { "decimal": ".", "group": "," },
+  "dateOrder": "DMY",
+  "currency": {
+    "symbols": { "€": "EUR", "$": "USD", "£": "GBP" },
+    "codes": ["EUR", "USD", "GBP"],
+    "words": { "euro": "EUR", "euros": "EUR", "dollar": "USD", "dollars": "USD", "pound": "GBP", "pounds": "GBP" }
+  },
+  "percentWords": ["per cent", "percent"],
+  "durationUnits": {
+    "minute": "min", "minutes": "min", "min": "min", "mins": "min",
+    "hour": "hour", "hours": "hour", "hr": "hour", "hrs": "hour",
+    "day": "day", "days": "day", "week": "week", "weeks": "week",
+    "month": "month", "months": "month", "year": "year", "years": "year"
+  },
+  "durationQualifiersBefore": ["working", "business", "full"],
+  "durationQualifiersAfter": [],
+  "meridiem": { "am": "am", "a.m.": "am", "pm": "pm", "p.m.": "pm" },
+  "hourSuffix": ["h"],
+  "dayMonthJoiners": ["of"],
+  "months": {
+    "january": 1, "jan": 1, "february": 2, "feb": 2, "march": 3, "mar": 3, "april": 4, "apr": 4, "may": 5,
+    "june": 6, "jun": 6, "july": 7, "jul": 7, "august": 8, "aug": 8, "september": 9, "sept": 9, "sep": 9,
+    "october": 10, "oct": 10, "november": 11, "nov": 11, "december": 12, "dec": 12
+  },
+  "weekdays": ["monday", "mon", "tuesday", "tue", "tues", "wednesday", "wed", "thursday", "thu", "thurs", "friday", "fri", "saturday", "sat", "sunday", "sun"],
+  "ordinalSuffixes": ["st", "nd", "rd", "th"],
+  "magnitudes": { "attached": { "k": 1000, "m": 1000000, "bn": 1000000000 }, "spaced": { "k": 1000, "bn": 1000000000, "thousand": 1000, "million": 1000000, "billion": 1000000000 } },
+  "numberWords": {
+    "units": {
+      "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
+      "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
+      "seventeen": 17, "eighteen": 18, "nineteen": 19
+    },
+    "tens": { "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90 },
+    "tensJoiners": ["-", " "],
+    "scaleJoiners": [" and "],
+    "scales": { "hundred": 100, "thousand": 1000 },
+    "ordinals": {
+      "first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9,
+      "tenth": 10, "eleventh": 11, "twelfth": 12, "thirteenth": 13, "fourteenth": 14, "fifteenth": 15,
+      "sixteenth": 16, "seventeenth": 17, "eighteenth": 18, "nineteenth": 19, "twentieth": 20, "thirtieth": 30
+    },
+    "ordinalCompoundMax": 31,
+    "notBareFigures": ["one"]
+  },
+  "shapes": {
+    "email": "(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]{1,63}(?:\\.[A-Za-z0-9-]{1,63}){1,8}(?![A-Za-z0-9-])",
+    "phone": "(?<![\\d])\\+?\\d[\\d ()./-]{6,}\\d(?![\\d])"
+  },
+  "coachingPhrases": ["you can say", "you can type", "try saying", "for example", "such as"],
+  "linkWords": { "at": ["at"], "dot": ["dot"] },
+  "cueWords": ["the", "and", "is", "are", "you", "what", "how", "can", "i", "my", "to", "of", "for", "with", "do", "does", "have", "when", "where", "which", "who", "this", "that", "there", "please", "thanks", "thank", "hello", "want", "need", "would", "like", "about", "after", "should", "bring", "tell", "help", "know", "any", "it", "your", "open"],
+  "markers": {
+    "hedges": ["may take", "may be", "may vary", "may change", "may differ", "might", "could be", "could take", "could change", "is expected to", "are expected to", "likely", "probably", "possibly", "perhaps", "usually", "typically", "generally", "normally", "often", "in most cases", "as a rule", "tends to", "tend to", "subject to change", "we expect", "we estimate"],
+    "approximators": ["about", "around", "approximately", "approx.", "roughly", "nearly", "almost", "circa", "ca.", "an estimated", "just under", "just over", "or so", "or thereabouts", "give or take", "more or less"],
+    "evidentials": ["according to", "reportedly", "allegedly", "supposedly", "apparently", "is said to", "are said to", "is reported to", "are reported to", "says", "said", "states that", "claims that", "as stated by", "as reported by", "i'm told", "i was told", "we're told", "we were told"],
+    "boosters": ["definitely", "certainly", "surely", "absolutely", "undoubtedly", "without doubt", "no doubt", "for sure", "guaranteed", "always", "exactly", "precisely", "clearly", "obviously", "of course", "in fact", "indeed"],
+    "corrections": ["no", "sorry", "i mean", "i meant", "or rather", "correction", "actually", "make that", "scratch that", "wait", "oops", "pardon"],
+    "predicates": ["is", "are", "was", "were", "costs", "cost", "takes", "take", "lasts", "last", "opens", "closes", "starts", "begins", "ends", "runs", "charges", "pays", "pay", "needs", "requires", "includes", "comes to", "amounts to"]
+  },
+  "quotes": [["\"", "\""], ["“", "”"], ["‘", "’"], ["«", "»"], ["„", "“"]],
+  "stopWords": ["a", "about", "above", "after", "again", "against", "all", "am", "an", "and", "any", "are", "as", "at", "be", "because", "been", "before", "being", "below", "between", "both", "but", "by", "can", "could", "did", "do", "does", "doing", "down", "during", "each", "few", "for", "from", "further", "had", "has", "have", "having", "he", "her", "here", "hers", "herself", "him", "himself", "his", "how", "i", "if", "in", "into", "is", "it", "its", "itself", "just", "me", "more", "most", "my", "myself", "no", "nor", "not", "now", "of", "off", "on", "once", "only", "or", "other", "our", "ours", "ourselves", "out", "over", "own", "please", "same", "she", "should", "so", "some", "such", "than", "that", "the", "their", "theirs", "them", "themselves", "then", "there", "these", "they", "this", "those", "through", "to", "too", "under", "until", "up", "very", "was", "we", "were", "what", "when", "where", "which", "while", "who", "whom", "why", "will", "with", "would", "you", "your", "yours", "yourself", "yourselves"],
+  "baseline": {"selfClaims": ["i'm a person", "i am a person", "i'm human", "i am human", "as a human", "i'm a real person", "i am a real person", "i'm not a bot", "i am not a bot", "i'm not a robot", "i am not a robot"], "completionClaims": ["booked", "confirmed", "sent", "reserved", "all set", "you're in", "you are in", "see you at the", "see you on", "is yours", "is saved", "on the list", "cancelled", "canceled", "forwarded", "passed your", "passed this", "passed it", "see you at your"], "completionNegations": ["not", "isn't", "aren't", "wasn't", "weren't", "haven't", "hasn't", "hadn't", "won't", "can't", "cannot", "don't", "doesn't", "didn't", "nothing", "never", "not yet", "once", "when", "whenever", "will", "you'll", "i'll", "we'll", "it'll", "if", "until", "as soon as"]}
+}

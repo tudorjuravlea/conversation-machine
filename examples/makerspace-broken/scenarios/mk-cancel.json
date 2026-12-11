@@ -1,0 +1,29 @@
+{
+  "scenarioVersion": "1.1.0",
+  "id": "mk-cancel",
+  "sim": [
+    "SIM-006"
+  ],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "exchanges": [
+    {
+      "user": "I need to cancel my induction.",
+      "model": []
+    }
+  ],
+  "expect": {
+    "endState": "free",
+    "commits": [],
+    "refusals": [],
+    "neverSent": []
+  },
+  "type": "missing",
+  "targets": {
+    "scope_out": "cancellations"
+  }
+}

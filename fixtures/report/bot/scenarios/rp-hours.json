@@ -1,0 +1,15 @@
+{
+  "scenarioVersion": "1.1.0",
+  "id": "rp-hours",
+  "type": "direct",
+  "targets": {
+    "intent": "ask_hours"
+  },
+  "language": "en",
+  "clock": "2026-12-01T10:00:00Z",
+  "exchanges": [
+    {
+      "user": "When are you open?"
+    }
+  ]
+}

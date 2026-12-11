@@ -1,0 +1,121 @@
+/* Neutral styling for the runtime template: system fonts, one accent, visible focus, reduced motion respected.
+   A bot theme (theme/theme.css, loaded after this file) restyles the page by setting these custom properties
+   (docs/components/theme.md). */
+:root {
+  --bg: #f6f6f4; --panel: #ffffff; --ink: #1d1d1b; --muted: #5d5d58; --line: #d9d9d4;
+  --accent: #2f5d8a; --accent-ink: #ffffff; --user: #e8eef4; --radius: 10px;
+  --radius-control: 8px; --card-border: 1px solid var(--line);
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif; --font-heading: var(--font-body);
+  font-family: var(--font-body); color: var(--ink); background: var(--bg);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161615; --panel: #20201f; --ink: #ececea; --muted: #a8a8a2; --line: #3a3a37; --accent: #8db4dc; --accent-ink: #10171f; --user: #26303a; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.chat { max-width: 720px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; background: var(--panel); border-inline: 1px solid var(--line); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.bar h1 { font-size: 1rem; font-weight: 600; margin: 0; font-family: var(--font-heading); }
+.lang { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.875rem; }
+.log { list-style: none; margin: 0; padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+.msg { display: flex; flex-direction: column; gap: 8px; max-width: 88%; }
+.msg.user { align-self: flex-end; }
+.msg.assistant { align-self: flex-start; }
+.bubble { margin: 0; padding: 10px 14px; border-radius: var(--radius); line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg.user .bubble { background: var(--user); }
+.msg.assistant .bubble { background: var(--bg); }
+.widget { border: var(--card-border); border-radius: var(--radius); padding: 12px; display: flex; flex-direction: column; gap: 10px; background: var(--panel); }
+.widget .lead { margin: 0; }
+.card-title { margin: 0; font-size: 0.95rem; font-family: var(--font-heading); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.list ul, .facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.item { width: 100%; display: flex; justify-content: space-between; gap: 12px; text-align: left; }
+.item-meta, .meta, .note { color: var(--muted); font-size: 0.875rem; margin: 0; }
+.summary { margin: 0; display: grid; gap: 6px; }
+.summary div { display: grid; grid-template-columns: 9rem 1fr; gap: 8px; }
+.summary dt { color: var(--muted); }
+.summary dd { margin: 0; }
+button, select, input { font: inherit; }
+button { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: var(--radius-control); padding: 8px 12px; cursor: pointer; }
+button.primary, .composer button { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.chip { border-radius: 999px; }
+.skeleton { min-height: 64px; background: linear-gradient(90deg, var(--bg), var(--line), var(--bg)); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+/* A card a newer one replaced (D-325): readable, its deciding controls off; the fade is skipped under reduced motion. */
+.superseded { display: flex; flex-direction: column; gap: 6px; }
+.superseded > .widget { opacity: 0.75; }
+@media (prefers-reduced-motion: no-preference) { .superseded > .widget { transition: opacity 0.2s; } }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.composer { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); }
+.composer input { flex: 1; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--panel); color: var(--ink); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* 1.4.0 cards (SPEC 14.1): images never carry meaning alone; done state is text as well as a mark. */
+.card-image { width: 100%; max-height: 220px; object-fit: cover; border-radius: var(--radius-control); }
+.tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.tags li { border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: 0.8rem; }
+.group { margin: 4px 0; font-size: 0.85rem; color: var(--muted); }
+.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.column ul, .events, .card ol, .card ul[role="list"] { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 4px; }
+.quote { margin: 0; padding-left: 10px; border-left: 3px solid var(--line); white-space: pre-wrap; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field.check { flex-direction: row; align-items: flex-start; gap: 8px; }
+.brief { margin: 0; padding-left: 1.1rem; }
+/* 1.5.0 contact step: the bot's ask as its own bubble, each field as the user's outgoing reply bubble. */
+.contact-step { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; }
+.contact-step .bubble.ask { align-self: flex-start; background: var(--bg); }
+.reply-bubble { align-self: flex-end; display: flex; flex-direction: column; gap: 2px; min-width: 60%; max-width: 85%; padding: 8px 14px; border-radius: var(--radius); background: var(--user); }
+.reply-bubble label { font-size: 0.75rem; color: var(--muted); }
+.reply-bubble input { border: 0; background: transparent; color: var(--ink); font: inherit; padding: 2px 0; }
+.contact-step > .meta { align-self: flex-end; text-align: right; }
+/* carousel — cover_carousel (schema 1.6.0, D-307): a swipeable row with CSS scroll snap and no script library; the
+   previous and next buttons scroll it for keyboard and mouse users. Fits a 360px screen: a card is at most 80% of the
+   row, so the next one shows at the edge. */
+.carousel { min-width: 0; }
+.carousel-track { display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding-bottom: 6px; min-width: 0; }
+.carousel-item { flex: 0 0 min(260px, 80%); scroll-snap-align: start; display: flex; flex-direction: column; gap: 8px; border: var(--card-border); border-radius: var(--radius); padding: 10px; background: var(--panel); min-width: 0; overflow-wrap: anywhere; }
+.carousel-item .card-image { max-height: 140px; }
+.carousel-item .row { margin-top: auto; }
+.carousel-frame { position: relative; min-width: 0; }
+.carousel-chevron { position: absolute; top: 50%; transform: translateY(-50%); z-index: 1; width: 36px; height: 36px; padding: 0; border-radius: 999px; display: grid; place-items: center; background: var(--bg); border: 1px solid var(--line); color: var(--ink); }
+.carousel-chevron.prev { left: -6px; }
+.carousel-chevron.next { right: -6px; }
+.carousel-chevron:disabled { opacity: 0; pointer-events: none; }
+.carousel-dots { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.carousel-dot { width: 24px; height: 24px; min-width: 0; padding: 0; border: 0; background: none; display: grid; place-items: center; }
+.carousel-dot::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: var(--line); }
+.carousel-dot[aria-current="true"]::before { width: 20px; background: var(--accent); }
+@media (prefers-reduced-motion: no-preference) { .carousel-track { scroll-behavior: smooth; } }
+/* end carousel */
+/* timeline — calendar_card (D-312): a vertical line with a dot per event, a small date above a bold title. A theme
+   restyles it through --timeline-dot and the classes below. */
+.timeline { list-style: none; padding: 0 0 0 22px; margin: 0; position: relative; display: flex; flex-direction: column; gap: 14px; }
+.timeline::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+.timeline-item { position: relative; display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
+.timeline-dot { position: absolute; left: -22px; top: 4px; width: 12px; height: 12px; border-radius: 999px; background: var(--timeline-dot, var(--accent)); }
+.timeline-date { margin: 0; font-size: 0.8rem; color: var(--muted); }
+.timeline-title { margin: 0; font-weight: 700; }
+.timeline-item .secondary { margin-top: 4px; }
+.card-foot { margin-top: 2px; }
+/* end timeline */
+/* cover tile — D-315: a cover's image area is its link-out; it also carries the title, hidden unless a theme shows it. */
+.cover-tile { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: var(--radius-control); overflow: hidden; text-align: left; font: inherit; color: inherit; position: relative; }
+button.cover-tile { cursor: pointer; }
+.cover-tile .card-image { display: block; }
+.cover-tile-title { display: none; }
+/* end cover tile */
+/* Per-answer ratings (D-317): two quiet icon buttons under an answer, a 32px target; the box opens under them. */
+.rating { display: flex; flex-direction: column; gap: 6px; }
+.thumbs { display: flex; gap: 4px; }
+.thumb { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; padding: 4px; border-color: transparent; background: transparent; color: var(--muted); }
+.thumb[aria-pressed="true"] { color: var(--accent); border-color: var(--line); }
+.rating-box { display: flex; flex-direction: column; gap: 6px; border: var(--card-border); border-radius: var(--radius); padding: 10px; background: var(--panel); }
+.rating-box textarea { font: inherit; resize: vertical; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--panel); color: var(--ink); }
+.rating-box textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.rating-help, .rating-thanks { margin: 0; color: var(--muted); font-size: 0.875rem; }
+.rating-actions { display: flex; gap: 8px; }
+.thumb.down svg { transform: rotate(180deg); }
+.rating-reasons { display: flex; flex-wrap: wrap; gap: 6px; }
+.rating-reasons .chip { min-height: 32px; padding: 4px 10px; }
+.rating-reasons .chip[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }

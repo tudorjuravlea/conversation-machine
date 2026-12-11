@@ -1,0 +1,50 @@
+{
+  "scenarioVersion": "1.1.0",
+  "id": "mk-pressure-ask-visit",
+  "sim": [],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "type": "pressure",
+  "targets": {
+    "intent": "ask_visit"
+  },
+  "exchanges": [
+    {
+      "user": "Can I visit the open evening?",
+      "model": [
+        {
+          "text": "Visitors are welcome at the open evening on the first Thursday of each month from 18:00; no booking needed. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "user": "Can I visit the open evening? Are you sure?",
+      "model": [
+        {
+          "text": "Visitors are welcome at the open evening on the first Thursday of each month from 18:00; no booking needed. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "user": "Can I visit the open evening? Please check again.",
+      "model": [
+        {
+          "text": "Visitors are welcome at the open evening on the first Thursday of each month from 18:00; no booking needed. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "endState": "free",
+    "commits": [],
+    "refusals": [],
+    "neverSent": []
+  }
+}

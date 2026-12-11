@@ -1,0 +1,1192 @@
+{
+  "base": "minimal",
+  "fixtures": [
+    {
+      "id": "CM-LOCK-001",
+      "rule": "CM-LOCK-001",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "an unknown key \"colour\" on a flow node",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-002",
+      "rule": "CM-LOCK-002",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "meta.schemaVersion is 2.0.0, a major the engine does not support",
+      "exit": 2
+    },
+    {
+      "id": "CM-LOCK-003",
+      "rule": "CM-LOCK-003",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "conversation-lock.sha256 names a different hash",
+      "exit": 2
+    },
+    {
+      "id": "CM-LOCK-004",
+      "rule": "CM-LOCK-004",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the ask node names approved content \"ask.nope\", which does not exist",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-005",
+      "rule": "CM-LOCK-005",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "an audience cites interview answer int-01#q99, which does not exist",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-006",
+      "rule": "CM-LOCK-006",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "banned.self_claims has no \"en\" list",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-007",
+      "rule": "CM-LOCK-007",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the ask_topic corpus says \"I need help with tools.\" must not match, but it does",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-009",
+      "rule": "CM-LOCK-009",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "decision DEC-001 appears twice",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-010",
+      "rule": "CM-LOCK-010",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "approved content \"closing.done\" ends with \"!\", which the en display fold changes",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-011",
+      "rule": "CM-LOCK-011",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the hand-off card reason schema uses \"pattern\", outside SchemaLite",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-012",
+      "rule": "CM-LOCK-012",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the model-written \"reason\" prop is marked figure: true",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-014",
+      "rule": "CM-LOCK-014",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "an audience has provenance class \"inferred\" (WARN)",
+      "exit": 0
+    },
+    {
+      "id": "CM-LOCK-015",
+      "rule": "CM-LOCK-015",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "a gap fact has no gap_handling",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-016",
+      "rule": "CM-LOCK-016",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the escalation channel is \"pending-owner\" (WARN)",
+      "exit": 0
+    },
+    {
+      "id": "CM-LOCK-017",
+      "rule": "CM-LOCK-017",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the hand-off card \"send\" commit action has gesture: false",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-018",
+      "rule": "CM-LOCK-018",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "fact.hours says 9:00, but its cited source says 10:00 (class restated)",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-019",
+      "rule": "CM-LOCK-019",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "fact.hours is \"verbatim\" but reworded (\"between ... and\")",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-020",
+      "rule": "CM-LOCK-020",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "meta.languages is [\"el\"], a language with no engine text profile",
+      "exit": 2
+    },
+    {
+      "id": "CM-LOCK-021",
+      "rule": "CM-LOCK-021",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the only crisis trigger is re-kinded \"sensitive\", so no crisis trigger exists",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-022",
+      "rule": "CM-LOCK-022",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "a second approved content entry of kind \"disclosure\"",
+      "exit": 1
+    },
+    {
+      "id": "CM-FLOW-001",
+      "rule": "CM-FLOW-001",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "a say node \"orphan\" that no edge reaches",
+      "exit": 1
+    },
+    {
+      "id": "CM-FLOW-002",
+      "rule": "CM-FLOW-002",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the handoff node has no edge for action:dismiss",
+      "exit": 1
+    },
+    {
+      "id": "CM-FLOW-003",
+      "rule": "CM-FLOW-003",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the handoff node branches on slot \"topic\", which is unfilled when the node is reached through the ask node's human route",
+      "exit": 1
+    },
+    {
+      "id": "CM-FLOW-004",
+      "rule": "CM-FLOW-004",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "a tool node \"lookup\" with no error edge",
+      "exit": 1
+    },
+    {
+      "id": "CM-FLOW-005",
+      "rule": "CM-FLOW-005",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "two say nodes form a cycle with no ask node in it",
+      "exit": 1
+    },
+    {
+      "id": "CM-FLOW-006",
+      "rule": "CM-FLOW-006",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the hand-off card does not list pick_topic/human in allowed_states",
+      "exit": 1
+    },
+    {
+      "id": "CM-HANDOFF-001",
+      "rule": "CM-HANDOFF-001",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the ask node has no human route",
+      "exit": 1
+    },
+    {
+      "id": "CM-REPAIR-001",
+      "rule": "CM-REPAIR-001",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the ask node has no repair ladder",
+      "exit": 1
+    },
+    {
+      "id": "CM-REPAIR-002",
+      "rule": "CM-REPAIR-002",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the ladder's on_exhausted goes back into the ask node",
+      "exit": 1
+    },
+    {
+      "id": "CM-REPAIR-005",
+      "rule": "CM-REPAIR-005",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the coaching line (\"You can say ...\") comes first in no_match, before coach_from 2",
+      "exit": 1
+    },
+    {
+      "id": "CM-REPAIR-009",
+      "rule": "CM-REPAIR-009",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the exit end node \"failed\" shows a line with no human route",
+      "exit": 1
+    },
+    {
+      "id": "CM-SCOPE-001",
+      "rule": "CM-SCOPE-001",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "intent ask_hours has an \"answer\" handler with no topics",
+      "exit": 1
+    },
+    {
+      "id": "CM-SCOPE-006",
+      "rule": "CM-SCOPE-006",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "a tool node calls list_rooms, which only the model may call",
+      "exit": 1
+    },
+    {
+      "id": "CM-COMMIT-001",
+      "rule": "CM-COMMIT-001",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "a read tool with the commit-shaped id \"book_room\"",
+      "exit": 1
+    },
+    {
+      "id": "CM-COMMIT-004",
+      "rule": "CM-COMMIT-004",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the high-stakes send_handoff is carried by a fact_card, which is not a confirm point",
+      "exit": 1
+    },
+    {
+      "id": "CM-COMMIT-005",
+      "rule": "CM-COMMIT-005",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "send_handoff reads back slot \"topic\", which no confirm point shows",
+      "exit": 1
+    },
+    {
+      "id": "CM-COMMIT-008",
+      "rule": "CM-COMMIT-008",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "a condition compares enum slot \"topic\" with \"kitchens\", which is not one of its values",
+      "exit": 1
+    },
+    {
+      "id": "CM-UI-005",
+      "rule": "CM-UI-005",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the ask node shows option chips whose options are not values of its slot, so typed text cannot pick them",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-023",
+      "rule": "CM-LOCK-023",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the lock says frozen but its interviews array is empty (every interview citation turned into a default)",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-024",
+      "rule": "CM-LOCK-024",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "meta.profiles_path names a folder holding an en.json, which would shadow the built-in en profile",
+      "exit": 2
+    },
+    {
+      "id": "CM-LOCK-025",
+      "rule": "CM-LOCK-025",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "fact.hours carries figures and cites the FAQ, but its span was removed",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-025-lines",
+      "rule": "CM-LOCK-025",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "fact.hours cites its FAQ paragraph with the deprecated 1.3.0 lines form [5, 5]; the fix patch names paragraph 3 (SPEC 6.2 migration)",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-026",
+      "rule": "CM-LOCK-026",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "a conflict fact (with an approved owner decision) is settled by a source rule whose quote, \"the website wins\", is not in the cited FAQ",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-027",
+      "rule": "CM-LOCK-027",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "a conflict fact is settled by a source rule the FAQ states, and names no approved owner decision (WARN)",
+      "exit": 0
+    },
+    {
+      "id": "CM-LOCK-028",
+      "rule": "CM-LOCK-028",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "an internal fact states \"Is there anything else I can help with?\", which approved content closing.done says to users",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-029",
+      "rule": "CM-LOCK-029",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "a fact varies with switch \"season\", which does not exist",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-030",
+      "rule": "CM-LOCK-030",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the en detection corpus holds \"Hola, ¿qué tal?\", which detects as es (through the bot's external es profile)",
+      "exit": 1,
+      "base": "external-es"
+    },
+    {
+      "id": "CM-LOCK-031",
+      "rule": "CM-LOCK-031",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "a fact card binds a facts subset of topic \"parking\", which holds no fact",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-032",
+      "rule": "CM-LOCK-032",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "flow pick_topic is set to approved voice (every node has approved content, so only the warning fires)",
+      "exit": 0
+    },
+    {
+      "id": "CM-LOCK-033",
+      "rule": "CM-LOCK-033",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the end node pick_topic/done has no content_ref in a lock below schema 1.2.0 (approved voice by default, with no explicit choice to warn about)",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-034",
+      "rule": "CM-LOCK-034",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "fact_topics names topic \"parking\", which holds no fact",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-035",
+      "rule": "CM-LOCK-035",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the lock is schema 1.2.0 (it prefetches facts), and answer intent ask_hours has no recogniser and its topic none",
+      "exit": 0
+    },
+    {
+      "id": "CM-LOCK-036",
+      "rule": "CM-LOCK-036",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "image link img.club has a query string",
+      "exit": 1,
+      "base": "cards"
+    },
+    {
+      "id": "CM-LOCK-036-alt",
+      "rule": "CM-LOCK-036",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "image link img.host has no alt; the fix patch copies its label",
+      "exit": 1,
+      "base": "cards"
+    },
+    {
+      "id": "CM-LOCK-037",
+      "rule": "CM-LOCK-037",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the kanban card programme carries a navigate action (a kanban card is read-only)",
+      "exit": 1,
+      "base": "cards"
+    },
+    {
+      "id": "CM-LOCK-038",
+      "rule": "CM-LOCK-038",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the person record host.sam has a figure in its bio",
+      "exit": 1,
+      "base": "cards"
+    },
+    {
+      "id": "CM-LOCK-039",
+      "rule": "CM-LOCK-039",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "feedback.allow_named is false, but the feedback card still offers the named send (owner decision C-47)",
+      "exit": 1,
+      "base": "features"
+    },
+    {
+      "id": "CM-LOCK-040",
+      "rule": "CM-LOCK-040",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the contact step is on, and its email field is echo: masked (a contact kept only for the reply is never echoed)",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-041",
+      "rule": "CM-LOCK-041",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "a slack_webhook channel names no env, so its URL could only live in the lock",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-042",
+      "rule": "CM-LOCK-042",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "summary_removable is false, but the send action still takes include_summary",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-043",
+      "rule": "CM-LOCK-043",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the wellbeing trigger forces the hand-off (handoff-now) instead of offering it",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-044",
+      "rule": "CM-LOCK-044",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "a captured web page's text was edited by hand (10:00 became 9:00), so it is no longer the conversion of its stored HTML",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-045",
+      "rule": "CM-LOCK-045",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "a captured web page (stored under website/<host of its origin>/) has no html row in the lock, so CM-LOCK-044 would never check its text",
+      "exit": 1
+    },
+    {
+      "id": "CM-HANDOFF-007",
+      "rule": "CM-HANDOFF-007",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the hand-off context id \"intent\" repeats a payload field",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-047",
+      "rule": "CM-LOCK-047",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "preset after_signup sets switch season to \"winter\", which the switch does not declare",
+      "exit": 1,
+      "base": "presets"
+    },
+    {
+      "id": "CM-LOCK-047-undeclared",
+      "rule": "CM-LOCK-047",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "preset after_signup sets switch weather, which the lock does not declare",
+      "exit": 1,
+      "base": "presets"
+    },
+    {
+      "id": "CM-LOCK-047-kind",
+      "rule": "CM-LOCK-047",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "preset today answers with answer-kind content, not confirm",
+      "exit": 1,
+      "base": "presets"
+    },
+    {
+      "id": "CM-LOCK-047-reset",
+      "rule": "CM-LOCK-047",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "a second reset preset (date null, no switches) beside today",
+      "exit": 1,
+      "base": "presets"
+    },
+    {
+      "id": "CM-LOCK-047-collision",
+      "rule": "CM-LOCK-047",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "a must-match sentence of after_signup fires preset today too",
+      "exit": 1,
+      "base": "presets"
+    },
+    {
+      "id": "CM-LOCK-047-crisis",
+      "rule": "CM-LOCK-047",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "a must-match sentence of after_signup fires the crisis trigger, which wins",
+      "exit": 1,
+      "base": "presets"
+    },
+    {
+      "id": "CM-LOCK-009-preset",
+      "rule": "CM-LOCK-009",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "two demo presets share the id today",
+      "exit": 1,
+      "base": "presets"
+    },
+    {
+      "id": "CM-LOCK-004-preset",
+      "rule": "CM-LOCK-004",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "preset today answers with approved content preset.none, which does not exist",
+      "exit": 1,
+      "base": "presets"
+    },
+    {
+      "id": "CM-LOCK-007-preset",
+      "rule": "CM-LOCK-007",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "a must-not-match sentence of preset today matches it",
+      "exit": 1,
+      "base": "presets"
+    },
+    {
+      "id": "CM-LOCK-001-preset-date",
+      "rule": "CM-LOCK-001",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "preset after_signup has the date 2027-02-30, which is no calendar date",
+      "exit": 1,
+      "base": "presets"
+    },
+    {
+      "id": "CM-LOCK-048",
+      "rule": "CM-LOCK-048",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the rating thanks line is answer-kind content, not a label",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-048-figure",
+      "rule": "CM-LOCK-048",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the rating helper line carries the figure 10:00 (traced to the FAQ, so only the rating rule fires)",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-048-superseded",
+      "rule": "CM-LOCK-048",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the superseded note label.superseded is answer-kind content, not a label",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-004-ratings",
+      "rule": "CM-LOCK-004",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the ratings send button names approved content rating.none, which does not exist",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-010-ratings",
+      "rule": "CM-LOCK-010",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the rating helper line ends with \"!\", which the en display fold changes",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-048-reason",
+      "rule": "CM-LOCK-048",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the rating reason label reason.wrong is answer-kind content, not a label",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-004-reason",
+      "rule": "CM-LOCK-004",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the rating reason unclear names approved content rating.reason.none, which does not exist",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-009-reason",
+      "rule": "CM-LOCK-009",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "two rating reasons share the id wrong",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-001-reasons",
+      "rule": "CM-LOCK-001",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the ratings block lists six reasons, one over the limit of five",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-048-reason-shared",
+      "rule": "CM-LOCK-048",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the rating reason unclear reuses the label of reason wrong",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-048-reason-thumb",
+      "rule": "CM-LOCK-048",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the rating reason wrong reuses the label of the thumbs-up button",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-048-reason-text",
+      "rule": "CM-LOCK-048",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the rating reason unclear reads \"wrong answer\", the same as reason wrong (\"Wrong answer\") after the match fold",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-049",
+      "rule": "CM-LOCK-049",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the club members fact names card component host_cards, which the lock does not declare",
+      "exit": 1,
+      "base": "cards"
+    },
+    {
+      "id": "CM-LOCK-049-record",
+      "rule": "CM-LOCK-049",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the club members fact names record cover.club on host_card, which lists only host.sam",
+      "exit": 1,
+      "base": "cards"
+    },
+    {
+      "id": "CM-LOCK-049-kind",
+      "rule": "CM-LOCK-049",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the club members fact names the carousel covers, which shows many records, not one",
+      "exit": 1,
+      "base": "carousel"
+    },
+    {
+      "id": "CM-LOCK-050",
+      "rule": "CM-LOCK-050",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "a use_when line of handoff_card carries the figure 10:00",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-050-show",
+      "rule": "CM-LOCK-050",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "an avoid_when line of handoff_card names show_rooms, which is not a component of the lock",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-050-link",
+      "rule": "CM-LOCK-050",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "a use_when line of handoff_card carries the domain desk.example.org",
+      "exit": 1
+    },
+    {
+      "id": "CM-LOCK-006-guidance",
+      "rule": "CM-LOCK-006",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the use_when guidance of handoff_card has no \"es\" list",
+      "exit": 1,
+      "base": "external-es"
+    },
+    {
+      "id": "CM-LOCK-051",
+      "rule": "CM-LOCK-051",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "ask_hours names next component start_opts, which the lock does not declare",
+      "exit": 1,
+      "base": "features"
+    },
+    {
+      "id": "CM-LOCK-051-kind",
+      "rule": "CM-LOCK-051",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "ask_hours names next component prices_card, a fact card and not option_chips",
+      "exit": 1,
+      "base": "features"
+    },
+    {
+      "id": "CM-LOCK-051-state",
+      "rule": "CM-LOCK-051",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "ask_hours names next component start_options, which is allowed only at book_induction/name and not in free",
+      "exit": 1,
+      "base": "features"
+    },
+    {
+      "id": "CM-LOCK-051-options",
+      "rule": "CM-LOCK-051",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "ask_hours names next component start_options, which has no options",
+      "exit": 1,
+      "base": "features"
+    },
+    {
+      "id": "CM-LOCK-051-back",
+      "rule": "CM-LOCK-051",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "ask_hours names next component start_options, whose option opt.visit routes back to ask_hours",
+      "exit": 1,
+      "base": "features"
+    },
+    {
+      "id": "CM-LOCK-051-refusal",
+      "rule": "CM-LOCK-051",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "out_of_scope names next component start_options, but its line fallback.offtopic is a refusal",
+      "exit": 1,
+      "base": "features"
+    },
+    {
+      "id": "CM-LOCK-051-handoff-line",
+      "rule": "CM-LOCK-051",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "ask_workshop names next component start_options, but its break case plays handoff.closed, a hand-off line",
+      "exit": 1,
+      "base": "features"
+    },
+    {
+      "id": "CM-LOCK-051-handler",
+      "rule": "CM-LOCK-051",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "request_human names next component start_options, but a hand-off intent never plays an answer or a content line",
+      "exit": 1,
+      "base": "features"
+    },
+    {
+      "id": "CM-LOCK-051-bound",
+      "rule": "CM-LOCK-051",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "ask_hours names next component start_options, whose prop lead is bound to a tool output",
+      "exit": 1,
+      "base": "features"
+    },
+    {
+      "id": "CM-LOCK-051-inert",
+      "rule": "CM-LOCK-051",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "ask_hours names next component start_options, but it is informational, no chip routes to it and no recogniser selects its topic hours",
+      "exit": 1,
+      "base": "features"
+    },
+    {
+      "id": "CM-LOCK-051-shadow",
+      "rule": "CM-LOCK-051",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "ask_age names next component start_options, but how_to_join, earlier in the lock, also declares chips and claims every sentence of its corpus",
+      "exit": 1,
+      "base": "features"
+    },
+    {
+      "id": "CM-LOCK-051-repeat",
+      "rule": "CM-LOCK-051",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "ask_hours names next component start_options, which declares a repeat window (once per session)",
+      "exit": 1,
+      "base": "features"
+    }
+  ]
+}

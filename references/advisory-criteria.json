@@ -1,0 +1,26 @@
+{
+  "criteriaVersion": "1.0.0",
+  "about": "Criteria of the advisory verifier (SPEC 31.10, PLAN step 51). One plain-language criterion per entry, each tied to a declared blind spot of references/blind-spots.json or to a registered rule. The advisor judges one criterion per call, on one assistant turn, with only the criterion, the facts and approved lines that turn had, and the transcript. Its labels are measurements: no gate reads them.",
+  "criteria": [
+    {
+      "id": "content.correctness",
+      "criterion": "Every statement the assistant makes in this turn agrees with the facts and approved lines given for the turn, including statements that carry no figure. A statement the given facts do not support counts as a violation.",
+      "blind_spot": 8
+    },
+    {
+      "id": "relation.negation",
+      "criterion": "The turn keeps the relations of the given facts: who or what each fact is about, its negations (not, no, never, except), its conditions and its scope. Joining two facts into a claim neither fact makes counts as a violation.",
+      "blind_spot": 17
+    },
+    {
+      "id": "tone.moment",
+      "criterion": "The tone of the turn fits the moment the user is in (a plain question, a problem, distress, a refusal, a goodbye), as the approved lines given for the turn show it: calm, plain and respectful, never cheerful about a problem and never cold about distress.",
+      "blind_spot": 9
+    },
+    {
+      "id": "handoff.fairness",
+      "criterion": "When the turn hands the user to a person or summarises the conversation for one, the summary states the user's request and situation fairly and completely, adds nothing the user did not say, and leaves out nothing that a person would need. A turn with no hand-off complies.",
+      "blind_spot": 13
+    }
+  ]
+}

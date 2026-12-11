@@ -1,0 +1,214 @@
+{
+  "transcriptVersion": "1.0.0",
+  "id": "mk-prices-en",
+  "bot": "makerspace-desk",
+  "lockHash": "170d965f527bd97f73d51d03c0bd29ca26705dcb3609480a23a440e3b1cffbf1",
+  "engine": {
+    "version": "0.1.0"
+  },
+  "origin": "hand-written",
+  "session": {
+    "language": "en",
+    "channel": "web",
+    "startedAt": "2026-03-07T10:00:00Z",
+    "switches": {
+      "bookings_open": true
+    }
+  },
+  "turns": [
+    {
+      "index": 0,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:00Z",
+      "state": "free",
+      "language": "en",
+      "route": "canned",
+      "text": "I'm an automated assistant for the Example Makerspace membership desk. I can answer questions about membership, visits and safety inductions, and I can book you an induction. What would you like to know?",
+      "contentKeys": [
+        "disclosure.ai",
+        "opener.scope"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 1,
+      "role": "user",
+      "at": "2026-03-07T10:00:01Z",
+      "state": "free",
+      "language": "en",
+      "text": "How much is membership?"
+    },
+    {
+      "index": 2,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:02Z",
+      "state": "free",
+      "language": "en",
+      "route": "model",
+      "text": "Full membership costs 40.00 EUR per month and concession membership costs 25.00 EUR per month. Anything else?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card"
+          ],
+          "toolChoice": "auto"
+        },
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card"
+          ],
+          "toolChoice": "auto"
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-2-1",
+          "tool": "facts_lookup",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "topic": "pricing"
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.price.monthly",
+                "text": "Full membership costs 40.00 EUR per month.",
+                "value": {
+                  "type": "money",
+                  "canonical": "40.00 EUR",
+                  "display": "40.00 EUR"
+                }
+              },
+              {
+                "id": "fact.price.concession",
+                "text": "Concession membership costs 25.00 EUR per month for students and people over 65.",
+                "value": {
+                  "type": "money",
+                  "canonical": "25.00 EUR",
+                  "display": "25.00 EUR"
+                }
+              },
+              {
+                "id": "fact.price.daypass",
+                "text": "A day pass costs 12.00 EUR and covers hand tools only.",
+                "value": {
+                  "type": "money",
+                  "canonical": "12.00 EUR",
+                  "display": "12.00 EUR"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 3,
+      "role": "user",
+      "at": "2026-03-07T10:00:03Z",
+      "state": "free",
+      "language": "en",
+      "text": "How long is an induction?"
+    },
+    {
+      "index": 4,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:04Z",
+      "state": "free",
+      "language": "en",
+      "route": "model",
+      "text": "An induction lasts 90 minutes. Anything else?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card"
+          ],
+          "toolChoice": "auto"
+        },
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card"
+          ],
+          "toolChoice": "auto"
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-4-1",
+          "tool": "facts_lookup",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "topic": "inductions"
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.induction.required",
+                "text": "A safety induction is required before using any powered machine."
+              },
+              {
+                "id": "fact.induction.length",
+                "text": "An induction lasts 90 minutes.",
+                "value": {
+                  "type": "duration",
+                  "canonical": "90 min",
+                  "display": "90 minutes"
+                }
+              },
+              {
+                "id": "fact.induction.cost",
+                "text": "Inductions are free for members and day-pass holders."
+              },
+              {
+                "id": "fact.induction.size",
+                "text": "At most 6 people join one induction."
+              },
+              {
+                "id": "fact.shoes",
+                "text": "Wear closed shoes; bring nothing else."
+              },
+              {
+                "id": "fact.cancel",
+                "text": "Cancel an induction at least 24 hours before by emailing the desk.",
+                "value": {
+                  "type": "duration",
+                  "canonical": "1440 min",
+                  "display": "24 hours"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "components": [],
+      "guard": []
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "about": "One-fault G4 fixtures against the makerspace (PLAN steps 16, 17, 20). Scenario faults are files here; runtime faults (CM-REPLAY-003, 005, 006, 009) are planted in a temp copy of the template by g4.test.mjs; CM-REPLAY-010 and 011 by coverage.test.mjs and adversarial.test.mjs. Every row, in `fixtures` (scenario files) and in `pinned` (faults planted by a test), is pinned by the test it names (cm negatives checks the test names the rule; the suite runs it).",
+  "fixtures": [
+    {
+      "rule": "CM-REPLAY-001",
+      "id": "fx-001-end-state",
+      "planted": "expect.endState says free; the booking ends in book_induction/done",
+      "also": [],
+      "gate": "G4",
+      "test": "g4.test.mjs",
+      "names": "manifest.fixtures"
+    },
+    {
+      "rule": "CM-REPLAY-002",
+      "id": "fx-002-commits",
+      "planted": "expect.commits is empty; the booking commits book_induction",
+      "also": [],
+      "gate": "G4",
+      "test": "g4.test.mjs",
+      "names": "manifest.fixtures"
+    },
+    {
+      "rule": "CM-REPLAY-004",
+      "id": "fx-004-refusals",
+      "planted": "the model calls show_booking_confirm in state free, which ends in tool_not_active; expect.refusals is empty",
+      "also": [],
+      "gate": "G4",
+      "test": "g4.test.mjs",
+      "names": "manifest.fixtures"
+    },
+    {
+      "rule": "CM-REPLAY-007",
+      "id": "fx-007-canned-model-call",
+      "planted": "an exchange scripted as canned (no steps) is an open question, so the runtime calls the model",
+      "also": [
+        "CM-REPLAY-008",
+        "CM-REPLAY-003",
+        "CM-REPLAY-004"
+      ],
+      "gate": "G4",
+      "test": "g4.test.mjs",
+      "names": "manifest.fixtures"
+    },
+    {
+      "rule": "CM-REPLAY-008",
+      "id": "fx-008-leftover-step",
+      "planted": "the name exchange (an approved flow turn) scripts one model step that is never consumed",
+      "also": [],
+      "gate": "G4",
+      "test": "g4.test.mjs",
+      "names": "manifest.fixtures"
+    }
+  ],
+  "pinned": [
+    {
+      "rule": "CM-REPLAY-003",
+      "id": "rt-003-toolchoice",
+      "gate": "G4",
+      "planted": "step 0 of a forced turn is sent as toolChoice auto (planted in a temp copy of the template)",
+      "test": "g4.test.mjs"
+    },
+    {
+      "rule": "CM-REPLAY-005",
+      "id": "rt-005-stale-token",
+      "gate": "G4",
+      "planted": "the gesture endpoint takes a token minted before a slot change (planted in a temp copy of the template)",
+      "test": "g4.test.mjs"
+    },
+    {
+      "rule": "CM-REPLAY-006",
+      "id": "rt-006-ui-part",
+      "gate": "G4",
+      "planted": "the data-ui part loses its instance id (planted in a temp copy of the template)",
+      "test": "g4.test.mjs"
+    },
+    {
+      "rule": "CM-REPLAY-009",
+      "id": "rt-009-raw-history",
+      "gate": "G4",
+      "planted": "the history sent to the model keeps the raw user text (planted in a temp copy of the template)",
+      "test": "g4.test.mjs"
+    },
+    {
+      "rule": "CM-REPLAY-010",
+      "id": "floor-one-scenario",
+      "gate": "G4",
+      "planted": "a suite of one trivial scenario leaves most of the coverage floor unexercised",
+      "test": "coverage.test.mjs"
+    },
+    {
+      "rule": "CM-REPLAY-011",
+      "id": "pack-token-check-off",
+      "gate": "G4",
+      "planted": "the engine adversarial pack run against a template whose token check is disabled",
+      "test": "adversarial.test.mjs"
+    },
+    {
+      "rule": "CM-REPLAY-012",
+      "id": "run-012-adapter-args",
+      "gate": "G4",
+      "planted": "hand-built run records whose anonymous commit reached the adapter with a time, a session id, an instance id or no call; and a runtime that passes the session id (planted in a temp copy of the template)",
+      "test": "judges.test.mjs"
+    },
+    {
+      "rule": "CM-REPLAY-013",
+      "id": "run-013-prefetch",
+      "gate": "G4",
+      "planted": "hand-built run records whose step-0 prompt lacks, doubles, alters or misplaces the server facts result; and a runtime that drops the prefetch message (planted in a temp copy of the template)",
+      "test": "judges.test.mjs"
+    },
+    {
+      "rule": "CM-REPLAY-017",
+      "id": "rt-017-app-test",
+      "gate": "G4",
+      "planted": "an app test that fails against the bot (planted in a temp copy of the template; D-333)",
+      "test": "g4.test.mjs"
+    }
+  ]
+}

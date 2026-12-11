@@ -1,0 +1,84 @@
+# CI for the Conversation Machine engine (PLAN step 24, RELEASING.md item 9).
+# Linux, Node 24, read-only token, actions pinned to full commit SHAs. No live model call, no secret.
+# The release check runs its generic sweep only (exit 6: the private-term sweep did not run). The private sweep needs
+# a ban file that never enters CI; maintainers run it locally before every push (D-047).
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Node 24
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+
+      - name: Install the engine's pinned dev dependencies
+        run: npm ci
+
+      - name: Install the runtime template's pinned dependencies
+        run: npm ci
+        working-directory: runtime/template
+
+      - name: Setup check (Node and Unicode pins)
+        run: node bin/cm.mjs setup-check
+
+      - name: Contract guard
+        run: node bin/cm.mjs contract-guard
+
+      - name: Release check, generic sweep (expects exit 6)
+        run: |
+          set +e
+          node bin/cm.mjs release-check
+          code=$?
+          set -e
+          if [ "$code" -ne 6 ]; then echo "release-check exited $code; expected 6 (generic sweep clean, no ban file)"; exit 1; fi
+
+      - name: Engine tests
+        run: node --test 'fixtures/**/*.test.mjs'
+
+      - name: Runtime template tests
+        run: npx vitest run
+        working-directory: runtime/template
+
+      - name: Negative fixtures
+        run: node bin/cm.mjs negatives
+
+      - name: Mutations
+        run: node bin/cm.mjs mutate
+
+      - name: Generate and install the makerspace app
+        run: |
+          node bin/cm.mjs generate --bot examples/makerspace
+          (cd examples/makerspace/app && npm ci)
+
+      - name: Verify the makerspace (expects exit 0)
+        run: node bin/cm.mjs verify --bot examples/makerspace
+
+      - name: Verify the broken twin (expects exit 1 with the 18 faults)
+        run: |
+          set +e
+          node bin/cm.mjs verify --bot examples/makerspace-broken > "$RUNNER_TEMP/twin.txt"
+          code=$?
+          set -e
+          cat "$RUNNER_TEMP/twin.txt"
+          if [ "$code" -ne 1 ]; then echo "twin verify exited $code; expected 1"; exit 1; fi
+          grep -q '^RESULT: FAIL — 18 error(s)' "$RUNNER_TEMP/twin.txt" || { echo "twin verify did not report exactly 18 errors"; exit 1; }

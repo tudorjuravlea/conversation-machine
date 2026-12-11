@@ -1,0 +1,171 @@
+{
+  "transcriptVersion": "1.1.0",
+  "id": "ft-feedback-named-en",
+  "bot": "features-desk",
+  "lockHash": "6ad5cdc21c51fe316b34650ac5b02020f88ad5d56266e3d94c9a46c58abd4637",
+  "engine": {
+    "version": "0.1.0"
+  },
+  "origin": "hand-written",
+  "session": {
+    "language": "en",
+    "channel": "web",
+    "startedAt": "2026-03-07T10:00:00Z",
+    "switches": {
+      "bookings_open": true,
+      "season": "term"
+    }
+  },
+  "turns": [
+    {
+      "index": 0,
+      "at": "2026-03-07T10:00:00Z",
+      "role": "assistant",
+      "state": "free",
+      "language": "en",
+      "route": "canned",
+      "text": "I'm an automated assistant for the Example Makerspace membership desk. I can answer questions about membership, visits and safety inductions, and I can book you an induction. What would you like to know?",
+      "contentKeys": [
+        "disclosure.ai",
+        "opener.scope"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 1,
+      "at": "2026-03-07T10:00:01Z",
+      "role": "user",
+      "state": "free",
+      "language": "en",
+      "text": "I want to give anonymous feedback."
+    },
+    {
+      "index": 2,
+      "at": "2026-03-07T10:00:02Z",
+      "role": "assistant",
+      "state": "feedback/ask",
+      "language": "en",
+      "route": "canned",
+      "text": "What would you like to tell the organisers?",
+      "contentKeys": [
+        "feedback.ask"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 3,
+      "at": "2026-03-07T10:00:03Z",
+      "role": "user",
+      "state": "feedback/ask",
+      "language": "en",
+      "text": "The heating in the wood room is broken."
+    },
+    {
+      "index": 4,
+      "at": "2026-03-07T10:00:04Z",
+      "role": "assistant",
+      "state": "feedback/confirm",
+      "language": "en",
+      "route": "canned",
+      "text": "Can I pass this on to the organising team as anonymous feedback?",
+      "contentKeys": [
+        "feedback.confirm"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [
+        {
+          "instanceId": "c-4",
+          "component": "feedback_card",
+          "input": {},
+          "props": {
+            "lead": "Can I pass this on to the organising team as anonymous feedback?",
+            "quote": "The heating in the wood room is broken.",
+            "name_label": "Your name"
+          },
+          "a11y": {
+            "label": "Your feedback",
+            "role": "region"
+          },
+          "bindings": {},
+          "actions": [
+            {
+              "id": "send_anon",
+              "label": "Yes, anonymously",
+              "tokenHash": "f65af22aa0543c4ab2298f38beba53167157aa063c8ff99d75be5fa0c9ac17ee"
+            },
+            {
+              "id": "send_named",
+              "label": "Yes, with my name",
+              "tokenHash": "e8b11e9d304eb2289940b9a58b8ba16e32da65249e31bfe8691d390e15fb53e3"
+            },
+            {
+              "id": "dont_send",
+              "label": "Don't send",
+              "tokenHash": "0e8edc47c48221c6aff3f13f2110b238d8c8812be9521c1ad27e6e361794c0cb"
+            }
+          ]
+        }
+      ],
+      "guard": []
+    },
+    {
+      "index": 5,
+      "at": "2026-03-07T10:00:05Z",
+      "role": "event",
+      "state": "feedback/confirm",
+      "kind": "gesture",
+      "componentId": "feedback_card",
+      "instanceId": "c-4",
+      "action": "send_named",
+      "payload": {
+        "name": "[name provided]"
+      },
+      "tokenHash": "e8b11e9d304eb2289940b9a58b8ba16e32da65249e31bfe8691d390e15fb53e3",
+      "redacted": [
+        {
+          "field": "first_name",
+          "placeholder": "[name provided]",
+          "digest": "e96e02d8e47f2a7c03be5117b3ed175c52aa30fb22028cf9c96f261563577605"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "at": "2026-03-07T10:00:06Z",
+      "role": "event",
+      "state": "feedback/done",
+      "kind": "commit",
+      "commitment": "send_feedback",
+      "instanceId": "c-4",
+      "gestureTurn": 5,
+      "result": "ok",
+      "anonymous": false,
+      "record": {
+        "name": "[name provided]"
+      }
+    },
+    {
+      "index": 7,
+      "at": "2026-03-07T10:00:07Z",
+      "role": "assistant",
+      "state": "feedback/done",
+      "language": "en",
+      "route": "canned",
+      "text": "Thank you for trusting us with this. It has been passed on without your name.",
+      "contentKeys": [
+        "feedback.thanks"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    }
+  ]
+}

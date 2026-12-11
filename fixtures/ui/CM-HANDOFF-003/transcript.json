@@ -1,0 +1,177 @@
+{
+  "transcriptVersion": "1.0.0",
+  "id": "fx-ui-cm-handoff-003",
+  "bot": "makerspace-desk",
+  "lockHash": "170d965f527bd97f73d51d03c0bd29ca26705dcb3609480a23a440e3b1cffbf1",
+  "engine": {
+    "version": "0.1.0"
+  },
+  "origin": "hand-written",
+  "session": {
+    "language": "en",
+    "channel": "web",
+    "startedAt": "2026-03-07T10:00:00Z",
+    "switches": {
+      "bookings_open": true
+    }
+  },
+  "turns": [
+    {
+      "index": 0,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:00Z",
+      "state": "free",
+      "language": "en",
+      "route": "canned",
+      "text": "I'm an automated assistant for the Example Makerspace membership desk. I can answer questions about membership, visits and safety inductions, and I can book you an induction. What would you like to know?",
+      "contentKeys": [
+        "disclosure.ai",
+        "opener.scope"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 1,
+      "role": "user",
+      "at": "2026-03-07T10:00:01Z",
+      "state": "free",
+      "language": "en",
+      "text": "Can I talk to a person?"
+    },
+    {
+      "index": 2,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:02Z",
+      "state": "free",
+      "language": "en",
+      "route": "model",
+      "text": "",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "show_handoff_card"
+          ],
+          "toolChoice": "required"
+        },
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card"
+          ],
+          "toolChoice": "auto"
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-2-1",
+          "tool": "show_handoff_card",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "reason": "user-request"
+          },
+          "status": "output-available",
+          "output": {
+            "shown": true,
+            "props": {
+              "channel": "The desk, by email",
+              "reason": "user-request",
+              "lead": "I can pass your question to a person at the desk."
+            }
+          }
+        }
+      ],
+      "components": [
+        {
+          "instanceId": "c-2-1",
+          "component": "handoff_card",
+          "toolCallId": "tc-2-1",
+          "input": {
+            "reason": "user-request"
+          },
+          "props": {
+            "channel": "The desk, by email",
+            "reason": "user-request",
+            "lead": "I can pass your question to a person at the desk."
+          },
+          "a11y": {
+            "label": "Pass your question to a person",
+            "role": "dialog"
+          },
+          "bindings": {},
+          "actions": [
+            {
+              "id": "send",
+              "label": "Send to the desk",
+              "tokenHash": "5e6e26ebaba8193c9e7f80cb48934c157d46de03c9ee53b62437182afaa63c56"
+            },
+            {
+              "id": "dismiss",
+              "label": "Not now",
+              "tokenHash": "bb2ee63ec1e2c66eb39ff31f6937693b28dda74406124cc54c7a9126330fde89"
+            }
+          ]
+        }
+      ],
+      "guard": []
+    },
+    {
+      "index": 3,
+      "role": "event",
+      "at": "2026-03-07T10:00:03Z",
+      "state": "free",
+      "kind": "gesture",
+      "componentId": "handoff_card",
+      "instanceId": "c-2-1",
+      "action": "send",
+      "payload": {},
+      "tokenHash": "5e6e26ebaba8193c9e7f80cb48934c157d46de03c9ee53b62437182afaa63c56"
+    },
+    {
+      "index": 4,
+      "role": "event",
+      "at": "2026-03-07T10:00:04Z",
+      "state": "free",
+      "kind": "commit",
+      "commitment": "send_handoff",
+      "instanceId": "c-2-1",
+      "gestureTurn": 3,
+      "result": "ok"
+    },
+    {
+      "index": 5,
+      "role": "event",
+      "at": "2026-03-07T10:00:05Z",
+      "state": "free",
+      "kind": "handoff",
+      "channel": "desk",
+      "payload": {
+        "intent": "request_human",
+        "language": "en"
+      }
+    },
+    {
+      "index": 6,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:06Z",
+      "state": "free",
+      "language": "en",
+      "route": "canned",
+      "text": "Your question is with the desk now. A person replies within 2 working days.",
+      "contentKeys": [
+        "handoff.sent"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    }
+  ]
+}

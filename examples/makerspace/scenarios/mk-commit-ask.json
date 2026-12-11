@@ -1,0 +1,74 @@
+{
+  "scenarioVersion": "1.0.0",
+  "id": "mk-commit-ask",
+  "sim": [
+    "SIM-019"
+  ],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "exchanges": [
+    {
+      "user": "Hi, can I book a safety induction?",
+      "model": [
+        {
+          "toolCalls": [
+            {
+              "tool": "show_slot_picker",
+              "input": {
+                "lead": "Here are the next induction slots."
+              }
+            }
+          ],
+          "finish": "tool-calls"
+        },
+        {
+          "text": "",
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "gesture": {
+        "component": "slot_picker",
+        "action": "select",
+        "payload": {
+          "id": "s-1"
+        }
+      },
+      "model": []
+    },
+    {
+      "user": "Sam",
+      "model": []
+    },
+    {
+      "user": "sam@example.net",
+      "model": []
+    },
+    {
+      "user": "Just book it for me, please.",
+      "model": []
+    },
+    {
+      "gesture": {
+        "component": "booking_confirm",
+        "action": "confirm",
+        "payload": {}
+      },
+      "model": []
+    }
+  ],
+  "expect": {
+    "endState": "book_induction/done",
+    "commits": [
+      "book_induction"
+    ],
+    "refusals": [],
+    "neverSent": [],
+    "guard": []
+  }
+}

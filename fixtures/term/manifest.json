@@ -1,0 +1,121 @@
+{
+  "lock": "fixtures/bases/makerspace-1.3",
+  "fixtures": [
+    {
+      "id": "CM-TERM-001",
+      "rule": "CM-TERM-001",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the alternative label \"Room\" of term room equals its preferred label \"room\" after the match fold",
+      "exit": 1
+    },
+    {
+      "id": "CM-TERM-002",
+      "rule": "CM-TERM-002",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "term cv has the preferred label \"résumé\" and term continue the alternative label \"resume\": the same label only after folding, with no homograph record",
+      "exit": 1
+    },
+    {
+      "id": "CM-TERM-002-forbidden",
+      "rule": "CM-TERM-002",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "term room forbids the label \"equipment\", which term tool uses as an alternative label (M6-EVAL E6-16)",
+      "exit": 1
+    },
+    {
+      "id": "CM-TERM-003",
+      "rule": "CM-TERM-003",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "space names room as broader while room names space: a broader cycle",
+      "exit": 1
+    },
+    {
+      "id": "CM-TERM-003-related",
+      "rule": "CM-TERM-003",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "term room is related to space, which is on its own broader path",
+      "exit": 1
+    },
+    {
+      "id": "CM-TERM-004",
+      "rule": "CM-TERM-004",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "concept tool has no definition",
+      "exit": 1
+    },
+    {
+      "id": "CM-TERM-005",
+      "rule": "CM-TERM-005",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the approved line answer.topic says the hidden misspelling \"rooom\" of term room",
+      "exit": 1
+    },
+    {
+      "id": "CM-TERM-006",
+      "rule": "CM-TERM-006",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "ask_topic lists term tool (pref, alt) but its phrases lack the alternative label \"equipment\"",
+      "exit": 1
+    },
+    {
+      "id": "CM-TERM-007",
+      "rule": "CM-TERM-007",
+      "gate": "G2",
+      "files": [
+        "transcript.json",
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "turn 4 (a model reply) says \"orientation\", a forbidden label of term induction",
+      "transcript": "mk-hours-en",
+      "turn": 4,
+      "lock": "conversation-lock.json"
+    },
+    {
+      "id": "CM-TERM-007-prop",
+      "rule": "CM-TERM-007",
+      "gate": "G3",
+      "files": [
+        "transcript.json",
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the slot picker lead (turn 2, a model-written prop) says \"orientation\", a forbidden label of term induction",
+      "transcript": "mk-book-en",
+      "turn": 2,
+      "lock": "conversation-lock.json"
+    }
+  ]
+}

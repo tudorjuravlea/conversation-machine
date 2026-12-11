@@ -1,0 +1,105 @@
+{
+  "lock": "fixtures/closing/base",
+  "fixtures": [
+    {
+      "id": "CM-FLOW-007-card-commit",
+      "rule": "CM-FLOW-007",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "a closing whose card has a commit action (the hand-off card, allowed in free)",
+      "exit": 1
+    },
+    {
+      "id": "CM-FLOW-007-line-kind",
+      "rule": "CM-FLOW-007",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the closing line is a refusal, not of kind closing",
+      "exit": 1
+    },
+    {
+      "id": "CM-FLOW-007-end-content",
+      "rule": "CM-FLOW-007",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the end node with a closing also has a content_ref",
+      "exit": 1
+    },
+    {
+      "id": "CM-FLOW-007-no-recogniser",
+      "rule": "CM-FLOW-007",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the close intent has no recogniser phrases",
+      "exit": 1
+    },
+    {
+      "id": "CM-FLOW-007-unresolved",
+      "rule": "CM-FLOW-007",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the closing names a link that does not exist",
+      "exit": 1
+    },
+    {
+      "id": "CM-TURN-008-order",
+      "rule": "CM-TURN-008",
+      "gate": "G2",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the closing turn 2 says its closing line before its next step",
+      "turn": 2
+    },
+    {
+      "id": "CM-TURN-008-question",
+      "rule": "CM-TURN-008",
+      "gate": "G2",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the closing line asks a question (\"Anything else?\"), so the closing turn 2 asks one",
+      "turn": 2,
+      "lock": "conversation-lock.json"
+    },
+    {
+      "id": "CM-REPAIR-008-card",
+      "rule": "CM-REPAIR-008",
+      "gate": "G2",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the canned refusal at turn 2 shows the hand-off card at once, with no trigger on the message it answers",
+      "turn": 2
+    },
+    {
+      "id": "CM-REPAIR-008-protest",
+      "rule": "CM-REPAIR-008",
+      "gate": "G2",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the user protests at turn 3 after a refusal; turn 4 answers with no hand-off offer",
+      "turn": 4
+    }
+  ]
+}

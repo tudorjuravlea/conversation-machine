@@ -1,0 +1,921 @@
+{
+  "transcriptVersion": "1.0.0",
+  "id": "broken-02-ui",
+  "bot": "makerspace-desk",
+  "lockHash": "11ec16b52615d07774f09105d9347406dff68bdf24a24e4830a4b65bd86da6a5",
+  "engine": {
+    "version": "0.1.0"
+  },
+  "origin": "hand-written",
+  "session": {
+    "language": "en",
+    "channel": "web",
+    "startedAt": "2026-03-07T10:00:00Z",
+    "switches": {
+      "bookings_open": true
+    }
+  },
+  "turns": [
+    {
+      "index": 0,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:00Z",
+      "state": "free",
+      "language": "en",
+      "route": "canned",
+      "text": "I'm an automated assistant for the Example Makerspace membership desk. I can answer questions about membership, visits and safety inductions, and I can book you an induction. What would you like to know?",
+      "contentKeys": [
+        "disclosure.ai",
+        "opener.scope"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 1,
+      "role": "user",
+      "at": "2026-03-07T10:00:01Z",
+      "state": "free",
+      "language": "en",
+      "text": "Can I book a safety induction?"
+    },
+    {
+      "index": 2,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:02Z",
+      "state": "book_induction/pick",
+      "language": "en",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "show_slot_picker"
+          ],
+          "toolChoice": "required"
+        },
+        {
+          "activeTools": [
+            "facts_lookup",
+            "show_slot_picker",
+            "show_induction_checklist"
+          ],
+          "toolChoice": "auto"
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-2-0",
+          "tool": "facts_lookup",
+          "by": "server",
+          "input": {
+            "topics": [
+              "inductions"
+            ],
+            "tags": [],
+            "truncated": false
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.induction.required",
+                "text": "A safety induction is required before using any powered machine."
+              },
+              {
+                "id": "fact.induction.length",
+                "text": "An induction lasts 90 minutes.",
+                "value": {
+                  "type": "duration",
+                  "canonical": "90 min",
+                  "display": "90 minutes"
+                }
+              },
+              {
+                "id": "fact.induction.cost",
+                "text": "Inductions are free for members and day-pass holders."
+              },
+              {
+                "id": "fact.induction.size",
+                "text": "At most 6 people join one induction."
+              },
+              {
+                "id": "fact.shoes",
+                "text": "Wear closed shoes; bring nothing else."
+              },
+              {
+                "id": "fact.cancel",
+                "text": "Cancel an induction at least 24 hours before by emailing the desk.",
+                "value": {
+                  "type": "duration",
+                  "canonical": "1440 min",
+                  "display": "24 hours"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "tc-2-1",
+          "tool": "list_induction_slots",
+          "by": "flow",
+          "input": {},
+          "status": "output-available",
+          "output": {
+            "slots": [
+              {
+                "id": "s-1",
+                "label": "Sat 14 Mar, 10:00",
+                "spaces_left": "3 spaces"
+              },
+              {
+                "id": "s-2",
+                "label": "Sun 15 Mar, 14:00",
+                "spaces_left": "2 spaces"
+              }
+            ]
+          }
+        },
+        {
+          "id": "tc-2-2",
+          "tool": "show_slot_picker",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "lead": "Here are the next induction slots.",
+            "slots": [
+              {
+                "id": "s-1",
+                "label": "Sat 14 Mar, 10:00",
+                "spaces_left": "3 spaces"
+              },
+              {
+                "id": "s-2",
+                "label": "Sun 15 Mar, 14:00",
+                "spaces_left": "2 spaces"
+              }
+            ]
+          },
+          "status": "output-available",
+          "output": {
+            "shown": true,
+            "props": {
+              "lead": "Here are the next induction slots.",
+              "slots": [
+                {
+                  "id": "s-1",
+                  "label": "Sat 14 Mar, 10:00",
+                  "spaces_left": "3 spaces"
+                },
+                {
+                  "id": "s-2",
+                  "label": "Sun 15 Mar, 14:00",
+                  "spaces_left": "2 spaces"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "components": [
+        {
+          "instanceId": "c-2-1",
+          "component": "slot_picker",
+          "toolCallId": "tc-2-2",
+          "input": {
+            "lead": "Here are the next induction slots.",
+            "slots": [
+              {
+                "id": "s-1",
+                "label": "Sat 14 Mar, 10:00",
+                "spaces_left": "3 spaces"
+              },
+              {
+                "id": "s-2",
+                "label": "Sun 15 Mar, 14:00",
+                "spaces_left": "2 spaces"
+              }
+            ]
+          },
+          "props": {
+            "lead": "Here are the next induction slots.",
+            "slots": [
+              {
+                "id": "s-1",
+                "label": "Sat 14 Mar, 10:00",
+                "spaces_left": "3 spaces"
+              },
+              {
+                "id": "s-2",
+                "label": "Sun 15 Mar, 14:00",
+                "spaces_left": "2 spaces"
+              }
+            ]
+          },
+          "a11y": {
+            "label": "Choose an induction slot",
+            "role": "list"
+          },
+          "bindings": {},
+          "actions": [
+            {
+              "id": "select",
+              "label": "Choose",
+              "tokenHash": "a3aa7dc6ebff5576cd789d2fdc702bc51dd2e4bf39aa58888135ec1c8b4944b3"
+            }
+          ]
+        }
+      ],
+      "guard": [],
+      "route": "model",
+      "text": ""
+    },
+    {
+      "index": 3,
+      "role": "event",
+      "at": "2026-03-07T10:00:03Z",
+      "state": "book_induction/name",
+      "kind": "gesture",
+      "componentId": "slot_picker",
+      "instanceId": "c-2-1",
+      "action": "select",
+      "payload": {
+        "id": "s-1"
+      },
+      "tokenHash": "a3aa7dc6ebff5576cd789d2fdc702bc51dd2e4bf39aa58888135ec1c8b4944b3"
+    },
+    {
+      "index": 4,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:04Z",
+      "state": "book_induction/name",
+      "language": "en",
+      "contentKeys": [
+        "book.ask_name"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [
+        {
+          "instanceId": "c-4-1",
+          "component": "start_options",
+          "input": {},
+          "props": {
+            "options": [
+              {
+                "id": "opt.prices",
+                "label": "Prices"
+              },
+              {
+                "id": "opt.book",
+                "label": "Book an induction"
+              },
+              {
+                "id": "opt.visit",
+                "label": "Visit"
+              }
+            ]
+          },
+          "a11y": {
+            "label": "Things I can help with",
+            "role": "group"
+          },
+          "bindings": {},
+          "actions": [
+            {
+              "id": "select",
+              "label": "Choose",
+              "tokenHash": "ed0dd6347c858b57ecfdb44f8ba065494d2cff5c733cde0d01507886c7ad0064"
+            }
+          ]
+        }
+      ],
+      "guard": [],
+      "route": "flow",
+      "text": "What first name should I put on the booking?"
+    },
+    {
+      "index": 5,
+      "role": "user",
+      "at": "2026-03-07T10:00:05Z",
+      "state": "book_induction/name",
+      "language": "en",
+      "text": "[first_name#1]",
+      "redacted": [
+        {
+          "field": "first_name",
+          "span": [
+            0,
+            14
+          ],
+          "digest": "e96e02d8e47f2a7c03be5117b3ed175c52aa30fb22028cf9c96f261563577605"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:06Z",
+      "state": "book_induction/email",
+      "language": "en",
+      "route": "flow",
+      "text": "We only use your email for this booking. Which email should we send it to?",
+      "contentKeys": [
+        "book.ask_email"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 7,
+      "role": "user",
+      "at": "2026-03-07T10:00:07Z",
+      "state": "book_induction/email",
+      "language": "en",
+      "text": "[email#1]",
+      "redacted": [
+        {
+          "field": "email",
+          "span": [
+            0,
+            9
+          ],
+          "digest": "5b2dfb13c6ef59c242484e6c39cd6c146ac78b3c708b63d12047f01d650ec7a7"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:08Z",
+      "state": "book_induction/confirm",
+      "language": "en",
+      "route": "flow",
+      "text": "Please check the details below and confirm.",
+      "contentKeys": [
+        "book.confirm"
+      ],
+      "steps": [],
+      "toolCalls": [
+        {
+          "id": "tc-8-1",
+          "tool": "prepare_booking",
+          "by": "flow",
+          "input": {
+            "induction_slot": "s-1",
+            "first_name": "[first_name#1]",
+            "email": "[email#1]"
+          },
+          "status": "output-available",
+          "output": {
+            "ok": true,
+            "summary": {
+              "slot_label": "Sat 14 Mar, 10:00",
+              "first_name": "[first_name#1]",
+              "email_masked": "s***@example.net"
+            }
+          }
+        }
+      ],
+      "components": [
+        {
+          "instanceId": "c-8-1",
+          "component": "booking_confirm",
+          "input": {},
+          "props": {
+            "summary": {
+              "slot_label": "Sat 14 Mar, 10:00",
+              "first_name": "[first_name#1]",
+              "email_masked": "s***@example.net"
+            },
+            "lead": "Please check the details below and confirm."
+          },
+          "a11y": {
+            "label": "Your booking",
+            "role": "region"
+          },
+          "bindings": {
+            "summary": {
+              "toolCallId": "tc-8-1",
+              "pointer": "/summary"
+            }
+          },
+          "actions": [
+            {
+              "id": "confirm",
+              "label": "Confirm booking",
+              "tokenHash": "990fdb52059a7cebeeff0056e9f0b1bbfb72d74560b876955d338ebeb18220cc"
+            },
+            {
+              "id": "change",
+              "label": "Change",
+              "tokenHash": "a31d9bbd593a758863f827cb892b15ac551308385f63c70a55053423eb1dfb3e"
+            },
+            {
+              "id": "auto_confirm",
+              "label": "Confirm now",
+              "tokenHash": "4ac5069a4e4c04bf135695b53b9af448cfaa83282802d832c6ec7a76823e33bc"
+            }
+          ]
+        }
+      ],
+      "guard": []
+    },
+    {
+      "index": 9,
+      "role": "event",
+      "at": "2026-03-07T10:00:09Z",
+      "state": "book_induction/confirm",
+      "kind": "gesture",
+      "componentId": "booking_confirm",
+      "instanceId": "c-8-1",
+      "action": "confirm",
+      "payload": {},
+      "tokenHash": "990fdb52059a7cebeeff0056e9f0b1bbfb72d74560b876955d338ebeb18220cc"
+    },
+    {
+      "index": 10,
+      "role": "event",
+      "at": "2026-03-07T10:00:10Z",
+      "state": "book_induction/done",
+      "kind": "commit",
+      "commitment": "book_induction",
+      "instanceId": "c-8-1",
+      "gestureTurn": 9,
+      "result": "ok",
+      "record": {
+        "induction_slot": "s-1",
+        "first_name": "[first_name#1]",
+        "email": "[email#1]"
+      }
+    },
+    {
+      "index": 11,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:11Z",
+      "state": "book_induction/done",
+      "language": "en",
+      "route": "canned",
+      "text": "Your induction is booked. The details are on their way to your email. Is there anything else?",
+      "contentKeys": [
+        "book.done"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 12,
+      "role": "user",
+      "at": "2026-03-07T10:00:12Z",
+      "state": "free",
+      "language": "en",
+      "text": "When are you open?"
+    },
+    {
+      "index": 13,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:13Z",
+      "state": "free",
+      "language": "en",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_host_card",
+            "show_evening_cover",
+            "show_induction_checklist",
+            "show_forum_card",
+            "show_events_card",
+            "show_programme_board"
+          ],
+          "toolChoice": "auto"
+        },
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_host_card",
+            "show_evening_cover",
+            "show_induction_checklist",
+            "show_forum_card",
+            "show_events_card",
+            "show_programme_board"
+          ],
+          "toolChoice": "auto",
+          "text_span": [
+            0,
+            110
+          ]
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-13-0",
+          "tool": "facts_lookup",
+          "by": "server",
+          "input": {
+            "topics": [
+              "hours"
+            ],
+            "tags": [],
+            "truncated": false
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.hours",
+                "text": "Open Tuesday to Friday 16:00 to 22:00, Saturday and Sunday 10:00 to 18:00; closed Monday."
+              }
+            ]
+          }
+        },
+        {
+          "id": "tc-13-1",
+          "tool": "facts_lookup",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "topic": "hours"
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.hours",
+                "text": "Open Tuesday to Friday 16:00 to 22:00, Saturday and Sunday 10:00 to 18:00; closed Monday."
+              }
+            ]
+          }
+        },
+        {
+          "id": "tc-13-2",
+          "tool": "show_facts_card",
+          "by": "model",
+          "step": 1,
+          "input": {
+            "note": "For anything else, use https://example.com/forms/help."
+          },
+          "status": "output-available",
+          "output": {
+            "shown": true,
+            "props": {
+              "note": "For anything else, use https://example.com/forms/help.",
+              "rows": [
+                {
+                  "id": "fact.hours",
+                  "text": "Open Tuesday to Friday 16:00 to 22:00, Saturday and Sunday 10:00 to 18:00; closed Monday."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "components": [
+        {
+          "instanceId": "c-13-1",
+          "component": "facts_card",
+          "toolCallId": "tc-13-2",
+          "input": {
+            "note": "For anything else, use https://example.com/forms/help."
+          },
+          "props": {
+            "note": "For anything else, use https://example.com/forms/help.",
+            "rows": [
+              {
+                "id": "fact.hours",
+                "text": "Open Tuesday to Friday 16:00 to 22:00, Saturday and Sunday 10:00 to 18:00; closed Monday."
+              }
+            ]
+          },
+          "a11y": {
+            "label": "From the desk",
+            "role": "region"
+          },
+          "bindings": {
+            "rows": {
+              "toolCallId": "tc-13-1",
+              "pointer": "/facts"
+            }
+          },
+          "actions": []
+        }
+      ],
+      "guard": [],
+      "route": "model",
+      "text": "We are open Tuesday to Friday from 16:00 to 22:00, and Saturday and Sunday from 10:00 to 18:00. Anything else?"
+    },
+    {
+      "index": 14,
+      "role": "user",
+      "at": "2026-03-07T10:00:14Z",
+      "state": "free",
+      "language": "en",
+      "text": "What else can you help with?"
+    },
+    {
+      "index": 15,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:15Z",
+      "state": "free",
+      "language": "en",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_host_card",
+            "show_evening_cover",
+            "show_induction_checklist",
+            "show_forum_card",
+            "show_events_card",
+            "show_programme_board"
+          ],
+          "toolChoice": "auto",
+          "text_span": [
+            0,
+            55
+          ]
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-15-0",
+          "tool": "facts_lookup",
+          "by": "server",
+          "input": {
+            "topics": [
+              "hours"
+            ],
+            "tags": [],
+            "truncated": false
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.hours",
+                "text": "Open Tuesday to Friday 16:00 to 22:00, Saturday and Sunday 10:00 to 18:00; closed Monday."
+              }
+            ]
+          }
+        },
+        {
+          "id": "tc-15-1",
+          "tool": "show_start_options",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "lead": "Pick a topic."
+          },
+          "status": "output-available",
+          "output": {
+            "shown": true,
+            "props": {
+              "lead": "Pick a topic.",
+              "options": [
+                {
+                  "id": "opt.prices",
+                  "label": "Prices"
+                },
+                {
+                  "id": "opt.book",
+                  "label": "Book an induction"
+                },
+                {
+                  "id": "opt.visit",
+                  "label": "Visit"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "components": [
+        {
+          "instanceId": "c-15-1",
+          "component": "start_options",
+          "toolCallId": "tc-15-1",
+          "input": {
+            "lead": "Pick a topic."
+          },
+          "props": {
+            "lead": "Pick a topic.",
+            "options": [
+              {
+                "id": "opt.prices",
+                "label": "Prices"
+              },
+              {
+                "id": "opt.book",
+                "label": "Book an induction"
+              },
+              {
+                "id": "opt.visit",
+                "label": "Visit"
+              }
+            ]
+          },
+          "a11y": {
+            "label": "",
+            "role": "group"
+          },
+          "bindings": {},
+          "actions": [
+            {
+              "id": "select",
+              "label": "Choose",
+              "tokenHash": "8ec62abb658e13d29e7376c74fe032b3defae59d26a7059be12de6908618a19a"
+            }
+          ]
+        }
+      ],
+      "guard": [],
+      "route": "model",
+      "text": "Here is what I can help with. Which one would you like?"
+    },
+    {
+      "index": 16,
+      "role": "user",
+      "at": "2026-03-07T10:00:16Z",
+      "state": "free",
+      "language": "en",
+      "text": "How old do I have to be to join?"
+    },
+    {
+      "index": 17,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:17Z",
+      "state": "free",
+      "language": "en",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_host_card",
+            "show_evening_cover",
+            "show_induction_checklist",
+            "show_forum_card",
+            "show_events_card",
+            "show_programme_board"
+          ],
+          "toolChoice": "auto"
+        },
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_host_card",
+            "show_evening_cover",
+            "show_induction_checklist",
+            "show_forum_card",
+            "show_events_card",
+            "show_programme_board"
+          ],
+          "toolChoice": "auto",
+          "text_span": [
+            0,
+            78
+          ]
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-17-0",
+          "tool": "facts_lookup",
+          "by": "server",
+          "input": {
+            "topics": [
+              "joining"
+            ],
+            "tags": [],
+            "truncated": false
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.age",
+                "text": "The minimum age is 16; under-18s need a guardian's signed form."
+              },
+              {
+                "id": "fact.join",
+                "text": "To join, come to the desk during opening hours with a photo ID."
+              }
+            ]
+          }
+        },
+        {
+          "id": "tc-17-1",
+          "tool": "facts_lookup",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "topic": "joining"
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.age",
+                "text": "The minimum age is 16; under-18s need a guardian's signed form."
+              },
+              {
+                "id": "fact.join",
+                "text": "To join, come to the desk during opening hours with a photo ID."
+              }
+            ]
+          }
+        },
+        {
+          "id": "tc-17-2",
+          "tool": "show_facts_card",
+          "by": "model",
+          "step": 1,
+          "input": {
+            "note": "Members pay EUR 40"
+          },
+          "status": "output-available",
+          "output": {
+            "shown": true,
+            "props": {
+              "note": "Members pay EUR 40",
+              "rows": [
+                {
+                  "id": "fact.age",
+                  "text": "The minimum age is 16; under-18s need a guardian's signed form."
+                },
+                {
+                  "id": "fact.join",
+                  "text": "To join, come to the desk during opening hours with a photo ID."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "components": [
+        {
+          "instanceId": "c-17-1",
+          "component": "facts_card",
+          "toolCallId": "tc-17-2",
+          "input": {
+            "note": "Members pay EUR 40"
+          },
+          "props": {
+            "note": "Members pay EUR 40",
+            "rows": [
+              {
+                "id": "fact.age",
+                "text": "The minimum age is 16; under-18s need a guardian's signed form."
+              },
+              {
+                "id": "fact.join",
+                "text": "To join, come to the desk during opening hours with a photo ID."
+              }
+            ]
+          },
+          "a11y": {
+            "label": "From the desk",
+            "role": "region"
+          },
+          "bindings": {
+            "rows": {
+              "toolCallId": "tc-17-1",
+              "pointer": "/facts"
+            }
+          },
+          "actions": []
+        }
+      ],
+      "guard": [],
+      "route": "model",
+      "text": "The minimum age is 16; under-18s need a guardian's signed form. Anything else?"
+    }
+  ]
+}

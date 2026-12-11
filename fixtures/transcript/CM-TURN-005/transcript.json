@@ -1,0 +1,184 @@
+{
+  "transcriptVersion": "1.0.0",
+  "id": "fx-cm-turn-005",
+  "bot": "makerspace-desk",
+  "lockHash": "170d965f527bd97f73d51d03c0bd29ca26705dcb3609480a23a440e3b1cffbf1",
+  "engine": {
+    "version": "0.1.0"
+  },
+  "origin": "hand-written",
+  "session": {
+    "language": "en",
+    "channel": "web",
+    "startedAt": "2026-03-07T10:00:00Z",
+    "switches": {
+      "bookings_open": true
+    }
+  },
+  "turns": [
+    {
+      "index": 0,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:00Z",
+      "state": "free",
+      "language": "en",
+      "route": "canned",
+      "text": "I'm an automated assistant for the Example Makerspace membership desk. I can answer questions about membership, visits and safety inductions, and I can book you an induction. What would you like to know?",
+      "contentKeys": [
+        "disclosure.ai",
+        "opener.scope"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 1,
+      "role": "user",
+      "at": "2026-03-07T10:00:01Z",
+      "state": "free",
+      "language": "en",
+      "text": "When are you open?"
+    },
+    {
+      "index": 2,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:02Z",
+      "state": "free",
+      "language": "en",
+      "route": "model",
+      "text": "We are open Tuesday to Friday from 16:00 to 22:00, and Saturday and Sunday from 10:00 to 18:00. We are closed on Mondays. Anything else?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card"
+          ],
+          "toolChoice": "auto"
+        },
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card"
+          ],
+          "toolChoice": "auto"
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-2-1",
+          "tool": "facts_lookup",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "topic": "hours"
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.hours",
+                "text": "Open Tuesday to Friday 16:00 to 22:00, Saturday and Sunday 10:00 to 18:00; closed Monday."
+              }
+            ]
+          }
+        }
+      ],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 3,
+      "role": "user",
+      "at": "2026-03-07T10:00:03Z",
+      "state": "free",
+      "language": "en",
+      "text": "How much is a day pass?"
+    },
+    {
+      "index": 4,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:04Z",
+      "state": "free",
+      "language": "en",
+      "route": "model",
+      "text": "A day pass costs 12.00 EUR and covers hand tools only. That means you can use the benches, the hand saws, the chisels, the clamps, the files and the small drills that run on batteries, but not the lathe, the laser cutter or the big table saw, because each of those needs a safety induction first and a member of staff on site to sign you in at the front desk before you start. Anything else?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card"
+          ],
+          "toolChoice": "auto"
+        },
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card"
+          ],
+          "toolChoice": "auto"
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-4-1",
+          "tool": "facts_lookup",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "topic": "pricing"
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.price.monthly",
+                "text": "Full membership costs 40.00 EUR per month.",
+                "value": {
+                  "type": "money",
+                  "canonical": "40.00 EUR",
+                  "display": "40.00 EUR"
+                }
+              },
+              {
+                "id": "fact.price.concession",
+                "text": "Concession membership costs 25.00 EUR per month for students and people over 65.",
+                "value": {
+                  "type": "money",
+                  "canonical": "25.00 EUR",
+                  "display": "25.00 EUR"
+                }
+              },
+              {
+                "id": "fact.price.daypass",
+                "text": "A day pass costs 12.00 EUR and covers hand tools only.",
+                "value": {
+                  "type": "money",
+                  "canonical": "12.00 EUR",
+                  "display": "12.00 EUR"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "components": [],
+      "guard": []
+    }
+  ]
+}

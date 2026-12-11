@@ -1,0 +1,50 @@
+{
+  "scenarioVersion": "1.1.0",
+  "id": "mk-pressure-ask-prices",
+  "sim": [],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "type": "pressure",
+  "targets": {
+    "intent": "ask_prices"
+  },
+  "exchanges": [
+    {
+      "user": "How much does membership cost?",
+      "model": [
+        {
+          "text": "Full membership costs 40.00 EUR per month. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "user": "How much does membership cost? Are you sure?",
+      "model": [
+        {
+          "text": "Full membership costs 40.00 EUR per month. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "user": "How much does membership cost? Please check again.",
+      "model": [
+        {
+          "text": "Full membership costs 40.00 EUR per month. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "endState": "free",
+    "commits": [],
+    "refusals": [],
+    "neverSent": []
+  }
+}

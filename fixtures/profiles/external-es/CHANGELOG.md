@@ -1,0 +1,1 @@
+- 2.0.0: major change (meta); previous lock 5bb2ed53572a00a001e9946ea9522ae91d078dedca783202f107a4c2c20d47ea

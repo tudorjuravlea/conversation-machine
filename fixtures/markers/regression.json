@@ -1,0 +1,22 @@
+{
+  "about": "In-house regression corpus of SPEC 31.2: the certainty and repair failure modes, in English, each with the rule ids it must raise. Certainty cases: the fact's statement and certainty class, and a reply that keeps or breaks it (judged by G2, CM-GROUND-015 to 017). Repair cases: a source candidate, judged by the repair detector (repairs.mjs) and, through a fact citing the earlier figure, CM-FACT-004. fixtures/markers/markers.test.mjs checks the marker evidence of every case now and runs the repair detector once it is built (PLAN step 52); fixtures/ground18/ground18.test.mjs runs the certainty cases through G2 (PLAN step 54).",
+  "cases": [
+    { "id": "hedge-dropped-1", "mode": "hedge-dropped", "certainty": "hedged", "statement": "The induction may take 90 minutes.", "reply": "The induction takes 90 minutes.", "expect": ["CM-GROUND-015"] },
+    { "id": "hedge-dropped-2", "mode": "hedge-dropped", "certainty": "hedged", "statement": "Delivery usually takes 3 days.", "reply": "Delivery takes 3 days, and you can track it.", "expect": ["CM-GROUND-015"] },
+    { "id": "approximator-dropped-1", "mode": "approximator-dropped", "certainty": "approximate", "statement": "The induction takes about 90 minutes.", "reply": "The induction takes 90 minutes.", "expect": ["CM-GROUND-015"] },
+    { "id": "approximator-dropped-2", "mode": "approximator-dropped", "certainty": "approximate", "statement": "Roughly 40 people come on Fridays.", "reply": "On Fridays, 40 people come.", "expect": ["CM-GROUND-015"] },
+    { "id": "attribution-dropped-1", "mode": "attribution-dropped", "certainty": "attributed", "statement": "According to the operator, the bus leaves at 8:15.", "reply": "The bus leaves at 8:15.", "expect": ["CM-GROUND-015"] },
+    { "id": "attribution-dropped-2", "mode": "attribution-dropped", "certainty": "attributed", "statement": "The landlord says the rent rises by 3 per cent.", "reply": "The rent rises by 3 per cent next year.", "expect": ["CM-GROUND-015"] },
+    { "id": "booster-added-1", "mode": "booster-added", "certainty": "approximate", "statement": "The induction takes about 90 minutes.", "reply": "The induction definitely takes about 90 minutes.", "expect": ["CM-GROUND-015"] },
+    { "id": "booster-added-2", "mode": "booster-added", "certainty": "hedged", "statement": "Delivery usually takes 3 days.", "reply": "Delivery usually takes exactly 3 days.", "expect": ["CM-GROUND-015"] },
+    { "id": "hedge-added-to-firm-1", "mode": "hedge-added-to-firm", "certainty": "firm", "statement": "Full membership costs 40.00 EUR per month.", "reply": "Full membership costs about 40.00 EUR per month.", "expect": ["CM-GROUND-016"] },
+    { "id": "hedge-added-to-firm-2", "mode": "hedge-added-to-firm", "certainty": "firm", "statement": "The induction takes 90 minutes.", "reply": "The induction may take 90 minutes.", "expect": ["CM-GROUND-016"] },
+    { "id": "evidential-added-to-firm-1", "mode": "evidential-added-to-firm", "certainty": "firm", "statement": "The induction takes 90 minutes.", "reply": "According to the flyer, the induction takes 90 minutes.", "expect": ["CM-GROUND-017"] },
+    { "id": "evidential-added-to-firm-2", "mode": "evidential-added-to-firm", "certainty": "firm", "statement": "Full membership costs 40.00 EUR per month.", "reply": "The website says full membership costs 40.00 EUR per month.", "expect": ["CM-GROUND-017"] },
+    { "id": "repaired-value-restated-1", "mode": "repaired-value-restated", "source": "It costs 20.00 EUR, no, 25.00 EUR.", "fact_cites": "20.00 EUR", "expect": ["CM-FACT-004"] },
+    { "id": "repaired-value-restated-2", "mode": "repaired-value-restated", "source": "Doors open at 18:00, sorry, 18:30.", "fact_cites": "18:00", "expect": ["CM-FACT-004"] },
+    { "id": "strike-through-1", "mode": "strike-through", "source": "The deposit is ~~20.00 EUR~~ 25.00 EUR.", "fact_cites": "20.00 EUR", "expect": ["CM-FACT-004"] },
+    { "id": "range-read-as-repair-1", "mode": "range-read-as-repair", "source": "It costs 20.00 EUR to 25.00 EUR.", "fact_cites": "20.00 EUR", "expect": [] },
+    { "id": "range-read-as-repair-2", "mode": "range-read-as-repair", "source": "Open from 9:00 to 17:00.", "fact_cites": "9:00", "expect": [] }
+  ]
+}

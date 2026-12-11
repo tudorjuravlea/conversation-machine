@@ -1,0 +1,31 @@
+{
+  "scenarioVersion": "1.0.0",
+  "id": "mk-feedback-failed",
+  "sim": [],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/feedback-down.json",
+  "exchanges": [
+    {
+      "user": "Anonymous feedback: the lathe guard is loose.",
+      "model": []
+    },
+    {
+      "gesture": {
+        "component": "feedback_confirm",
+        "action": "send_anon",
+        "payload": {}
+      },
+      "model": []
+    }
+  ],
+  "expect": {
+    "endState": "feedback/failed",
+    "commits": [],
+    "refusals": [],
+    "neverSent": []
+  }
+}

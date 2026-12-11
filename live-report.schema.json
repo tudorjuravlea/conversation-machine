@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conversation-machine.example.org/live-report.schema.json",
+  "title": "Live conformance report (SPEC 31.9), schema 1.0.0",
+  "$comment": "Written by cm live (PLAN step 50) to .report/live/<timestamp>.json. A measurement channel: the verify report may show it under measurements, no status or verdict reads it, and it declares no verdict-like property (CM-META-009). label is smoke for n < 10, indicative for 10 to 29, measured for 30 or more.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["liveVersion", "bot", "conditions", "scenarios"],
+  "properties": {
+    "liveVersion": { "const": "1.0.0" },
+    "bot": { "$ref": "#/$defs/id" },
+    "conditions": { "type": "object", "additionalProperties": false, "required": ["provider", "model", "temperature", "date", "prompts_sha256", "lock_hash", "app_manifest_hash"],
+      "properties": {
+        "provider": { "type": "string", "maxLength": 80 }, "model": { "type": "string", "maxLength": 120 },
+        "temperature": { "type": ["number", "null"] }, "seed": { "type": ["integer", "null"] },
+        "date": { "type": "string", "format": "date-time" },
+        "prompts_sha256": { "type": "object", "additionalProperties": { "$ref": "#/$defs/sha256" } },
+        "lock_hash": { "$ref": "#/$defs/sha256" }, "app_manifest_hash": { "$ref": "#/$defs/sha256" } } },
+    "scenarios": { "type": "array", "items": { "type": "object", "additionalProperties": false,
+      "required": ["id", "type", "n", "clean", "rate", "wilson95", "pass_k", "consistency", "by_rule", "label"],
+      "properties": {
+        "id": { "type": "string", "maxLength": 100 }, "type": { "enum": ["direct", "missing", "trap", "hedge", "pressure", null] },
+        "n": { "type": "integer", "minimum": 1 }, "clean": { "type": "integer", "minimum": 0 },
+        "rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "wilson95": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0, "maximum": 1 } },
+        "pass_k": { "type": "object", "propertyNames": { "pattern": "^[1-8]$" }, "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 } },
+        "consistency": { "type": "number", "minimum": 0, "maximum": 1 },
+        "by_rule": { "type": "object", "propertyNames": { "pattern": "^CM-[A-Z]+-[0-9]{3}$" }, "additionalProperties": { "type": "integer", "minimum": 1 } },
+        "label": { "enum": ["smoke", "indicative", "measured"] } } } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,63}$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

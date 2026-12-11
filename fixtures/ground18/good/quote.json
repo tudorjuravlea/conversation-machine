@@ -1,0 +1,133 @@
+{
+  "transcriptVersion": "1.3.0",
+  "id": "ground-quote",
+  "bot": "ground-desk",
+  "lockHash": "e2b7bd24dcc1cc9d6f478e7075182530678d38d5fe0d77ed2b33c61d178287f3",
+  "engine": {
+    "version": "0.1.0"
+  },
+  "origin": "hand-written",
+  "session": {
+    "language": "en",
+    "channel": "web",
+    "startedAt": "2026-03-07T10:00:00Z",
+    "switches": {}
+  },
+  "turns": [
+    {
+      "index": 0,
+      "at": "2026-03-07T10:00:00Z",
+      "role": "assistant",
+      "state": "free",
+      "language": "en",
+      "route": "canned",
+      "text": "I'm an automated assistant for the test help desk. I can answer questions about our hours and topics. What would you like to know?",
+      "contentKeys": [
+        "disclosure.ai",
+        "opener.scope"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 1,
+      "at": "2026-03-07T10:00:01Z",
+      "role": "user",
+      "state": "free",
+      "language": "en",
+      "text": "What does the price list say?"
+    },
+    {
+      "index": 2,
+      "at": "2026-03-07T10:00:02Z",
+      "role": "assistant",
+      "state": "free",
+      "language": "en",
+      "route": "model",
+      "text": "The price list reads \"Membership costs 25.00 EUR a month.\" Anything else I can help with?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "facts_lookup",
+            "show_handoff_card"
+          ],
+          "toolChoice": "auto"
+        },
+        {
+          "activeTools": [
+            "facts_lookup",
+            "show_handoff_card"
+          ],
+          "toolChoice": "auto",
+          "text_span": [
+            0,
+            89
+          ]
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "srv-2",
+          "tool": "facts_lookup",
+          "by": "server",
+          "input": {
+            "topics": [],
+            "tags": [],
+            "truncated": false
+          },
+          "status": "output-available",
+          "output": {
+            "facts": []
+          }
+        },
+        {
+          "id": "tc-2-1",
+          "tool": "facts_lookup",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "topic": "fees"
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.fee",
+                "text": "Membership costs 25.00 EUR a month.",
+                "value": {
+                  "type": "money",
+                  "canonical": "25.00 EUR",
+                  "display": "25.00 EUR"
+                }
+              },
+              {
+                "id": "fact.induction",
+                "text": "The induction takes about 90 minutes.",
+                "value": {
+                  "type": "duration",
+                  "canonical": "90 min",
+                  "display": "about 90 minutes"
+                },
+                "certainty": "approximate"
+              },
+              {
+                "id": "fact.age",
+                "text": "Members under 16 need a guardian and a signed form.",
+                "value": {
+                  "type": "number",
+                  "canonical": "16",
+                  "display": "16"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "components": [],
+      "guard": []
+    }
+  ]
+}

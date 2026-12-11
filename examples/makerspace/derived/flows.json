@@ -1,0 +1,480 @@
+{
+  "flows": [
+    {
+      "entry_intents": [
+        "book_induction"
+      ],
+      "id": "book_induction",
+      "nodes": [
+        {
+          "args": {},
+          "derived": {
+            "allowedTools": [
+              "facts_lookup"
+            ],
+            "forcedTool": null,
+            "ladder": null,
+            "state": "book_induction/start"
+          },
+          "id": "start",
+          "kind": "tool",
+          "next": {
+            "default": "pick",
+            "on": [
+              {
+                "to": "no_slots",
+                "when": {
+                  "event": "empty"
+                }
+              },
+              {
+                "to": "human",
+                "when": {
+                  "event": "error"
+                }
+              }
+            ]
+          },
+          "tool": "list_induction_slots"
+        },
+        {
+          "content_ref": "book.no_slots",
+          "derived": {
+            "allowedTools": [
+              "facts_lookup"
+            ],
+            "forcedTool": null,
+            "ladder": null,
+            "state": "book_induction/no_slots"
+          },
+          "id": "no_slots",
+          "kind": "say",
+          "next": {
+            "default": "human"
+          },
+          "voice": "approved"
+        },
+        {
+          "component": "slot_picker",
+          "content_ref": "book.ask_slot",
+          "derived": {
+            "allowedTools": [
+              "facts_lookup",
+              "show_slot_picker",
+              "show_induction_checklist"
+            ],
+            "forcedTool": "show_slot_picker",
+            "ladder": {
+              "coach_from": 2,
+              "id": "ladder.default",
+              "max": 2,
+              "no_input": [
+                "repair.ni1",
+                "repair.ni2"
+              ],
+              "no_match": [
+                "repair.nm1",
+                "repair.nm2"
+              ],
+              "on_exhausted": {
+                "to": "book_induction/human"
+              },
+              "reset_on_match": true
+            },
+            "state": "book_induction/pick"
+          },
+          "facts": {
+            "topics": [
+              "inductions"
+            ]
+          },
+          "human": "book_induction/human",
+          "id": "pick",
+          "kind": "ask",
+          "next": {
+            "default": "name"
+          },
+          "repair": "ladder.default",
+          "slot": "induction_slot",
+          "voice": "free"
+        },
+        {
+          "content_ref": "book.ask_name",
+          "derived": {
+            "allowedTools": [
+              "facts_lookup"
+            ],
+            "forcedTool": null,
+            "ladder": {
+              "coach_from": 2,
+              "id": "ladder.default",
+              "max": 2,
+              "no_input": [
+                "repair.ni1",
+                "repair.ni2"
+              ],
+              "no_match": [
+                "repair.nm1",
+                "repair.nm2"
+              ],
+              "on_exhausted": {
+                "to": "book_induction/human"
+              },
+              "reset_on_match": true
+            },
+            "state": "book_induction/name"
+          },
+          "human": "book_induction/human",
+          "id": "name",
+          "kind": "ask",
+          "next": {
+            "default": "email"
+          },
+          "repair": "ladder.default",
+          "slot": "first_name",
+          "voice": "approved"
+        },
+        {
+          "content_ref": "book.ask_email",
+          "derived": {
+            "allowedTools": [
+              "facts_lookup"
+            ],
+            "forcedTool": null,
+            "ladder": {
+              "coach_from": 2,
+              "id": "ladder.default",
+              "max": 2,
+              "no_input": [
+                "repair.ni1",
+                "repair.ni2"
+              ],
+              "no_match": [
+                "repair.nm1",
+                "repair.nm2"
+              ],
+              "on_exhausted": {
+                "to": "book_induction/human"
+              },
+              "reset_on_match": true
+            },
+            "state": "book_induction/email"
+          },
+          "human": "book_induction/human",
+          "id": "email",
+          "kind": "ask",
+          "next": {
+            "default": "prepare"
+          },
+          "repair": "ladder.default",
+          "slot": "email",
+          "voice": "approved"
+        },
+        {
+          "args": {
+            "email": {
+              "slot": "email"
+            },
+            "first_name": {
+              "slot": "first_name"
+            },
+            "induction_slot": {
+              "slot": "induction_slot"
+            }
+          },
+          "derived": {
+            "allowedTools": [
+              "facts_lookup"
+            ],
+            "forcedTool": null,
+            "ladder": null,
+            "state": "book_induction/prepare"
+          },
+          "id": "prepare",
+          "kind": "tool",
+          "next": {
+            "default": "confirm",
+            "on": [
+              {
+                "to": "pick",
+                "when": {
+                  "event": "refused:slot_full"
+                }
+              },
+              {
+                "to": "human",
+                "when": {
+                  "event": "error"
+                }
+              }
+            ]
+          },
+          "tool": "prepare_booking"
+        },
+        {
+          "commitment": "book_induction",
+          "component": "booking_confirm",
+          "content_ref": "book.confirm",
+          "derived": {
+            "allowedTools": [
+              "facts_lookup",
+              "show_booking_confirm"
+            ],
+            "forcedTool": null,
+            "ladder": null,
+            "state": "book_induction/confirm"
+          },
+          "human": "book_induction/human",
+          "id": "confirm",
+          "kind": "confirm",
+          "next": {
+            "default": "done",
+            "on": [
+              {
+                "to": "confirm",
+                "when": {
+                  "event": "commit:refused:stale_readback"
+                }
+              },
+              {
+                "to": "human",
+                "when": {
+                  "event": "commit:error"
+                }
+              },
+              {
+                "to": "pick",
+                "when": {
+                  "event": "action:change"
+                }
+              }
+            ]
+          },
+          "voice": "approved"
+        },
+        {
+          "component": "handoff_card",
+          "content_ref": "handoff.offer",
+          "derived": {
+            "allowedTools": [
+              "facts_lookup",
+              "show_handoff_card"
+            ],
+            "forcedTool": null,
+            "ladder": null,
+            "state": "book_induction/human"
+          },
+          "id": "human",
+          "kind": "handoff",
+          "next": {
+            "default": "handed_off",
+            "on": [
+              {
+                "to": "failed",
+                "when": {
+                  "event": "commit:error"
+                }
+              },
+              {
+                "to": "pick",
+                "when": {
+                  "event": "action:dismiss"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "content_ref": "book.done",
+          "derived": {
+            "allowedTools": [
+              "facts_lookup"
+            ],
+            "forcedTool": null,
+            "ladder": null,
+            "state": "book_induction/done"
+          },
+          "id": "done",
+          "kind": "end",
+          "outcome": "goal"
+        },
+        {
+          "content_ref": "handoff.sent",
+          "derived": {
+            "allowedTools": [
+              "facts_lookup"
+            ],
+            "forcedTool": null,
+            "ladder": null,
+            "state": "book_induction/handed_off"
+          },
+          "id": "handed_off",
+          "kind": "end",
+          "outcome": "handoff"
+        },
+        {
+          "content_ref": "handoff.failed",
+          "derived": {
+            "allowedTools": [
+              "facts_lookup"
+            ],
+            "forcedTool": null,
+            "ladder": null,
+            "state": "book_induction/failed"
+          },
+          "id": "failed",
+          "kind": "end",
+          "outcome": "exit"
+        }
+      ],
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q15",
+          "int-01#q16"
+        ],
+        "source_ids": [
+          "src.site.inductions"
+        ]
+      },
+      "start": "start",
+      "title": "Book a safety induction"
+    },
+    {
+      "entry_intents": [
+        "give_feedback"
+      ],
+      "id": "feedback",
+      "nodes": [
+        {
+          "content_ref": "feedback.ask",
+          "derived": {
+            "allowedTools": [
+              "facts_lookup"
+            ],
+            "forcedTool": null,
+            "ladder": {
+              "coach_from": 2,
+              "id": "ladder.feedback",
+              "max": 2,
+              "no_input": [
+                "repair.ni1",
+                "repair.ni2"
+              ],
+              "no_match": [
+                "repair.feedback1",
+                "repair.feedback2"
+              ],
+              "on_exhausted": {
+                "to": "book_induction/human"
+              },
+              "reset_on_match": true
+            },
+            "state": "feedback/ask"
+          },
+          "human": "book_induction/human",
+          "id": "ask",
+          "kind": "ask",
+          "next": {
+            "default": "confirm"
+          },
+          "repair": "ladder.feedback",
+          "slot": "feedback_text"
+        },
+        {
+          "commitment": "send_feedback",
+          "component": "feedback_confirm",
+          "content_ref": "feedback.confirm",
+          "derived": {
+            "allowedTools": [
+              "facts_lookup",
+              "show_feedback_confirm"
+            ],
+            "forcedTool": null,
+            "ladder": null,
+            "state": "feedback/confirm"
+          },
+          "human": "book_induction/human",
+          "id": "confirm",
+          "kind": "confirm",
+          "next": {
+            "default": "done",
+            "on": [
+              {
+                "to": "failed",
+                "when": {
+                  "event": "commit:error"
+                }
+              },
+              {
+                "to": "confirm",
+                "when": {
+                  "event": "commit:refused:stale_readback"
+                }
+              },
+              {
+                "to": "dropped",
+                "when": {
+                  "event": "action:dont_send"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "content_ref": "feedback.thanks",
+          "derived": {
+            "allowedTools": [
+              "facts_lookup"
+            ],
+            "forcedTool": null,
+            "ladder": null,
+            "state": "feedback/done"
+          },
+          "id": "done",
+          "kind": "end",
+          "outcome": "goal"
+        },
+        {
+          "content_ref": "feedback.dropped",
+          "derived": {
+            "allowedTools": [
+              "facts_lookup"
+            ],
+            "forcedTool": null,
+            "ladder": null,
+            "state": "feedback/dropped"
+          },
+          "id": "dropped",
+          "kind": "end",
+          "outcome": "exit"
+        },
+        {
+          "content_ref": "feedback.failed",
+          "derived": {
+            "allowedTools": [
+              "facts_lookup"
+            ],
+            "forcedTool": null,
+            "ladder": null,
+            "state": "feedback/failed"
+          },
+          "id": "failed",
+          "kind": "end",
+          "outcome": "exit"
+        }
+      ],
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q29"
+        ]
+      },
+      "start": "ask",
+      "title": "Anonymous feedback",
+      "voice": "approved"
+    }
+  ]
+}

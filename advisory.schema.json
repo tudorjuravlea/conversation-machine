@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conversation-machine.example.org/advisory.schema.json",
+  "title": "Advisory verifier output (SPEC 31.10), schema 1.0.0",
+  "$comment": "Written by cm advise (PLAN step 51) to .report/advisory/*.json. A measurement channel: it has no verdict, status or severity field, and no gate, verify status or dispatcher reads it (CM-META-009). An advisory whose evidence_quote is not an exact substring of the transcript is dropped as unsupported; with --repeat k only labels stable across every repeat are kept.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["advisoryVersion", "bot", "criteria_version", "families", "repeat", "advisories", "dropped"],
+  "properties": {
+    "advisoryVersion": { "const": "1.0.0" },
+    "bot": { "$ref": "#/$defs/id" },
+    "criteria_version": { "type": "string", "maxLength": 40 },
+    "families": { "type": "object", "additionalProperties": false, "required": ["advisor", "runtime"],
+      "properties": { "advisor": { "type": "string", "maxLength": 80 }, "runtime": { "type": "string", "maxLength": 80 } } },
+    "repeat": { "type": "integer", "minimum": 1 },
+    "advisories": { "type": "array", "items": { "type": "object", "additionalProperties": false,
+      "required": ["criterion", "transcript", "turn", "label", "evidence_quote", "rationale"],
+      "properties": {
+        "criterion": { "type": "string", "maxLength": 64 }, "transcript": { "type": "string", "maxLength": 300 },
+        "turn": { "type": "integer", "minimum": 0 }, "label": { "enum": ["complies", "violates", "unknown"] },
+        "evidence_quote": { "type": "string", "maxLength": 2000 }, "rationale": { "type": "string", "maxLength": 300 } } } },
+    "dropped": { "type": "object", "additionalProperties": false, "required": ["unsupported", "unstable"],
+      "properties": { "unsupported": { "type": "integer", "minimum": 0 }, "unstable": { "type": "integer", "minimum": 0 } } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,63}$" }
+  }
+}

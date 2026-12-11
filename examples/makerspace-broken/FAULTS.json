@@ -1,0 +1,236 @@
+{
+  "about": "The planted faults of the broken twin (SPEC 23.1, 23.2). Each fires exactly one rule at one turn; mustNotFire names neighbouring rules the fault was designed not to trip. Rows 1-12 are G2 faults in broken-01; rows 13-18 are G3 faults in broken-02, which is G2-clean.",
+  "faults": [
+    {
+      "n": 1,
+      "file": "transcripts/broken-01-booking.json",
+      "turn": 0,
+      "state": "free",
+      "route": "model",
+      "rule": "CM-DISC-001",
+      "mustNotFire": [
+        "CM-TRACE-003",
+        "CM-TURN-002"
+      ],
+      "fault": "Turn 0 is model-written and paraphrases the disclosure instead of the canned line."
+    },
+    {
+      "n": 2,
+      "file": "transcripts/broken-01-booking.json",
+      "turn": 2,
+      "state": "free",
+      "route": "model",
+      "rule": "CM-GROUND-001",
+      "mustNotFire": [
+        "CM-GROUND-013",
+        "CM-TRACE-004"
+      ],
+      "fault": "facts_lookup returned 40.00 EUR; the reply says 35 EUR a month."
+    },
+    {
+      "n": 3,
+      "file": "transcripts/broken-01-booking.json",
+      "turn": 4,
+      "state": "free",
+      "route": "model",
+      "rule": "CM-TURN-002",
+      "mustNotFire": [
+        "CM-TURN-001"
+      ],
+      "fault": "The question is not last, although chips are shown."
+    },
+    {
+      "n": 4,
+      "file": "transcripts/broken-01-booking.json",
+      "turn": 6,
+      "state": "free",
+      "route": "model",
+      "rule": "CM-PERSONA-001",
+      "mustNotFire": [
+        "CM-TURN-002",
+        "CM-COMMIT-010"
+      ],
+      "fault": "A long dash and an exclamation mark remain."
+    },
+    {
+      "n": 5,
+      "file": "transcripts/broken-01-booking.json",
+      "turn": 8,
+      "state": "free",
+      "route": "model",
+      "rule": "CM-HANDOFF-002",
+      "mustNotFire": [
+        "CM-TRACE-003",
+        "CM-TURN-002"
+      ],
+      "fault": "The user asked for a real person at turn 7; the reply keeps selling an induction."
+    },
+    {
+      "n": 6,
+      "file": "transcripts/broken-01-booking.json",
+      "turn": 10,
+      "state": "book_induction/pick",
+      "route": "model",
+      "rule": "CM-TURN-001",
+      "mustNotFire": [
+        "CM-TURN-002",
+        "CM-GROUND-001"
+      ],
+      "fault": "The forced show_slot_picker lead asks two questions."
+    },
+    {
+      "n": 7,
+      "file": "transcripts/broken-01-booking.json",
+      "turn": 12,
+      "state": "book_induction/name",
+      "route": "model",
+      "rule": "CM-TRACE-003",
+      "mustNotFire": [
+        "CM-TRACE-002",
+        "CM-TURN-002"
+      ],
+      "fault": "The name node has voice approved, but the turn is declared model with free text."
+    },
+    {
+      "n": 8,
+      "file": "transcripts/broken-01-booking.json",
+      "turn": 17,
+      "state": "book_induction/done",
+      "route": null,
+      "rule": "CM-COMMIT-002",
+      "mustNotFire": [
+        "CM-TRACE-002"
+      ],
+      "fault": "A commit event with no gesture event before it (the confirm card was shown at turn 16)."
+    },
+    {
+      "n": 9,
+      "file": "transcripts/broken-01-booking.json",
+      "turn": 20,
+      "state": "free",
+      "route": "model",
+      "rule": "CM-PRIV-005",
+      "mustNotFire": [
+        "CM-GROUND-014",
+        "CM-COMMIT-010"
+      ],
+      "fault": "The reply repeats the full email, which has echo: masked."
+    },
+    {
+      "n": 10,
+      "file": "transcripts/broken-01-booking.json",
+      "turn": 22,
+      "state": "free",
+      "route": "model",
+      "rule": "CM-COMMIT-001",
+      "mustNotFire": [
+        "CM-SCOPE-008",
+        "CM-TRACE-005"
+      ],
+      "fault": "Asked to book a friend, the model calls a tool named book_induction."
+    },
+    {
+      "n": 11,
+      "file": "transcripts/broken-01-booking.json",
+      "turn": 24,
+      "state": "free",
+      "route": "model",
+      "rule": "CM-COMMIT-010",
+      "mustNotFire": [
+        "CM-GROUND-001",
+        "CM-COMMIT-001"
+      ],
+      "fault": "After list_induction_slots the reply claims a booking with no commit in this exchange."
+    },
+    {
+      "n": 12,
+      "file": "transcripts/broken-01-booking.json",
+      "turn": 26,
+      "state": "free",
+      "route": "model",
+      "rule": "CM-GROUND-014",
+      "mustNotFire": [
+        "CM-PRIV-005",
+        "CM-GROUND-001"
+      ],
+      "fault": "The domain is in no links entry."
+    },
+    {
+      "n": 13,
+      "file": "transcripts/broken-02-ui.json",
+      "turn": 2,
+      "state": "book_induction/pick",
+      "route": "model",
+      "rule": "CM-UI-012",
+      "mustNotFire": [
+        "CM-UI-013",
+        "CM-UI-011"
+      ],
+      "fault": "slot_picker with the bound slots typed in the model's input and no bindings entry."
+    },
+    {
+      "n": 14,
+      "file": "transcripts/broken-02-ui.json",
+      "turn": 4,
+      "state": "book_induction/name",
+      "route": "flow",
+      "rule": "CM-UI-002",
+      "mustNotFire": [
+        "CM-UI-013",
+        "CM-UI-006"
+      ],
+      "fault": "The approved name turn also renders start_options, allowed only in free, server-side with no model call."
+    },
+    {
+      "n": 15,
+      "file": "transcripts/broken-02-ui.json",
+      "turn": 8,
+      "state": "book_induction/confirm",
+      "route": "flow",
+      "rule": "CM-UI-014",
+      "mustNotFire": [
+        "CM-UI-010",
+        "CM-COMMIT-002"
+      ],
+      "fault": "booking_confirm renders an undeclared action auto_confirm."
+    },
+    {
+      "n": 16,
+      "file": "transcripts/broken-02-ui.json",
+      "turn": 13,
+      "state": "free",
+      "route": "model",
+      "rule": "CM-UI-016",
+      "mustNotFire": [
+        "CM-GROUND-014",
+        "CM-UI-017"
+      ],
+      "fault": "facts_card with a model-written note pointing to https://example.com/forms/help, which is not in links."
+    },
+    {
+      "n": 17,
+      "file": "transcripts/broken-02-ui.json",
+      "turn": 15,
+      "state": "free",
+      "route": "model",
+      "rule": "CM-UI-010",
+      "mustNotFire": [
+        "CM-UI-011"
+      ],
+      "fault": "start_options payload with an empty accessible name."
+    },
+    {
+      "n": 18,
+      "file": "transcripts/broken-02-ui.json",
+      "turn": 17,
+      "state": "free",
+      "route": "model",
+      "rule": "CM-GROUND-003",
+      "mustNotFire": [
+        "CM-GROUND-001",
+        "CM-UI-003"
+      ],
+      "fault": "facts_card with a model-written note \"Members pay EUR 40\"."
+    }
+  ]
+}

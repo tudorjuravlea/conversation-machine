@@ -1,0 +1,39 @@
+name: Gate gap
+description: A conversation, flow or UI payload that drifts from the lock, and a gate that let it through.
+title: "Gate gap: "
+labels: ["gate-gap"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use the practice bot (`examples/makerspace`) or a made-up lock. Never paste a private bot's content, names or sources.
+  - type: input
+    id: gate
+    attributes:
+      label: Gate
+      description: G0, G1, G2, G3 or G4, and the rule id you expected to fire (for example CM-GROUND-001).
+    validations:
+      required: true
+  - type: textarea
+    id: artefact
+    attributes:
+      label: Smallest artefact that shows the gap
+      description: The lock excerpt, transcript turn or component payload. Keep it as small as you can.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: The exact `node bin/cm.mjs ...` command and its RESULT line.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should have happened
+      description: The finding you expected, or why the artefact is wrong. Check docs/BLIND-SPOTS.md first; a declared blind spot is not a gap.
+    validations:
+      required: true

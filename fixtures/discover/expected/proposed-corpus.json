@@ -1,0 +1,389 @@
+{
+  "bot": "minimal-desk",
+  "clusters": [
+    {
+      "id": "c1",
+      "ops": [
+        {
+          "op": "add",
+          "path": "/intent_taxonomy/nodes/-",
+          "value": {
+            "description": "Out of scope.",
+            "path": "oos"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/intent_taxonomy/nodes/-",
+          "value": {
+            "description": "Candidates proposed by discovery: rename, describe and move each one, or delete it.",
+            "path": "oos.candidates"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/intent_taxonomy/nodes/-",
+          "value": {
+            "description": "Candidate from 3 no-match turns: rename, describe and move it, or delete it.",
+            "path": "oos.candidates.c1"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/intents/-",
+          "value": {
+            "description": "Candidate intent proposed by discovery from 3 no-match turns; describe it, choose its kind and handler.",
+            "handler": {
+              "kind": "handoff"
+            },
+            "id": "oos.candidates.c1",
+            "kind": "transactional",
+            "provenance": {
+              "class": "inferred",
+              "decided": "2026-11-30"
+            },
+            "recogniser": {
+              "corpus": {
+                "must_match": {
+                  "en": [
+                    "Any bike parking spaces?",
+                    "bike parking",
+                    "Is there bike parking?"
+                  ]
+                },
+                "must_not_match": {
+                  "en": []
+                }
+              },
+              "phrases": {
+                "en": []
+              }
+            },
+            "taxonomy": "oos.candidates.c1"
+          }
+        }
+      ],
+      "path": "oos.candidates.c1",
+      "turns": [
+        "2026-11-30-e985fded195a/d3#3",
+        "2026-11-30-e985fded195a/d2#3",
+        "2026-11-30-e985fded195a/d1#3"
+      ]
+    },
+    {
+      "id": "c2",
+      "ops": [
+        {
+          "op": "add",
+          "path": "/intent_taxonomy/nodes/-",
+          "value": {
+            "description": "Candidate from 3 no-match turns: rename, describe and move it, or delete it.",
+            "path": "oos.candidates.c2"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/intents/-",
+          "value": {
+            "description": "Candidate intent proposed by discovery from 3 no-match turns; describe it, choose its kind and handler.",
+            "handler": {
+              "kind": "handoff"
+            },
+            "id": "oos.candidates.c2",
+            "kind": "transactional",
+            "provenance": {
+              "class": "inferred",
+              "decided": "2026-11-30"
+            },
+            "recogniser": {
+              "corpus": {
+                "must_match": {
+                  "en": [
+                    "I lost <NUM> keys.",
+                    "I lost my keys.",
+                    "lost keys"
+                  ]
+                },
+                "must_not_match": {
+                  "en": []
+                }
+              },
+              "phrases": {
+                "en": []
+              }
+            },
+            "taxonomy": "oos.candidates.c2"
+          }
+        }
+      ],
+      "path": "oos.candidates.c2",
+      "turns": [
+        "2026-11-30-e985fded195a/d4#3",
+        "2026-11-30-e985fded195a/d1#5",
+        "2026-11-30-e985fded195a/d3#5"
+      ]
+    }
+  ],
+  "near_misses": [
+    {
+      "intent": "book_room",
+      "jaccard": 0.6667,
+      "ops": [
+        {
+          "op": "add",
+          "path": "/intents/2/recogniser/corpus/must_match/en/-",
+          "value": "book room"
+        },
+        {
+          "op": "add",
+          "path": "/intents/2/recogniser/corpus/must_not_match/en/-",
+          "value": "I need help with something."
+        },
+        {
+          "op": "add",
+          "path": "/intents/2/recogniser/corpus/must_not_match/en/-",
+          "value": "Can you help with a topic?"
+        },
+        {
+          "op": "add",
+          "path": "/intents/2/recogniser/corpus/must_not_match/en/-",
+          "value": "I want to pick a topic."
+        }
+      ],
+      "turn": "2026-11-30-e985fded195a/d1#1"
+    },
+    {
+      "intent": "book_room",
+      "jaccard": 0.5278,
+      "ops": [
+        {
+          "op": "add",
+          "path": "/intents/2/recogniser/corpus/must_match/en/-",
+          "value": "booking a room"
+        }
+      ],
+      "turn": "2026-11-30-e985fded195a/d2#1"
+    },
+    {
+      "intent": "ask_topic",
+      "jaccard": 0.5,
+      "ops": [
+        {
+          "op": "add",
+          "path": "/intents/1/recogniser/corpus/must_match/en/-",
+          "value": "topic help"
+        },
+        {
+          "op": "add",
+          "path": "/intents/1/recogniser/corpus/must_not_match/en/-",
+          "value": "I want to book a room."
+        },
+        {
+          "op": "add",
+          "path": "/intents/1/recogniser/corpus/must_not_match/en/-",
+          "value": "Can I book a room?"
+        },
+        {
+          "op": "add",
+          "path": "/intents/1/recogniser/corpus/must_not_match/en/-",
+          "value": "Room booking please."
+        }
+      ],
+      "turn": "2026-11-30-e985fded195a/d3#1"
+    }
+  ],
+  "ngrams": {
+    "en": {
+      "1": [
+        {
+          "count": 3,
+          "gram": "bike",
+          "samples": [
+            "2026-11-30-e985fded195a/d1#3",
+            "2026-11-30-e985fded195a/d2#3",
+            "2026-11-30-e985fded195a/d3#3"
+          ]
+        },
+        {
+          "count": 3,
+          "gram": "keys",
+          "samples": [
+            "2026-11-30-e985fded195a/d1#5",
+            "2026-11-30-e985fded195a/d3#5",
+            "2026-11-30-e985fded195a/d4#3"
+          ]
+        },
+        {
+          "count": 3,
+          "gram": "lost",
+          "samples": [
+            "2026-11-30-e985fded195a/d1#5",
+            "2026-11-30-e985fded195a/d3#5",
+            "2026-11-30-e985fded195a/d4#3"
+          ]
+        },
+        {
+          "count": 3,
+          "gram": "parking",
+          "samples": [
+            "2026-11-30-e985fded195a/d1#3",
+            "2026-11-30-e985fded195a/d2#3",
+            "2026-11-30-e985fded195a/d3#3"
+          ]
+        },
+        {
+          "count": 2,
+          "gram": "room",
+          "samples": [
+            "2026-11-30-e985fded195a/d1#1",
+            "2026-11-30-e985fded195a/d2#1"
+          ]
+        },
+        {
+          "count": 1,
+          "gram": "<NUM>",
+          "samples": [
+            "2026-11-30-e985fded195a/d4#3"
+          ]
+        },
+        {
+          "count": 1,
+          "gram": "blue",
+          "samples": [
+            "2026-11-30-e985fded195a/d2#5"
+          ]
+        },
+        {
+          "count": 1,
+          "gram": "book",
+          "samples": [
+            "2026-11-30-e985fded195a/d1#1"
+          ]
+        },
+        {
+          "count": 1,
+          "gram": "booking",
+          "samples": [
+            "2026-11-30-e985fded195a/d2#1"
+          ]
+        },
+        {
+          "count": 1,
+          "gram": "help",
+          "samples": [
+            "2026-11-30-e985fded195a/d3#1"
+          ]
+        },
+        {
+          "count": 1,
+          "gram": "one",
+          "samples": [
+            "2026-11-30-e985fded195a/d2#5"
+          ]
+        },
+        {
+          "count": 1,
+          "gram": "spaces",
+          "samples": [
+            "2026-11-30-e985fded195a/d3#3"
+          ]
+        },
+        {
+          "count": 1,
+          "gram": "topic",
+          "samples": [
+            "2026-11-30-e985fded195a/d3#1"
+          ]
+        }
+      ],
+      "2": [
+        {
+          "count": 3,
+          "gram": "bike parking",
+          "samples": [
+            "2026-11-30-e985fded195a/d1#3",
+            "2026-11-30-e985fded195a/d2#3",
+            "2026-11-30-e985fded195a/d3#3"
+          ]
+        },
+        {
+          "count": 2,
+          "gram": "lost keys",
+          "samples": [
+            "2026-11-30-e985fded195a/d1#5",
+            "2026-11-30-e985fded195a/d3#5"
+          ]
+        },
+        {
+          "count": 1,
+          "gram": "<NUM> keys",
+          "samples": [
+            "2026-11-30-e985fded195a/d4#3"
+          ]
+        },
+        {
+          "count": 1,
+          "gram": "blue one",
+          "samples": [
+            "2026-11-30-e985fded195a/d2#5"
+          ]
+        },
+        {
+          "count": 1,
+          "gram": "book room",
+          "samples": [
+            "2026-11-30-e985fded195a/d1#1"
+          ]
+        },
+        {
+          "count": 1,
+          "gram": "booking room",
+          "samples": [
+            "2026-11-30-e985fded195a/d2#1"
+          ]
+        },
+        {
+          "count": 1,
+          "gram": "lost <NUM>",
+          "samples": [
+            "2026-11-30-e985fded195a/d4#3"
+          ]
+        },
+        {
+          "count": 1,
+          "gram": "parking spaces",
+          "samples": [
+            "2026-11-30-e985fded195a/d3#3"
+          ]
+        },
+        {
+          "count": 1,
+          "gram": "topic help",
+          "samples": [
+            "2026-11-30-e985fded195a/d3#1"
+          ]
+        }
+      ],
+      "3": [
+        {
+          "count": 1,
+          "gram": "bike parking spaces",
+          "samples": [
+            "2026-11-30-e985fded195a/d3#3"
+          ]
+        },
+        {
+          "count": 1,
+          "gram": "lost <NUM> keys",
+          "samples": [
+            "2026-11-30-e985fded195a/d4#3"
+          ]
+        }
+      ]
+    }
+  },
+  "proposalVersion": "1.0.0",
+  "store": [
+    "2026-11-30-e985fded195a"
+  ]
+}

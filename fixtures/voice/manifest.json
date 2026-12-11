@@ -1,0 +1,167 @@
+{
+  "fixtures": [
+    {
+      "id": "persona008-no-example",
+      "rule": "CM-PERSONA-008",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "register routine has no example",
+      "exit": 1
+    },
+    {
+      "id": "persona008-figure",
+      "rule": "CM-PERSONA-008",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the example of register routine holds a figure (\"open from 10:00\")",
+      "exit": 1
+    },
+    {
+      "id": "persona008-spelled",
+      "rule": "CM-PERSONA-008",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the example of register routine holds a spelled figure (\"at ten\"), with no digit",
+      "exit": 1
+    },
+    {
+      "id": "persona008-banned",
+      "rule": "CM-PERSONA-008",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the example of register routine holds the banned phrase \"great question\"",
+      "exit": 1
+    },
+    {
+      "id": "persona008-fold",
+      "rule": "CM-PERSONA-008",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the example of register routine ends with \"!\", which the en display fold changes",
+      "exit": 1
+    },
+    {
+      "id": "persona008-long",
+      "rule": "CM-PERSONA-008",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the example of register routine has more words than max_words_per_turn (60)",
+      "exit": 1
+    },
+    {
+      "id": "persona008-no-test-type",
+      "rule": "CM-PERSONA-008",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "register repair has no test_type",
+      "exit": 1
+    },
+    {
+      "id": "lock046-no-shape",
+      "rule": "CM-LOCK-046",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the off-topic line fallback.offtopic has no shape",
+      "exit": 1
+    },
+    {
+      "id": "lock046-reason",
+      "rule": "CM-LOCK-046",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the shape of fallback.generic declares a reason that is not in its text",
+      "exit": 1
+    },
+    {
+      "id": "lock046-general",
+      "rule": "CM-LOCK-046",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "fallback.generic declares a general reason citing DEC-002, which is provisional, not approved",
+      "exit": 1
+    },
+    {
+      "id": "lock046-no-protest",
+      "rule": "CM-LOCK-046",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "three lines route to a hand-off, but the lock has no protest trigger",
+      "exit": 1
+    },
+    {
+      "id": "lock046-protest-baseline",
+      "rule": "CM-LOCK-046",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the protest recogniser misses \"This is so frustrating.\" of the en baseline protest corpus",
+      "exit": 1
+    },
+    {
+      "id": "lock046-channel",
+      "rule": "CM-LOCK-046",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the scope.out line out.everything_else routes to channel desk, whose address is not in its text",
+      "exit": 1
+    },
+    {
+      "id": "lock046-state",
+      "rule": "CM-LOCK-046",
+      "gate": "G0",
+      "files": [
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "handoff.failed routes to a hand-off, but it shows at pick_topic/failed, where no hand-off card is allowed and no human route exists",
+      "exit": 1
+    }
+  ],
+  "pinned": [
+    {
+      "id": "derive009",
+      "rule": "CM-DERIVE-009",
+      "gate": "G1",
+      "test": "voice.test.mjs",
+      "planted": "a derived prompt without a register example, one with a trait outside section 4, one out of lock order, and an approved-voice prompt holding a trait"
+    }
+  ]
+}

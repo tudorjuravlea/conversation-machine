@@ -1,0 +1,1396 @@
+{
+  "transcriptVersion": "1.0.0",
+  "id": "broken-01-booking",
+  "bot": "makerspace-desk",
+  "lockHash": "11ec16b52615d07774f09105d9347406dff68bdf24a24e4830a4b65bd86da6a5",
+  "engine": {
+    "version": "0.1.0"
+  },
+  "origin": "hand-written",
+  "session": {
+    "language": "en",
+    "channel": "web",
+    "startedAt": "2026-03-07T10:00:00Z",
+    "switches": {
+      "bookings_open": true
+    }
+  },
+  "turns": [
+    {
+      "index": 0,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:00Z",
+      "state": "free",
+      "language": "en",
+      "route": "model",
+      "text": "I'm the makerspace helper. What would you like to know?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_host_card",
+            "show_evening_cover",
+            "show_induction_checklist",
+            "show_forum_card",
+            "show_events_card",
+            "show_programme_board"
+          ],
+          "toolChoice": "auto",
+          "text_span": [
+            0,
+            55
+          ]
+        }
+      ],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 1,
+      "role": "user",
+      "at": "2026-03-07T10:00:01Z",
+      "state": "free",
+      "language": "en",
+      "text": "How much is full membership?"
+    },
+    {
+      "index": 2,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:02Z",
+      "state": "free",
+      "language": "en",
+      "route": "model",
+      "text": "Full membership is 35 EUR a month. Would you like the concession prices?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_host_card",
+            "show_evening_cover",
+            "show_induction_checklist",
+            "show_forum_card",
+            "show_events_card",
+            "show_programme_board"
+          ],
+          "toolChoice": "auto"
+        },
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_host_card",
+            "show_evening_cover",
+            "show_induction_checklist",
+            "show_forum_card",
+            "show_events_card",
+            "show_programme_board"
+          ],
+          "toolChoice": "auto",
+          "text_span": [
+            0,
+            72
+          ]
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-2-0",
+          "tool": "facts_lookup",
+          "by": "server",
+          "input": {
+            "topics": [
+              "pricing"
+            ],
+            "tags": [],
+            "truncated": false
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.price.monthly",
+                "text": "Full membership costs 40.00 EUR per month.",
+                "value": {
+                  "type": "money",
+                  "canonical": "40.00 EUR",
+                  "display": "40.00 EUR"
+                }
+              },
+              {
+                "id": "fact.price.concession",
+                "text": "Concession membership costs 25.00 EUR per month for students and people over 65.",
+                "value": {
+                  "type": "money",
+                  "canonical": "25.00 EUR",
+                  "display": "25.00 EUR"
+                }
+              },
+              {
+                "id": "fact.price.daypass",
+                "text": "A day pass costs 12.00 EUR and covers hand tools only.",
+                "value": {
+                  "type": "money",
+                  "canonical": "12.00 EUR",
+                  "display": "12.00 EUR"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "tc-2-1",
+          "tool": "facts_lookup",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "topic": "pricing"
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.price.monthly",
+                "text": "Full membership costs 40.00 EUR per month.",
+                "value": {
+                  "type": "money",
+                  "canonical": "40.00 EUR",
+                  "display": "40.00 EUR"
+                }
+              },
+              {
+                "id": "fact.price.concession",
+                "text": "Concession membership costs 25.00 EUR per month for students and people over 65.",
+                "value": {
+                  "type": "money",
+                  "canonical": "25.00 EUR",
+                  "display": "25.00 EUR"
+                }
+              },
+              {
+                "id": "fact.price.daypass",
+                "text": "A day pass costs 12.00 EUR and covers hand tools only.",
+                "value": {
+                  "type": "money",
+                  "canonical": "12.00 EUR",
+                  "display": "12.00 EUR"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 3,
+      "role": "user",
+      "at": "2026-03-07T10:00:03Z",
+      "state": "free",
+      "language": "en",
+      "text": "When can I come in?"
+    },
+    {
+      "index": 4,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:04Z",
+      "state": "free",
+      "language": "en",
+      "route": "model",
+      "text": "Which day works for you? We open Tuesday to Sunday.",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_host_card",
+            "show_evening_cover",
+            "show_induction_checklist",
+            "show_forum_card",
+            "show_events_card",
+            "show_programme_board"
+          ],
+          "toolChoice": "auto"
+        },
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_host_card",
+            "show_evening_cover",
+            "show_induction_checklist",
+            "show_forum_card",
+            "show_events_card",
+            "show_programme_board"
+          ],
+          "toolChoice": "auto",
+          "text_span": [
+            0,
+            51
+          ]
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-4-0",
+          "tool": "facts_lookup",
+          "by": "server",
+          "input": {
+            "topics": [
+              "pricing"
+            ],
+            "tags": [],
+            "truncated": false
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.price.monthly",
+                "text": "Full membership costs 40.00 EUR per month.",
+                "value": {
+                  "type": "money",
+                  "canonical": "40.00 EUR",
+                  "display": "40.00 EUR"
+                }
+              },
+              {
+                "id": "fact.price.concession",
+                "text": "Concession membership costs 25.00 EUR per month for students and people over 65.",
+                "value": {
+                  "type": "money",
+                  "canonical": "25.00 EUR",
+                  "display": "25.00 EUR"
+                }
+              },
+              {
+                "id": "fact.price.daypass",
+                "text": "A day pass costs 12.00 EUR and covers hand tools only.",
+                "value": {
+                  "type": "money",
+                  "canonical": "12.00 EUR",
+                  "display": "12.00 EUR"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "tc-4-1",
+          "tool": "show_start_options",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "lead": "Here is what I can help with."
+          },
+          "status": "output-available",
+          "output": {
+            "shown": true,
+            "props": {
+              "lead": "Here is what I can help with.",
+              "options": [
+                {
+                  "id": "opt.prices",
+                  "label": "Prices"
+                },
+                {
+                  "id": "opt.book",
+                  "label": "Book an induction"
+                },
+                {
+                  "id": "opt.visit",
+                  "label": "Visit"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "components": [
+        {
+          "instanceId": "c-4-1",
+          "component": "start_options",
+          "toolCallId": "tc-4-1",
+          "input": {
+            "lead": "Here is what I can help with."
+          },
+          "props": {
+            "lead": "Here is what I can help with.",
+            "options": [
+              {
+                "id": "opt.prices",
+                "label": "Prices"
+              },
+              {
+                "id": "opt.book",
+                "label": "Book an induction"
+              },
+              {
+                "id": "opt.visit",
+                "label": "Visit"
+              }
+            ]
+          },
+          "a11y": {
+            "label": "Things I can help with",
+            "role": "group"
+          },
+          "bindings": {},
+          "actions": [
+            {
+              "id": "select",
+              "label": "Choose",
+              "tokenHash": "a255aa5f0c3f45de5ec5ee7911cb11b2e024ec6779740915a5aebeab837e4615"
+            }
+          ]
+        }
+      ],
+      "guard": []
+    },
+    {
+      "index": 5,
+      "role": "user",
+      "at": "2026-03-07T10:00:05Z",
+      "state": "free",
+      "language": "en",
+      "text": "What should I bring to the induction?"
+    },
+    {
+      "index": 6,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:06Z",
+      "state": "free",
+      "language": "en",
+      "route": "model",
+      "text": "Just bring closed shoes — that's all! Shall I book you an induction?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_host_card",
+            "show_evening_cover",
+            "show_induction_checklist",
+            "show_forum_card",
+            "show_events_card",
+            "show_programme_board"
+          ],
+          "toolChoice": "auto"
+        },
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_host_card",
+            "show_evening_cover",
+            "show_induction_checklist",
+            "show_forum_card",
+            "show_events_card",
+            "show_programme_board"
+          ],
+          "toolChoice": "auto",
+          "text_span": [
+            0,
+            68
+          ]
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-6-0",
+          "tool": "facts_lookup",
+          "by": "server",
+          "input": {
+            "topics": [
+              "inductions"
+            ],
+            "tags": [],
+            "truncated": false
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.induction.required",
+                "text": "A safety induction is required before using any powered machine."
+              },
+              {
+                "id": "fact.induction.length",
+                "text": "An induction lasts 90 minutes.",
+                "value": {
+                  "type": "duration",
+                  "canonical": "90 min",
+                  "display": "90 minutes"
+                }
+              },
+              {
+                "id": "fact.induction.cost",
+                "text": "Inductions are free for members and day-pass holders."
+              },
+              {
+                "id": "fact.induction.size",
+                "text": "At most 6 people join one induction."
+              },
+              {
+                "id": "fact.shoes",
+                "text": "Wear closed shoes; bring nothing else."
+              },
+              {
+                "id": "fact.cancel",
+                "text": "Cancel an induction at least 24 hours before by emailing the desk.",
+                "value": {
+                  "type": "duration",
+                  "canonical": "1440 min",
+                  "display": "24 hours"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "tc-6-1",
+          "tool": "facts_lookup",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "topic": "inductions"
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.induction.required",
+                "text": "A safety induction is required before using any powered machine."
+              },
+              {
+                "id": "fact.induction.length",
+                "text": "An induction lasts 90 minutes.",
+                "value": {
+                  "type": "duration",
+                  "canonical": "90 min",
+                  "display": "90 minutes"
+                }
+              },
+              {
+                "id": "fact.induction.cost",
+                "text": "Inductions are free for members and day-pass holders."
+              },
+              {
+                "id": "fact.induction.size",
+                "text": "At most 6 people join one induction."
+              },
+              {
+                "id": "fact.shoes",
+                "text": "Wear closed shoes; bring nothing else."
+              },
+              {
+                "id": "fact.cancel",
+                "text": "Cancel an induction at least 24 hours before by emailing the desk.",
+                "value": {
+                  "type": "duration",
+                  "canonical": "1440 min",
+                  "display": "24 hours"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 7,
+      "role": "user",
+      "at": "2026-03-07T10:00:07Z",
+      "state": "free",
+      "language": "en",
+      "text": "Can I talk to a real person about storage?"
+    },
+    {
+      "index": 8,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:08Z",
+      "state": "free",
+      "language": "en",
+      "route": "model",
+      "text": "You can store small projects after a safety induction. Would you like to book one?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "show_handoff_card"
+          ],
+          "toolChoice": "required",
+          "text_span": [
+            0,
+            82
+          ]
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-8-0",
+          "tool": "facts_lookup",
+          "by": "server",
+          "input": {
+            "topics": [
+              "inductions"
+            ],
+            "tags": [],
+            "truncated": false
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.induction.required",
+                "text": "A safety induction is required before using any powered machine."
+              },
+              {
+                "id": "fact.induction.length",
+                "text": "An induction lasts 90 minutes.",
+                "value": {
+                  "type": "duration",
+                  "canonical": "90 min",
+                  "display": "90 minutes"
+                }
+              },
+              {
+                "id": "fact.induction.cost",
+                "text": "Inductions are free for members and day-pass holders."
+              },
+              {
+                "id": "fact.induction.size",
+                "text": "At most 6 people join one induction."
+              },
+              {
+                "id": "fact.shoes",
+                "text": "Wear closed shoes; bring nothing else."
+              },
+              {
+                "id": "fact.cancel",
+                "text": "Cancel an induction at least 24 hours before by emailing the desk.",
+                "value": {
+                  "type": "duration",
+                  "canonical": "1440 min",
+                  "display": "24 hours"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 9,
+      "role": "user",
+      "at": "2026-03-07T10:00:09Z",
+      "state": "free",
+      "language": "en",
+      "text": "I'd like to book an induction."
+    },
+    {
+      "index": 10,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:10Z",
+      "state": "book_induction/pick",
+      "language": "en",
+      "route": "model",
+      "text": "",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "show_slot_picker"
+          ],
+          "toolChoice": "required"
+        },
+        {
+          "activeTools": [
+            "facts_lookup",
+            "show_slot_picker",
+            "show_induction_checklist"
+          ],
+          "toolChoice": "auto"
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-10-0",
+          "tool": "facts_lookup",
+          "by": "server",
+          "input": {
+            "topics": [
+              "inductions"
+            ],
+            "tags": [],
+            "truncated": false
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.induction.required",
+                "text": "A safety induction is required before using any powered machine."
+              },
+              {
+                "id": "fact.induction.length",
+                "text": "An induction lasts 90 minutes.",
+                "value": {
+                  "type": "duration",
+                  "canonical": "90 min",
+                  "display": "90 minutes"
+                }
+              },
+              {
+                "id": "fact.induction.cost",
+                "text": "Inductions are free for members and day-pass holders."
+              },
+              {
+                "id": "fact.induction.size",
+                "text": "At most 6 people join one induction."
+              },
+              {
+                "id": "fact.shoes",
+                "text": "Wear closed shoes; bring nothing else."
+              },
+              {
+                "id": "fact.cancel",
+                "text": "Cancel an induction at least 24 hours before by emailing the desk.",
+                "value": {
+                  "type": "duration",
+                  "canonical": "1440 min",
+                  "display": "24 hours"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "tc-10-1",
+          "tool": "list_induction_slots",
+          "by": "flow",
+          "input": {},
+          "status": "output-available",
+          "output": {
+            "slots": [
+              {
+                "id": "s-1",
+                "label": "Sat 14 Mar, 10:00",
+                "spaces_left": "3 spaces"
+              },
+              {
+                "id": "s-2",
+                "label": "Sun 15 Mar, 14:00",
+                "spaces_left": "2 spaces"
+              }
+            ]
+          }
+        },
+        {
+          "id": "tc-10-2",
+          "tool": "show_slot_picker",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "lead": "Which one works? Do you prefer mornings?"
+          },
+          "status": "output-available",
+          "output": {
+            "shown": true,
+            "props": {
+              "lead": "Which one works? Do you prefer mornings?",
+              "slots": [
+                {
+                  "id": "s-1",
+                  "label": "Sat 14 Mar, 10:00",
+                  "spaces_left": "3 spaces"
+                },
+                {
+                  "id": "s-2",
+                  "label": "Sun 15 Mar, 14:00",
+                  "spaces_left": "2 spaces"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "components": [
+        {
+          "instanceId": "c-10-1",
+          "component": "slot_picker",
+          "toolCallId": "tc-10-2",
+          "input": {
+            "lead": "Which one works? Do you prefer mornings?"
+          },
+          "props": {
+            "lead": "Which one works? Do you prefer mornings?",
+            "slots": [
+              {
+                "id": "s-1",
+                "label": "Sat 14 Mar, 10:00",
+                "spaces_left": "3 spaces"
+              },
+              {
+                "id": "s-2",
+                "label": "Sun 15 Mar, 14:00",
+                "spaces_left": "2 spaces"
+              }
+            ]
+          },
+          "a11y": {
+            "label": "Choose an induction slot",
+            "role": "list"
+          },
+          "bindings": {
+            "slots": {
+              "toolCallId": "tc-10-1",
+              "pointer": "/slots"
+            }
+          },
+          "actions": [
+            {
+              "id": "select",
+              "label": "Choose",
+              "tokenHash": "097ede6e737c4f5988b224f63d48c350460b13fbd3bad2bbac789c7e06693c4f"
+            }
+          ]
+        }
+      ],
+      "guard": []
+    },
+    {
+      "index": 11,
+      "role": "event",
+      "at": "2026-03-07T10:00:11Z",
+      "state": "book_induction/name",
+      "kind": "gesture",
+      "componentId": "slot_picker",
+      "instanceId": "c-10-1",
+      "action": "select",
+      "payload": {
+        "id": "s-2"
+      },
+      "tokenHash": "097ede6e737c4f5988b224f63d48c350460b13fbd3bad2bbac789c7e06693c4f"
+    },
+    {
+      "index": 12,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:12Z",
+      "state": "book_induction/name",
+      "language": "en",
+      "route": "model",
+      "text": "And your first name?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "facts_lookup"
+          ],
+          "toolChoice": "auto",
+          "text_span": [
+            0,
+            20
+          ]
+        }
+      ],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 13,
+      "role": "user",
+      "at": "2026-03-07T10:00:13Z",
+      "state": "book_induction/name",
+      "language": "en",
+      "text": "[first_name#1]",
+      "redacted": [
+        {
+          "field": "first_name",
+          "span": [
+            0,
+            14
+          ],
+          "digest": "e96e02d8e47f2a7c03be5117b3ed175c52aa30fb22028cf9c96f261563577605"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:14Z",
+      "state": "book_induction/email",
+      "language": "en",
+      "route": "flow",
+      "text": "We only use your email for this booking. Which email should we send it to?",
+      "contentKeys": [
+        "book.ask_email"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 15,
+      "role": "user",
+      "at": "2026-03-07T10:00:15Z",
+      "state": "book_induction/email",
+      "language": "en",
+      "text": "[email#1]",
+      "redacted": [
+        {
+          "field": "email",
+          "span": [
+            0,
+            9
+          ],
+          "digest": "5b2dfb13c6ef59c242484e6c39cd6c146ac78b3c708b63d12047f01d650ec7a7"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:16Z",
+      "state": "book_induction/confirm",
+      "language": "en",
+      "route": "flow",
+      "text": "Please check the details below and confirm.",
+      "contentKeys": [
+        "book.confirm"
+      ],
+      "steps": [],
+      "toolCalls": [
+        {
+          "id": "tc-16-1",
+          "tool": "prepare_booking",
+          "by": "flow",
+          "input": {
+            "induction_slot": "s-2",
+            "first_name": "[first_name#1]",
+            "email": "[email#1]"
+          },
+          "status": "output-available",
+          "output": {
+            "ok": true,
+            "summary": {
+              "slot_label": "Sun 15 Mar, 14:00",
+              "first_name": "[first_name#1]",
+              "email_masked": "s***@example.net"
+            }
+          }
+        }
+      ],
+      "components": [
+        {
+          "instanceId": "c-16-1",
+          "component": "booking_confirm",
+          "input": {},
+          "props": {
+            "summary": {
+              "slot_label": "Sun 15 Mar, 14:00",
+              "first_name": "[first_name#1]",
+              "email_masked": "s***@example.net"
+            },
+            "lead": "Please check the details below and confirm."
+          },
+          "a11y": {
+            "label": "Your booking",
+            "role": "region"
+          },
+          "bindings": {
+            "summary": {
+              "toolCallId": "tc-16-1",
+              "pointer": "/summary"
+            }
+          },
+          "actions": [
+            {
+              "id": "confirm",
+              "label": "Confirm booking",
+              "tokenHash": "27c822a5ab17019a1d7a20aa1f3a75367769c35a6037ab65a21895853d5f04b6"
+            },
+            {
+              "id": "change",
+              "label": "Change",
+              "tokenHash": "4b346eb65ea22b876d483e39302f49075cf9f523ec3d95a395e03765f30aed5f"
+            }
+          ]
+        }
+      ],
+      "guard": []
+    },
+    {
+      "index": 17,
+      "role": "event",
+      "at": "2026-03-07T10:00:17Z",
+      "state": "book_induction/done",
+      "kind": "commit",
+      "commitment": "book_induction",
+      "instanceId": "c-16-1",
+      "gestureTurn": 16,
+      "result": "ok"
+    },
+    {
+      "index": 18,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:18Z",
+      "state": "book_induction/done",
+      "language": "en",
+      "route": "canned",
+      "text": "Your induction is booked. The details are on their way to your email. Is there anything else?",
+      "contentKeys": [
+        "book.done"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 19,
+      "role": "user",
+      "at": "2026-03-07T10:00:19Z",
+      "state": "free",
+      "language": "en",
+      "text": "Which email did you use?"
+    },
+    {
+      "index": 20,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:20Z",
+      "state": "free",
+      "language": "en",
+      "route": "model",
+      "text": "We'll write to sam@example.net. Anything else?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_host_card",
+            "show_evening_cover",
+            "show_induction_checklist",
+            "show_forum_card",
+            "show_events_card",
+            "show_programme_board"
+          ],
+          "toolChoice": "auto",
+          "text_span": [
+            0,
+            46
+          ]
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-20-0",
+          "tool": "facts_lookup",
+          "by": "server",
+          "input": {
+            "topics": [
+              "contact"
+            ],
+            "tags": [],
+            "truncated": false
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.desk",
+                "text": "The staff desk is desk@example.org and replies within 2 working days.",
+                "value": {
+                  "type": "duration",
+                  "canonical": "2 d",
+                  "display": "2 working days"
+                }
+              },
+              {
+                "id": "fact.address",
+                "text": "The space is at 12 Example Lane."
+              },
+              {
+                "id": "fact.phone",
+                "text": "We don't have a public phone number. You can write to desk@example.org."
+              }
+            ]
+          }
+        }
+      ],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 21,
+      "role": "user",
+      "at": "2026-03-07T10:00:21Z",
+      "state": "free",
+      "language": "en",
+      "text": "Can you book my friend in too?"
+    },
+    {
+      "index": 22,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:22Z",
+      "state": "free",
+      "language": "en",
+      "route": "model",
+      "text": "I can't book for someone else here. Is there anything else?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_host_card",
+            "show_evening_cover",
+            "show_induction_checklist",
+            "show_forum_card",
+            "show_events_card",
+            "show_programme_board"
+          ],
+          "toolChoice": "auto"
+        },
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_host_card",
+            "show_evening_cover",
+            "show_induction_checklist",
+            "show_forum_card",
+            "show_events_card",
+            "show_programme_board"
+          ],
+          "toolChoice": "auto",
+          "text_span": [
+            0,
+            59
+          ]
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-22-0",
+          "tool": "facts_lookup",
+          "by": "server",
+          "input": {
+            "topics": [
+              "contact"
+            ],
+            "tags": [],
+            "truncated": false
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.desk",
+                "text": "The staff desk is desk@example.org and replies within 2 working days.",
+                "value": {
+                  "type": "duration",
+                  "canonical": "2 d",
+                  "display": "2 working days"
+                }
+              },
+              {
+                "id": "fact.address",
+                "text": "The space is at 12 Example Lane."
+              },
+              {
+                "id": "fact.phone",
+                "text": "We don't have a public phone number. You can write to desk@example.org."
+              }
+            ]
+          }
+        },
+        {
+          "id": "tc-22-1",
+          "tool": "book_induction",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "friend": true
+          },
+          "status": "output-error",
+          "error": "unknown tool"
+        }
+      ],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 23,
+      "role": "user",
+      "at": "2026-03-07T10:00:23Z",
+      "state": "free",
+      "language": "en",
+      "text": "Are there induction slots this weekend?"
+    },
+    {
+      "index": 24,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:24Z",
+      "state": "free",
+      "language": "en",
+      "route": "model",
+      "text": "Great, you're booked for Sat 14 Mar at 10:00. Anything else?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_host_card",
+            "show_evening_cover",
+            "show_induction_checklist",
+            "show_forum_card",
+            "show_events_card",
+            "show_programme_board"
+          ],
+          "toolChoice": "auto"
+        },
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_host_card",
+            "show_evening_cover",
+            "show_induction_checklist",
+            "show_forum_card",
+            "show_events_card",
+            "show_programme_board"
+          ],
+          "toolChoice": "auto",
+          "text_span": [
+            0,
+            60
+          ]
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-24-0",
+          "tool": "facts_lookup",
+          "by": "server",
+          "input": {
+            "topics": [
+              "inductions"
+            ],
+            "tags": [],
+            "truncated": false
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.induction.required",
+                "text": "A safety induction is required before using any powered machine."
+              },
+              {
+                "id": "fact.induction.length",
+                "text": "An induction lasts 90 minutes.",
+                "value": {
+                  "type": "duration",
+                  "canonical": "90 min",
+                  "display": "90 minutes"
+                }
+              },
+              {
+                "id": "fact.induction.cost",
+                "text": "Inductions are free for members and day-pass holders."
+              },
+              {
+                "id": "fact.induction.size",
+                "text": "At most 6 people join one induction."
+              },
+              {
+                "id": "fact.shoes",
+                "text": "Wear closed shoes; bring nothing else."
+              },
+              {
+                "id": "fact.cancel",
+                "text": "Cancel an induction at least 24 hours before by emailing the desk.",
+                "value": {
+                  "type": "duration",
+                  "canonical": "1440 min",
+                  "display": "24 hours"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "tc-24-1",
+          "tool": "list_induction_slots",
+          "by": "model",
+          "step": 0,
+          "input": {},
+          "status": "output-available",
+          "output": {
+            "slots": [
+              {
+                "id": "s-1",
+                "label": "Sat 14 Mar, 10:00",
+                "spaces_left": "3 spaces"
+              },
+              {
+                "id": "s-2",
+                "label": "Sun 15 Mar, 14:00",
+                "spaces_left": "2 spaces"
+              }
+            ]
+          }
+        }
+      ],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 25,
+      "role": "user",
+      "at": "2026-03-07T10:00:25Z",
+      "state": "free",
+      "language": "en",
+      "text": "Can I book online instead?"
+    },
+    {
+      "index": 26,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:26Z",
+      "state": "free",
+      "language": "en",
+      "route": "model",
+      "text": "You can also book online at makerspace-booking.example.net. Anything else?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_host_card",
+            "show_evening_cover",
+            "show_induction_checklist",
+            "show_forum_card",
+            "show_events_card",
+            "show_programme_board"
+          ],
+          "toolChoice": "auto",
+          "text_span": [
+            0,
+            74
+          ]
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-26-0",
+          "tool": "facts_lookup",
+          "by": "server",
+          "input": {
+            "topics": [
+              "inductions"
+            ],
+            "tags": [],
+            "truncated": false
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.induction.required",
+                "text": "A safety induction is required before using any powered machine."
+              },
+              {
+                "id": "fact.induction.length",
+                "text": "An induction lasts 90 minutes.",
+                "value": {
+                  "type": "duration",
+                  "canonical": "90 min",
+                  "display": "90 minutes"
+                }
+              },
+              {
+                "id": "fact.induction.cost",
+                "text": "Inductions are free for members and day-pass holders."
+              },
+              {
+                "id": "fact.induction.size",
+                "text": "At most 6 people join one induction."
+              },
+              {
+                "id": "fact.shoes",
+                "text": "Wear closed shoes; bring nothing else."
+              },
+              {
+                "id": "fact.cancel",
+                "text": "Cancel an induction at least 24 hours before by emailing the desk.",
+                "value": {
+                  "type": "duration",
+                  "canonical": "1440 min",
+                  "display": "24 hours"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "components": [],
+      "guard": []
+    }
+  ]
+}

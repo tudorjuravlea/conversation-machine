@@ -1,0 +1,31 @@
+name: Bug
+description: A command that crashes, exits with the wrong code, or prints something the docs say it should not.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A gate that lets a drifting artefact through is a "Gate gap", not a bug: use that template. Use the practice bot (`examples/makerspace`), the minimal example (`examples/minimal`) or a made-up lock. Never paste a private bot's content, names or sources.
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and full output
+      description: The exact command, its full output and its exit code.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: Quote the doc (README, GUIDE, FAQ, CONTRACT.md) that says what should happen, if there is one.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Setup
+      description: Operating system, `node --version`, the commit, and the output of `node bin/cm.mjs setup-check`.
+    validations:
+      required: true

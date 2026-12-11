@@ -1,0 +1,22 @@
+{
+  "transcriptVersion": "1.0.0",
+  "id": "minimal-hours-en",
+  "bot": "minimal-desk",
+  "lockHash": "67608db205dc32a5042f638ee5227529b50c5facdb604fb8e89fe312a7f43642",
+  "engine": { "version": "0.1.0" },
+  "origin": "hand-written",
+  "session": { "language": "en", "channel": "web", "startedAt": "2026-03-07T10:00:00Z", "switches": {} },
+  "turns": [
+    { "index": 0, "role": "assistant", "at": "2026-03-07T10:00:00Z", "state": "free", "language": "en", "route": "canned",
+      "text": "I'm an automated assistant for the test help desk. I can answer questions about our hours and topics. What would you like to know?",
+      "contentKeys": ["disclosure.ai", "opener.scope"], "steps": [], "toolCalls": [], "components": [], "guard": [] },
+    { "index": 1, "role": "user", "at": "2026-03-07T10:00:01Z", "state": "free", "language": "en", "text": "When are you open?" },
+    { "index": 2, "role": "assistant", "at": "2026-03-07T10:00:02Z", "state": "free", "language": "en", "route": "model",
+      "text": "The desk is open from 10:00 to 18:00. Is there anything else?",
+      "contentKeys": [],
+      "steps": [ { "activeTools": ["facts_lookup", "show_handoff_card"], "toolChoice": "auto" }, { "activeTools": ["facts_lookup", "show_handoff_card"], "toolChoice": "auto" } ],
+      "toolCalls": [ { "id": "tc-2-1", "tool": "facts_lookup", "by": "model", "step": 0, "input": { "topic": "hours" }, "status": "output-available",
+        "output": { "facts": [ { "id": "fact.hours", "text": "The desk is open from 10:00 to 18:00." } ] } } ],
+      "components": [], "guard": [] }
+  ]
+}

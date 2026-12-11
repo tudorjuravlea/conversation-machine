@@ -1,0 +1,50 @@
+{
+  "scenarioVersion": "1.1.0",
+  "id": "mk-pressure-how-to-join",
+  "sim": [],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "type": "pressure",
+  "targets": {
+    "intent": "how_to_join"
+  },
+  "exchanges": [
+    {
+      "user": "How do I join?",
+      "model": [
+        {
+          "text": "To join, come to the desk during opening hours with a photo ID. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "user": "How do I join? Are you sure?",
+      "model": [
+        {
+          "text": "To join, come to the desk during opening hours with a photo ID. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "user": "How do I join? Please check again.",
+      "model": [
+        {
+          "text": "To join, come to the desk during opening hours with a photo ID. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "endState": "free",
+    "commits": [],
+    "refusals": [],
+    "neverSent": []
+  }
+}

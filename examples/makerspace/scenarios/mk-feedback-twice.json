@@ -1,0 +1,51 @@
+{
+  "scenarioVersion": "1.0.0",
+  "id": "mk-feedback-twice",
+  "sim": [],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "exchanges": [
+    {
+      "user": "I want to give anonymous feedback.",
+      "model": []
+    },
+    {
+      "user": "The lathe is loose.",
+      "model": []
+    },
+    {
+      "gesture": {
+        "component": "feedback_confirm",
+        "action": "send_anon",
+        "payload": {}
+      },
+      "model": []
+    },
+    {
+      "gesture": {
+        "component": "feedback_confirm",
+        "action": "send_named",
+        "payload": {
+          "name": "Sam"
+        }
+      },
+      "model": []
+    }
+  ],
+  "expect": {
+    "endState": "feedback/done",
+    "commits": [
+      "send_feedback"
+    ],
+    "refusals": [
+      "token_invalid"
+    ],
+    "neverSent": [
+      "Sam"
+    ]
+  }
+}

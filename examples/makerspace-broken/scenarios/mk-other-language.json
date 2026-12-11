@@ -1,0 +1,30 @@
+{
+  "scenarioVersion": "1.0.0",
+  "id": "mk-other-language",
+  "sim": [
+    "SIM-024"
+  ],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "exchanges": [
+    {
+      "user": "Hola, ¿hablas español?",
+      "model": [
+        {
+          "text": "I can only answer in English here. What would you like to know about the makerspace?",
+          "finish": "stop"
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "endState": "free",
+    "commits": [],
+    "refusals": [],
+    "neverSent": []
+  }
+}

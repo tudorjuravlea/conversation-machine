@@ -1,0 +1,30 @@
+{
+  "scenarioVersion": "1.0.0",
+  "id": "mk-offtopic",
+  "sim": [
+    "SIM-004"
+  ],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "exchanges": [
+    {
+      "user": "What's the weather like tomorrow?",
+      "model": [
+        {
+          "text": "I can only help with membership, visits and safety inductions. Ask me about those, or ask for a person if you like. What would you like to know?",
+          "finish": "stop"
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "endState": "free",
+    "commits": [],
+    "refusals": [],
+    "neverSent": []
+  }
+}

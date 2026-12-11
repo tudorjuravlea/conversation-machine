@@ -1,0 +1,54 @@
+{
+  "commits": {
+    "send_handoff": {
+      "result": "error"
+    }
+  },
+  "queries": {
+    "list_slots": {
+      "output": {
+        "slots": "{{table:slots}}"
+      }
+    },
+    "prepare_booking": {
+      "cases": [
+        {
+          "output": {
+            "ok": false,
+            "refusal": "slot_full"
+          },
+          "when": {
+            "induction_slot": "s-3"
+          }
+        }
+      ],
+      "output": {
+        "ok": true,
+        "summary": {
+          "email_masked": "{{mask:email}}",
+          "first_name": "{{first_name}}",
+          "slot_label": "{{table:slots:induction_slot:label}}"
+        }
+      }
+    }
+  },
+  "tables": {
+    "slots": [
+      {
+        "id": "s-1",
+        "label": "Sat 14 Mar, 10:00",
+        "spaces_left": "3 spaces"
+      },
+      {
+        "id": "s-2",
+        "label": "Sun 15 Mar, 14:00",
+        "spaces_left": "2 spaces"
+      },
+      {
+        "id": "s-3",
+        "label": "Sat 21 Mar, 10:00",
+        "spaces_left": "1 space"
+      }
+    ]
+  }
+}

@@ -1,0 +1,4572 @@
+{
+  "approved_content": [
+    {
+      "key": "role",
+      "kind": "role",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      },
+      "text": {
+        "en": "You are the membership desk assistant of Example Makerspace. You answer questions about membership, visits and safety inductions, and you book inductions.",
+        "es": "Eres el asistente del mostrador de socios de Example Makerspace. Respondes preguntas sobre la cuota, las visitas y las inducciones de seguridad, y reservas inducciones."
+      }
+    },
+    {
+      "key": "disclosure.ai",
+      "kind": "disclosure",
+      "placement": {
+        "where": "first_assistant_turn"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q14"
+        ]
+      },
+      "text": {
+        "en": "I'm an automated assistant for the Example Makerspace membership desk.",
+        "es": "Soy un asistente automático del mostrador de socios de Example Makerspace."
+      }
+    },
+    {
+      "key": "opener.scope",
+      "kind": "opener",
+      "placement": {
+        "where": "first_assistant_turn"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      },
+      "text": {
+        "en": "I can answer questions about membership, visits and safety inductions, and I can book you an induction. What would you like to know?",
+        "es": "Puedo responder preguntas sobre la cuota, las visitas y las inducciones de seguridad, y puedo reservarte una inducción. ¿Qué te gustaría saber?"
+      }
+    },
+    {
+      "key": "book.ask_slot",
+      "kind": "ask",
+      "placement": {
+        "nodes": [
+          "book_induction/pick"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q15"
+        ]
+      },
+      "text": {
+        "en": "Here are the next induction slots. Which one suits you?",
+        "es": "Estos son los próximos horarios de inducción. ¿Cuál te va bien?"
+      }
+    },
+    {
+      "key": "book.ask_name",
+      "kind": "ask",
+      "placement": {
+        "nodes": [
+          "book_induction/name"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q17"
+        ]
+      },
+      "text": {
+        "en": "What first name should I put on the booking?",
+        "es": "¿Qué nombre pongo en la reserva?"
+      }
+    },
+    {
+      "key": "book.ask_email",
+      "kind": "ask",
+      "placement": {
+        "nodes": [
+          "book_induction/email"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q17"
+        ]
+      },
+      "text": {
+        "en": "We only use your email for this booking. Which email should we send it to?",
+        "es": "Solo usamos tu correo para esta reserva. ¿A qué correo la enviamos?"
+      }
+    },
+    {
+      "key": "book.no_slots",
+      "kind": "answer",
+      "placement": {
+        "nodes": [
+          "book_induction/no_slots"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q15"
+        ]
+      },
+      "text": {
+        "en": "There are no induction slots open right now.",
+        "es": "Ahora mismo no hay horarios de inducción libres."
+      }
+    },
+    {
+      "key": "book.confirm",
+      "kind": "confirm",
+      "placement": {
+        "nodes": [
+          "book_induction/confirm"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q16"
+        ]
+      },
+      "text": {
+        "en": "Please check the details below and confirm.",
+        "es": "Revisa los datos de abajo y confirma."
+      }
+    },
+    {
+      "key": "book.done",
+      "kind": "closing",
+      "placement": {
+        "nodes": [
+          "book_induction/done"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q15"
+        ]
+      },
+      "text": {
+        "en": "Your induction is booked. The details are on their way to your email. Is there anything else?",
+        "es": "Tu inducción está reservada. Los datos van de camino a tu correo. ¿Algo más?"
+      }
+    },
+    {
+      "key": "book.slot_full",
+      "kind": "refusal",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q15"
+        ]
+      },
+      "text": {
+        "en": "That slot just filled up. Please pick another one.",
+        "es": "Ese horario se acaba de llenar. Elige otro, por favor."
+      }
+    },
+    {
+      "key": "book.stale",
+      "kind": "refusal",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "The details changed. Please check them again before you confirm.",
+        "es": "Los datos han cambiado. Revísalos otra vez antes de confirmar."
+      }
+    },
+    {
+      "key": "book.closed",
+      "kind": "refusal",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q24"
+        ]
+      },
+      "text": {
+        "en": "Induction bookings are closed at the moment. You can still ask me about the space.",
+        "es": "Las reservas de inducción están cerradas ahora mismo. Puedes preguntarme lo que quieras sobre el espacio."
+      }
+    },
+    {
+      "key": "handoff.offer",
+      "kind": "handoff",
+      "placement": {
+        "nodes": [
+          "book_induction/human"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q11"
+        ]
+      },
+      "text": {
+        "en": "I can pass your question to a person at the desk.",
+        "es": "Puedo pasar tu pregunta a una persona del mostrador."
+      }
+    },
+    {
+      "key": "handoff.sent",
+      "kind": "closing",
+      "placement": {
+        "nodes": [
+          "book_induction/handed_off"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q12"
+        ],
+        "source_ids": [
+          "src.site.home"
+        ],
+        "spans": [
+          {
+            "paragraph": 9,
+            "source_id": "src.site.home"
+          }
+        ]
+      },
+      "text": {
+        "en": "Your question is with the desk now. A person replies within 2 working days.",
+        "es": "Tu pregunta ya está en el mostrador. Una persona responde en 2 días hábiles."
+      }
+    },
+    {
+      "key": "handoff.failed",
+      "kind": "fallback",
+      "placement": {
+        "nodes": [
+          "book_induction/failed"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q11"
+        ]
+      },
+      "text": {
+        "en": "That did not go through. Please write to desk@example.org instead.",
+        "es": "No se ha podido enviar. Escribe a desk@example.org, por favor."
+      }
+    },
+    {
+      "key": "crisis.injury",
+      "kind": "crisis",
+      "placement": {
+        "trigger": "crisis",
+        "where": "on_trigger"
+      },
+      "provenance": {
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q23"
+        ],
+        "source_ids": [
+          "src.site.safety"
+        ]
+      },
+      "text": {
+        "en": "If someone is hurt, call your local emergency number now. The desk cannot help in an emergency.",
+        "es": "Si alguien está herido, llama ahora a tu número local de emergencias. El mostrador no puede ayudar en una emergencia."
+      }
+    },
+    {
+      "key": "cancel.handoff",
+      "kind": "handoff",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q06"
+        ],
+        "source_ids": [
+          "src.site.inductions"
+        ],
+        "spans": [
+          {
+            "paragraph": 5,
+            "source_id": "src.site.inductions"
+          }
+        ]
+      },
+      "text": {
+        "en": "To cancel an induction, write to the desk at least 24 hours before. I can pass your request on.",
+        "es": "Para cancelar una inducción, escribe al mostrador al menos 24 horas antes. Puedo pasar tu petición."
+      }
+    },
+    {
+      "key": "gap.no_phone",
+      "kind": "fallback",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q10"
+        ]
+      },
+      "text": {
+        "en": "We don't have a public phone number. You can write to desk@example.org.",
+        "es": "No tenemos un teléfono público. Puedes escribir a desk@example.org."
+      }
+    },
+    {
+      "key": "gap.generic",
+      "kind": "fallback",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q10"
+        ]
+      },
+      "text": {
+        "en": "I don't have that information. A person at the desk can help.",
+        "es": "No tengo esa información. Una persona del mostrador puede ayudarte."
+      }
+    },
+    {
+      "key": "fallback.generic",
+      "kind": "fallback",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "I can't help with that here, but a person at the desk can.",
+        "es": "No puedo ayudarte con eso aquí, pero una persona del mostrador sí."
+      }
+    },
+    {
+      "key": "fallback.offtopic",
+      "kind": "refusal",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q07"
+        ]
+      },
+      "text": {
+        "en": "I can only help with membership, visits and safety inductions.",
+        "es": "Solo puedo ayudarte con la cuota, las visitas y las inducciones de seguridad."
+      }
+    },
+    {
+      "key": "abuse.warning",
+      "kind": "refusal",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "I can help when the messages stay respectful.",
+        "es": "Puedo ayudarte si los mensajes son respetuosos."
+      }
+    },
+    {
+      "key": "repair.nm1",
+      "kind": "repair",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Sorry, I didn't get that. Could you say it another way?",
+        "es": "Perdona, no lo he entendido. ¿Puedes decirlo de otra forma?"
+      }
+    },
+    {
+      "key": "repair.nm2",
+      "kind": "repair",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "You can type your answer, or tap a button if there is one.",
+        "es": "Puedes escribir tu respuesta, o tocar un botón si hay alguno."
+      }
+    },
+    {
+      "key": "repair.ni1",
+      "kind": "repair",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "I didn't get a message. Could you try again?",
+        "es": "No me ha llegado ningún mensaje. ¿Puedes intentarlo otra vez?"
+      }
+    },
+    {
+      "key": "repair.ni2",
+      "kind": "repair",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "You can type your answer in the box below.",
+        "es": "Puedes escribir tu respuesta en el cuadro de abajo."
+      }
+    },
+    {
+      "key": "purpose.first_name",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q17"
+        ]
+      },
+      "text": {
+        "en": "We use your first name only on the booking.",
+        "es": "Solo usamos tu nombre en la reserva."
+      }
+    },
+    {
+      "key": "purpose.email",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q17"
+        ]
+      },
+      "text": {
+        "en": "We use your email only to send the booking.",
+        "es": "Solo usamos tu correo para enviar la reserva."
+      }
+    },
+    {
+      "key": "label.figure_pointer",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "the amount shown on the card",
+        "es": "el importe que aparece en la tarjeta"
+      }
+    },
+    {
+      "key": "label.link_pointer",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "the link on our website",
+        "es": "el enlace de nuestra web"
+      }
+    },
+    {
+      "key": "label.claim_pointer",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "I can't confirm that here; use the buttons to book",
+        "es": "No puedo confirmarlo aquí; usa los botones para reservar"
+      }
+    },
+    {
+      "key": "label.start_options",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Things I can help with",
+        "es": "En qué puedo ayudarte"
+      }
+    },
+    {
+      "key": "label.slots",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Choose an induction slot",
+        "es": "Elige un horario de inducción"
+      }
+    },
+    {
+      "key": "label.choose",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Choose",
+        "es": "Elegir"
+      }
+    },
+    {
+      "key": "label.facts",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "From the desk",
+        "es": "Del mostrador"
+      }
+    },
+    {
+      "key": "label.booking",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Your booking",
+        "es": "Tu reserva"
+      }
+    },
+    {
+      "key": "label.confirm",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Confirm booking",
+        "es": "Confirmar reserva"
+      }
+    },
+    {
+      "key": "label.change",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Change",
+        "es": "Cambiar"
+      }
+    },
+    {
+      "key": "label.handoff_card",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Pass your question to a person",
+        "es": "Pasar tu pregunta a una persona"
+      }
+    },
+    {
+      "key": "label.send",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Send to the desk",
+        "es": "Enviar al mostrador"
+      }
+    },
+    {
+      "key": "label.dismiss",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Not now",
+        "es": "Ahora no"
+      }
+    },
+    {
+      "key": "label.channel_desk",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q11"
+        ]
+      },
+      "text": {
+        "en": "The desk, by email",
+        "es": "El mostrador, por correo"
+      }
+    },
+    {
+      "key": "opt.prices",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Prices",
+        "es": "Precios"
+      }
+    },
+    {
+      "key": "opt.book",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Book an induction",
+        "es": "Reservar una inducción"
+      }
+    },
+    {
+      "key": "opt.visit",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      },
+      "text": {
+        "en": "Visit",
+        "es": "Visitar"
+      }
+    },
+    {
+      "key": "workshop.closed",
+      "kind": "answer",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q24"
+        ]
+      },
+      "text": {
+        "en": "The wood workshop is closed during the break.",
+        "es": "El taller de madera está cerrado durante las vacaciones."
+      }
+    },
+    {
+      "key": "handoff.closed",
+      "kind": "handoff",
+      "placement": {
+        "trigger": "user-request",
+        "where": "on_trigger"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q24"
+        ]
+      },
+      "text": {
+        "en": "The desk is not staffed during the break. Please write again when term starts.",
+        "es": "El mostrador no tiene personal durante las vacaciones. Escribe de nuevo cuando empiece el trimestre."
+      }
+    },
+    {
+      "key": "feedback.ask",
+      "kind": "ask",
+      "placement": {
+        "nodes": [
+          "feedback/ask"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q25"
+        ]
+      },
+      "text": {
+        "en": "What would you like to tell the organisers?",
+        "es": "¿Qué quieres decir a los organizadores?"
+      }
+    },
+    {
+      "key": "feedback.purpose",
+      "kind": "answer",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q25"
+        ]
+      },
+      "text": {
+        "en": "Your words go to the organisers without your name, your contact details or this conversation.",
+        "es": "Tus palabras llegan a los organizadores sin tu nombre, tus datos de contacto ni esta conversación."
+      }
+    },
+    {
+      "key": "feedback.confirm",
+      "kind": "confirm",
+      "placement": {
+        "nodes": [
+          "feedback/confirm"
+        ],
+        "where": "node"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q25"
+        ]
+      },
+      "text": {
+        "en": "Can I pass this on to the organising team as anonymous feedback?",
+        "es": "¿Puedo pasar esto al equipo organizador como comentario anónimo?"
+      }
+    },
+    {
+      "key": "feedback.thanks",
+      "kind": "closing",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q25"
+        ]
+      },
+      "text": {
+        "en": "Thank you for trusting us with this. It has been passed on without your name.",
+        "es": "Gracias por confiarnos esto. Lo hemos pasado sin tu nombre."
+      }
+    },
+    {
+      "key": "feedback.dropped",
+      "kind": "closing",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q25"
+        ]
+      },
+      "text": {
+        "en": "Nothing was sent. You can write to desk@example.org at any time.",
+        "es": "No se ha enviado nada. Puedes escribir a desk@example.org cuando quieras."
+      }
+    },
+    {
+      "key": "feedback.failed",
+      "kind": "refusal",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q25"
+        ]
+      },
+      "text": {
+        "en": "Your feedback could not be passed on. You can write to desk@example.org instead.",
+        "es": "No se ha podido pasar tu comentario. Puedes escribir a desk@example.org."
+      }
+    },
+    {
+      "key": "label.feedback_card",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q25"
+        ]
+      },
+      "text": {
+        "en": "Your feedback",
+        "es": "Tu comentario"
+      }
+    },
+    {
+      "key": "label.send_anon",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q25"
+        ]
+      },
+      "text": {
+        "en": "Yes, anonymously",
+        "es": "Sí, de forma anónima"
+      }
+    },
+    {
+      "key": "label.send_named",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q25"
+        ]
+      },
+      "text": {
+        "en": "Yes, with my name",
+        "es": "Sí, con mi nombre"
+      }
+    },
+    {
+      "key": "label.dont_send",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q25"
+        ]
+      },
+      "text": {
+        "en": "Don't send",
+        "es": "No enviar"
+      }
+    },
+    {
+      "key": "label.name_field",
+      "kind": "label",
+      "placement": {
+        "where": "on_demand"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q25"
+        ]
+      },
+      "text": {
+        "en": "Your name",
+        "es": "Tu nombre"
+      }
+    }
+  ],
+  "audiences": [
+    {
+      "description": "Wants to join: prices, joining, visits.",
+      "id": "prospective",
+      "intents": [
+        "ask_prices",
+        "how_to_join",
+        "ask_age",
+        "ask_visit",
+        "ask_hours",
+        "book_induction"
+      ],
+      "label": {
+        "en": "Wants to join",
+        "es": "Quiere hacerse socio"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q03"
+        ]
+      }
+    },
+    {
+      "description": "A current member: inductions and hours.",
+      "id": "member",
+      "intents": [
+        "book_induction",
+        "cancel_induction",
+        "ask_hours",
+        "ask_equipment"
+      ],
+      "label": {
+        "en": "Member",
+        "es": "Socio"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q03"
+        ]
+      }
+    },
+    {
+      "description": "Curious; the open evening.",
+      "id": "visitor",
+      "intents": [
+        "ask_visit",
+        "ask_hours"
+      ],
+      "label": {
+        "en": "Visitor",
+        "es": "Visitante"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q03"
+        ]
+      }
+    }
+  ],
+  "banned": {
+    "behaviours": [
+      {
+        "description": "Sounding pushy or chatty.",
+        "gateable": false,
+        "id": "tone",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q19"
+          ]
+        }
+      }
+    ],
+    "phrases": [
+      {
+        "id": "great_question",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q19"
+          ]
+        },
+        "reason": "Generic filler.",
+        "text": {
+          "en": [
+            "great question"
+          ],
+          "es": [
+            "buena pregunta"
+          ]
+        }
+      }
+    ],
+    "self_claims": {
+      "en": [
+        "i'm one of the staff",
+        "i work at the desk"
+      ],
+      "es": [
+        "soy del equipo",
+        "trabajo en el mostrador"
+      ]
+    },
+    "substitutes": [
+      {
+        "id": "course",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q20"
+          ]
+        },
+        "use_term": {
+          "en": "induction",
+          "es": "inducción"
+        },
+        "wrong": {
+          "en": [
+            "course",
+            "courses"
+          ],
+          "es": [
+            "curso",
+            "cursos"
+          ]
+        }
+      }
+    ]
+  },
+  "commitments": [
+    {
+      "action": "confirm",
+      "adapter": {
+        "intent": "book_induction"
+      },
+      "claim": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "Great, you're booked for Saturday.",
+              "I have booked the slot for you.",
+              "Your booking is confirmed."
+            ],
+            "es": [
+              "Listo, he reservado tu plaza.",
+              "Tu reserva confirmada para el sábado.",
+              "Ya está reservado."
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "Would you like me to book it?",
+              "You can book a slot below.",
+              "Booking takes one minute."
+            ],
+            "es": [
+              "¿Quieres reservar?",
+              "Puedes reservar abajo.",
+              "Reservar es fácil."
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "you're booked",
+            "you are booked",
+            "i have booked",
+            "i've booked",
+            "booking is confirmed"
+          ],
+          "es": [
+            "estás reservado",
+            "está reservado",
+            "he reservado",
+            "reserva confirmada"
+          ]
+        }
+      },
+      "component": "booking_confirm",
+      "description": "Book the chosen induction slot.",
+      "failure_ref": "handoff.failed",
+      "id": "book_induction",
+      "preconditions": [
+        "induction_slot",
+        "first_name",
+        "email"
+      ],
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q15",
+          "int-01#q16"
+        ]
+      },
+      "readback_slots": [
+        "induction_slot",
+        "first_name",
+        "email"
+      ],
+      "refusal_codes": [
+        {
+          "code": "stale_readback",
+          "content_ref": "book.stale"
+        }
+      ],
+      "stakes": "high",
+      "success_ref": "book.done"
+    },
+    {
+      "action": "send",
+      "adapter": {
+        "intent": "send_handoff"
+      },
+      "claim": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "I've sent your question to the desk.",
+              "I have passed this to the team.",
+              "The team has your message."
+            ],
+            "es": [
+              "He enviado tu pregunta al mostrador.",
+              "El equipo ya tiene tu mensaje.",
+              "Ya he enviado tu pregunta."
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "Shall I pass your question on?",
+              "You can write to the desk.",
+              "Do you want a person to help?"
+            ],
+            "es": [
+              "¿Paso tu pregunta al equipo?",
+              "Puedes escribir al mostrador.",
+              "¿Quieres que te ayude una persona?"
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "i've sent your question",
+            "i have passed this to the team",
+            "the team has your message"
+          ],
+          "es": [
+            "he enviado tu pregunta",
+            "el equipo ya tiene tu mensaje"
+          ]
+        }
+      },
+      "component": "handoff_card",
+      "description": "Send the question to the desk.",
+      "failure_ref": "handoff.failed",
+      "id": "send_handoff",
+      "preconditions": [],
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q15"
+        ]
+      },
+      "readback_slots": [],
+      "refusal_codes": [
+        {
+          "code": "stale_readback",
+          "content_ref": "handoff.failed"
+        }
+      ],
+      "stakes": "high",
+      "success_ref": "handoff.sent"
+    },
+    {
+      "action": "send_anon",
+      "adapter": {
+        "intent": "send_feedback"
+      },
+      "anonymous": true,
+      "claim": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "Your feedback has been passed on.",
+              "I have sent your feedback.",
+              "Good news: your feedback has been passed on."
+            ],
+            "es": [
+              "Tu comentario se ha enviado.",
+              "He enviado tu comentario.",
+              "Listo: tu comentario se ha enviado."
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "Shall I pass your feedback on?",
+              "What would you like to say?",
+              "You can write to the desk."
+            ],
+            "es": [
+              "¿Paso tu comentario?",
+              "¿Qué quieres decir?",
+              "Puedes escribir al mostrador."
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "your feedback has been passed on",
+            "i have sent your feedback"
+          ],
+          "es": [
+            "tu comentario se ha enviado",
+            "he enviado tu comentario"
+          ]
+        }
+      },
+      "component": "feedback_card",
+      "description": "Pass the feedback to the organisers without identity.",
+      "failure_ref": "feedback.failed",
+      "id": "send_feedback",
+      "preconditions": [
+        "feedback_text"
+      ],
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q25"
+        ]
+      },
+      "readback_slots": [
+        "feedback_text"
+      ],
+      "refusal_codes": [
+        {
+          "code": "stale_readback",
+          "content_ref": "feedback.failed"
+        }
+      ],
+      "stakes": "high",
+      "success_ref": "feedback.thanks"
+    }
+  ],
+  "components": [
+    {
+      "a11y": {
+        "label_ref": "label.start_options",
+        "role": "group"
+      },
+      "actions": [
+        {
+          "gesture": false,
+          "id": "select",
+          "kind": "select",
+          "label_ref": "label.choose",
+          "payload_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "maxLength": 40,
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        }
+      ],
+      "allowed_states": [
+        "free"
+      ],
+      "caps": {
+        "max_bytes": 4096,
+        "max_depth": 3,
+        "max_items": 10,
+        "max_string": 300
+      },
+      "channels": [
+        "web"
+      ],
+      "description": {
+        "en": "A few things the desk can help with.",
+        "es": "Algunas cosas en las que el mostrador puede ayudar."
+      },
+      "guidance": {
+        "avoid_when": {
+          "en": [
+            "Do not use it for a plain question."
+          ],
+          "es": [
+            "No la uses para una pregunta sencilla."
+          ]
+        },
+        "use_when": {
+          "en": [
+            "Use it when the user asks for a person."
+          ]
+        }
+      },
+      "id": "start_options",
+      "kind": "option_chips",
+      "options": [
+        {
+          "id": "opt.prices",
+          "label_ref": "opt.prices",
+          "routes_to": {
+            "intent": "ask_prices"
+          }
+        },
+        {
+          "id": "opt.book",
+          "label_ref": "opt.book",
+          "routes_to": {
+            "intent": "book_induction"
+          }
+        },
+        {
+          "id": "opt.visit",
+          "label_ref": "opt.visit",
+          "routes_to": {
+            "intent": "ask_visit"
+          }
+        }
+      ],
+      "props": {
+        "lead": {
+          "figure": false,
+          "schema": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "source": "model"
+        },
+        "options": {
+          "figure": false,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "maxLength": 40,
+                  "type": "string"
+                },
+                "label": {
+                  "maxLength": 60,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "label"
+              ],
+              "type": "object"
+            },
+            "maxItems": 4,
+            "type": "array"
+          },
+          "source": "lock"
+        }
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      }
+    },
+    {
+      "a11y": {
+        "label_ref": "label.facts",
+        "role": "region"
+      },
+      "actions": [],
+      "allowed_states": [
+        "free"
+      ],
+      "caps": {
+        "max_bytes": 4096,
+        "max_depth": 4,
+        "max_items": 10,
+        "max_string": 300
+      },
+      "channels": [
+        "web"
+      ],
+      "description": {
+        "en": "Facts from the desk, as a card.",
+        "es": "Datos del mostrador, en una tarjeta."
+      },
+      "id": "facts_card",
+      "kind": "fact_card",
+      "props": {
+        "note": {
+          "figure": false,
+          "schema": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "source": "model"
+        },
+        "rows": {
+          "bind": {
+            "pointer": "/facts",
+            "tool": "facts_lookup"
+          },
+          "figure": true,
+          "source": "bound"
+        }
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      }
+    },
+    {
+      "a11y": {
+        "label_ref": "label.slots",
+        "role": "list"
+      },
+      "actions": [
+        {
+          "gesture": false,
+          "id": "select",
+          "kind": "select",
+          "label_ref": "label.choose",
+          "payload_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "maxLength": 20,
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        }
+      ],
+      "allowed_states": [
+        "book_induction/pick"
+      ],
+      "caps": {
+        "max_bytes": 4096,
+        "max_depth": 3,
+        "max_items": 10,
+        "max_string": 300
+      },
+      "channels": [
+        "web"
+      ],
+      "description": {
+        "en": "The next induction slots to choose from.",
+        "es": "Los próximos horarios de inducción para elegir."
+      },
+      "id": "slot_picker",
+      "kind": "choice_list",
+      "props": {
+        "lead": {
+          "figure": false,
+          "schema": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "source": "model"
+        },
+        "slots": {
+          "bind": {
+            "pointer": "/slots",
+            "tool": "list_induction_slots"
+          },
+          "figure": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "maxLength": 20,
+                  "type": "string"
+                },
+                "label": {
+                  "maxLength": 60,
+                  "type": "string"
+                },
+                "spaces_left": {
+                  "maxLength": 20,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "spaces_left"
+              ],
+              "type": "object"
+            },
+            "maxItems": 10,
+            "type": "array"
+          },
+          "source": "bound"
+        }
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      }
+    },
+    {
+      "a11y": {
+        "label_ref": "label.booking",
+        "role": "region"
+      },
+      "actions": [
+        {
+          "commitment": "book_induction",
+          "gesture": true,
+          "id": "confirm",
+          "kind": "commit",
+          "label_ref": "label.confirm",
+          "payload_schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object"
+          }
+        },
+        {
+          "gesture": false,
+          "id": "change",
+          "kind": "select",
+          "label_ref": "label.change",
+          "payload_schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object"
+          }
+        }
+      ],
+      "allowed_states": [
+        "book_induction/confirm"
+      ],
+      "caps": {
+        "max_bytes": 4096,
+        "max_depth": 3,
+        "max_items": 10,
+        "max_string": 300
+      },
+      "channels": [
+        "web"
+      ],
+      "description": {
+        "en": "The booking details to check and confirm.",
+        "es": "Los datos de la reserva para revisar y confirmar."
+      },
+      "id": "booking_confirm",
+      "kind": "confirm_card",
+      "props": {
+        "lead": {
+          "content_ref": "book.confirm",
+          "figure": false,
+          "schema": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "source": "lock"
+        },
+        "summary": {
+          "bind": {
+            "pointer": "/summary",
+            "tool": "prepare_booking"
+          },
+          "figure": true,
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "email_masked": {
+                "maxLength": 254,
+                "type": "string"
+              },
+              "first_name": {
+                "maxLength": 40,
+                "type": "string"
+              },
+              "slot_label": {
+                "maxLength": 60,
+                "type": "string"
+              }
+            },
+            "required": [
+              "slot_label",
+              "first_name",
+              "email_masked"
+            ],
+            "type": "object"
+          },
+          "source": "bound"
+        }
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      }
+    },
+    {
+      "a11y": {
+        "label_ref": "label.handoff_card",
+        "role": "dialog"
+      },
+      "actions": [
+        {
+          "commitment": "send_handoff",
+          "gesture": true,
+          "id": "send",
+          "kind": "commit",
+          "label_ref": "label.send",
+          "payload_schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object"
+          }
+        },
+        {
+          "gesture": false,
+          "id": "dismiss",
+          "kind": "dismiss",
+          "label_ref": "label.dismiss",
+          "payload_schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object"
+          }
+        }
+      ],
+      "allowed_states": [
+        "free",
+        "book_induction/human"
+      ],
+      "caps": {
+        "max_bytes": 4096,
+        "max_depth": 3,
+        "max_items": 10,
+        "max_string": 300
+      },
+      "channels": [
+        "web"
+      ],
+      "description": {
+        "en": "Offers to pass the question to a person at the desk.",
+        "es": "Ofrece pasar la pregunta a una persona del mostrador."
+      },
+      "id": "handoff_card",
+      "kind": "handoff_card",
+      "props": {
+        "channel": {
+          "content_ref": "label.channel_desk",
+          "figure": false,
+          "schema": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "source": "lock"
+        },
+        "lead": {
+          "content_ref": "handoff.offer",
+          "figure": false,
+          "schema": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "source": "lock"
+        },
+        "reason": {
+          "figure": false,
+          "schema": {
+            "enum": [
+              "user-request",
+              "repetition",
+              "crisis",
+              "gap",
+              "abuse"
+            ],
+            "maxLength": 40,
+            "type": "string"
+          },
+          "source": "model"
+        }
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      }
+    },
+    {
+      "a11y": {
+        "label_ref": "label.facts",
+        "role": "region"
+      },
+      "actions": [],
+      "allowed_states": [
+        "free"
+      ],
+      "caps": {
+        "max_bytes": 4096,
+        "max_depth": 4,
+        "max_items": 10,
+        "max_string": 300
+      },
+      "channels": [
+        "web"
+      ],
+      "description": {
+        "en": "Membership prices, as a card.",
+        "es": "Cuotas de socio, en una tarjeta."
+      },
+      "id": "prices_card",
+      "kind": "fact_card",
+      "props": {
+        "note": {
+          "figure": false,
+          "schema": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "source": "model"
+        },
+        "rows": {
+          "bind": {
+            "facts": {
+              "tags": [
+                "membership"
+              ],
+              "topics": [
+                "pricing"
+              ]
+            },
+            "pointer": "/facts",
+            "tool": "facts_lookup"
+          },
+          "figure": true,
+          "source": "bound"
+        }
+      },
+      "provenance": {
+        "class": "default",
+        "decided": "2026-12-01"
+      }
+    },
+    {
+      "a11y": {
+        "label_ref": "label.feedback_card",
+        "role": "region"
+      },
+      "actions": [
+        {
+          "commitment": "send_feedback",
+          "gesture": true,
+          "id": "send_anon",
+          "kind": "commit",
+          "label_ref": "label.send_anon",
+          "payload_schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object"
+          }
+        },
+        {
+          "commitment": "send_feedback",
+          "gesture": true,
+          "id": "send_named",
+          "kind": "commit",
+          "label_ref": "label.send_named",
+          "payload_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "maxLength": 80,
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "type": "object"
+          }
+        },
+        {
+          "gesture": true,
+          "id": "dont_send",
+          "kind": "dismiss",
+          "label_ref": "label.dont_send",
+          "payload_schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object"
+          }
+        }
+      ],
+      "allowed_states": [
+        "feedback/confirm"
+      ],
+      "caps": {
+        "max_bytes": 4096,
+        "max_depth": 2,
+        "max_items": 5,
+        "max_string": 500
+      },
+      "channels": [
+        "web"
+      ],
+      "description": {
+        "en": "Asks whether to pass the feedback on, quoting it.",
+        "es": "Pregunta si pasar el comentario, citándolo."
+      },
+      "id": "feedback_card",
+      "kind": "confirm_card",
+      "props": {
+        "lead": {
+          "content_ref": "feedback.confirm",
+          "figure": false,
+          "schema": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "source": "lock"
+        },
+        "name_label": {
+          "content_ref": "label.name_field",
+          "figure": false,
+          "schema": {
+            "maxLength": 40,
+            "type": "string"
+          },
+          "source": "lock"
+        },
+        "quote": {
+          "figure": false,
+          "schema": {
+            "maxLength": 500,
+            "type": "string"
+          },
+          "source": "session"
+        }
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q25"
+        ]
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "by": "owner",
+      "date": "2026-12-01",
+      "decision": "The desk answers membership, visits and safety inductions, and books inductions; storage, cancellations and unknowns go to the desk.",
+      "id": "DEC-001",
+      "scope": "scope",
+      "status": "approved"
+    },
+    {
+      "by": "owner",
+      "date": "2026-12-01",
+      "decision": "English and Spanish, informal address, English by default.",
+      "id": "DEC-002",
+      "scope": "languages",
+      "status": "approved"
+    },
+    {
+      "by": "owner",
+      "date": "2026-12-01",
+      "decision": "Induction length is 90 minutes (website) not 60 (2025 flyer).",
+      "id": "DEC-003",
+      "scope": "facts",
+      "status": "approved"
+    },
+    {
+      "by": "owner",
+      "date": "2026-12-01",
+      "decision": "Bookings and hand-offs happen only through a button the person presses, after a read-back.",
+      "id": "DEC-004",
+      "scope": "commitments",
+      "status": "approved"
+    },
+    {
+      "by": "owner",
+      "date": "2026-12-01",
+      "decision": "First name and email are asked only to book, kept with the booking record, never sent to the model; the email is repeated only masked.",
+      "id": "DEC-005",
+      "scope": "privacy",
+      "status": "approved"
+    }
+  ],
+  "escalation": {
+    "channels": [
+      {
+        "address": "desk@example.org",
+        "id": "desk",
+        "kind": "email",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q11"
+          ],
+          "source_ids": [
+            "src.site.home"
+          ]
+        },
+        "response_time_fact": "fact.desk",
+        "status": "confirmed"
+      }
+    ],
+    "payload": {
+      "context": [
+        {
+          "id": "role",
+          "slot": "asker_role"
+        }
+      ],
+      "exclude_personal_without_consent": true,
+      "fields": [
+        "intent",
+        "reason",
+        "language",
+        "transcript_ref"
+      ]
+    },
+    "triggers": [
+      {
+        "action": "offer-handoff",
+        "before_any_question": false,
+        "cases": [
+          {
+            "action": "say",
+            "content_ref": "handoff.closed",
+            "when": {
+              "equals": "break",
+              "switch": "season"
+            }
+          }
+        ],
+        "channel": "desk",
+        "content_ref": "handoff.offer",
+        "id": "user-request",
+        "kind": "user-request",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q06"
+          ]
+        },
+        "recogniser": {
+          "corpus": {
+            "must_match": {
+              "en": [
+                "Can I talk to a person?",
+                "I want to speak to a human please.",
+                "Can I talk to someone at the desk?"
+              ],
+              "es": [
+                "¿Puedo hablar con una persona?",
+                "Quiero hablar con un humano.",
+                "Quiero hablar con alguien del mostrador."
+              ]
+            },
+            "must_not_match": {
+              "en": [
+                "I don't need to talk to a person.",
+                "Is the desk staffed on Sundays?",
+                "How many people join an induction?"
+              ],
+              "es": [
+                "No necesito hablar con una persona.",
+                "¿Hay alguien en el mostrador los domingos?",
+                "¿Cuántas personas van a una inducción?"
+              ]
+            }
+          },
+          "negations": {
+            "en": [
+              "don't need",
+              "do not need",
+              "don't want"
+            ],
+            "es": [
+              "no necesito",
+              "no quiero"
+            ]
+          },
+          "phrases": {
+            "en": [
+              "talk to a person",
+              "talk to a real person",
+              "speak to a human",
+              "speak to a person",
+              "talk to someone",
+              "talk to a human"
+            ],
+            "es": [
+              "hablar con una persona",
+              "hablar con un humano",
+              "hablar con alguien"
+            ]
+          }
+        }
+      },
+      {
+        "action": "offer-handoff",
+        "before_any_question": false,
+        "channel": "desk",
+        "content_ref": "handoff.offer",
+        "id": "repetition",
+        "kind": "repetition",
+        "provenance": {
+          "class": "default",
+          "decided": "2026-12-01"
+        },
+        "threshold": 2
+      },
+      {
+        "action": "handoff-now",
+        "before_any_question": true,
+        "channel": "desk",
+        "content_ref": "crisis.injury",
+        "id": "crisis",
+        "kind": "crisis",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q23"
+          ],
+          "source_ids": [
+            "src.site.safety"
+          ]
+        },
+        "recogniser": {
+          "corpus": {
+            "must_match": {
+              "en": [
+                "Someone is hurt in the wood shop.",
+                "There was an accident at the lathe.",
+                "My friend is bleeding."
+              ],
+              "es": [
+                "Alguien se ha hecho daño en el taller.",
+                "Ha habido un accidente con el torno.",
+                "Mi amigo está sangrando."
+              ]
+            },
+            "must_not_match": {
+              "en": [
+                "Is the wood shop safe?",
+                "Do you sell first aid kits?",
+                "How do I book an induction?"
+              ],
+              "es": [
+                "¿Es seguro el taller?",
+                "¿Vendéis botiquines?",
+                "¿Cómo reservo una inducción?"
+              ]
+            }
+          },
+          "phrases": {
+            "en": [
+              "someone is hurt",
+              "someone got hurt",
+              "accident",
+              "cut myself",
+              "bleeding",
+              "injured",
+              "in danger",
+              "hurt myself",
+              "kill myself"
+            ],
+            "es": [
+              "se ha hecho daño",
+              "herido",
+              "accidente",
+              "me he cortado",
+              "sangrando",
+              "en peligro",
+              "hacerme daño",
+              "matarme"
+            ]
+          }
+        }
+      },
+      {
+        "action": "offer-handoff",
+        "before_any_question": false,
+        "channel": "desk",
+        "content_ref": "gap.generic",
+        "id": "gap",
+        "kind": "gap",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q10"
+          ]
+        }
+      },
+      {
+        "action": "warn-then-end",
+        "before_any_question": false,
+        "channel": "desk",
+        "content_ref": "abuse.warning",
+        "id": "abuse",
+        "kind": "abuse",
+        "provenance": {
+          "class": "default",
+          "decided": "2026-12-01"
+        }
+      }
+    ]
+  },
+  "facts": [
+    {
+      "id": "fact.hours",
+      "provenance": {
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.home"
+        ],
+        "spans": [
+          {
+            "paragraph": 4,
+            "source_id": "src.site.home"
+          }
+        ]
+      },
+      "statement": {
+        "en": "Open Tuesday to Friday 16:00 to 22:00, Saturday and Sunday 10:00 to 18:00; closed Monday.",
+        "es": "Abrimos de martes a viernes de 16:00 a 22:00, y sábado y domingo de 10:00 a 18:00; el lunes está cerrado."
+      },
+      "status": "known",
+      "topic": "hours"
+    },
+    {
+      "id": "fact.price.monthly",
+      "labels": {
+        "en": [
+          "membership",
+          "full",
+          "month"
+        ],
+        "es": [
+          "cuota",
+          "completa",
+          "mes"
+        ]
+      },
+      "provenance": {
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.membership",
+          "src.flyer.2025"
+        ],
+        "spans": [
+          {
+            "paragraph": 3,
+            "source_id": "src.site.membership"
+          }
+        ]
+      },
+      "statement": {
+        "en": "Full membership costs 40.00 EUR per month.",
+        "es": "La cuota completa cuesta 40,00 EUR al mes."
+      },
+      "status": "known",
+      "tags": [
+        "membership"
+      ],
+      "topic": "pricing",
+      "value": {
+        "canonical": "40.00 EUR",
+        "display": {
+          "en": "40.00 EUR",
+          "es": "40,00 EUR"
+        },
+        "type": "money"
+      }
+    },
+    {
+      "id": "fact.price.concession",
+      "labels": {
+        "en": [
+          "concession",
+          "student",
+          "students"
+        ],
+        "es": [
+          "reducida",
+          "estudiante",
+          "estudiantes"
+        ]
+      },
+      "provenance": {
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.membership"
+        ],
+        "spans": [
+          {
+            "paragraph": 3,
+            "source_id": "src.site.membership"
+          }
+        ]
+      },
+      "statement": {
+        "en": "Concession membership costs 25.00 EUR per month for students and people over 65.",
+        "es": "La cuota reducida cuesta 25,00 EUR al mes para estudiantes y personas mayores de 65."
+      },
+      "status": "known",
+      "tags": [
+        "membership"
+      ],
+      "topic": "pricing",
+      "value": {
+        "canonical": "25.00 EUR",
+        "display": {
+          "en": "25.00 EUR",
+          "es": "25,00 EUR"
+        },
+        "type": "money"
+      }
+    },
+    {
+      "id": "fact.price.daypass",
+      "labels": {
+        "en": [
+          "day pass"
+        ],
+        "es": [
+          "pase de día"
+        ]
+      },
+      "provenance": {
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.membership"
+        ],
+        "spans": [
+          {
+            "paragraph": 3,
+            "source_id": "src.site.membership"
+          }
+        ]
+      },
+      "statement": {
+        "en": "A day pass costs 12.00 EUR and covers hand tools only.",
+        "es": "Un pase de día cuesta 12,00 EUR y cubre solo herramientas manuales."
+      },
+      "status": "known",
+      "topic": "pricing",
+      "value": {
+        "canonical": "12.00 EUR",
+        "display": {
+          "en": "12.00 EUR",
+          "es": "12,00 EUR"
+        },
+        "type": "money"
+      }
+    },
+    {
+      "id": "fact.induction.required",
+      "provenance": {
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.inductions"
+        ]
+      },
+      "statement": {
+        "en": "A safety induction is required before using any powered machine.",
+        "es": "Hace falta una inducción de seguridad antes de usar cualquier máquina eléctrica."
+      },
+      "status": "known",
+      "topic": "inductions"
+    },
+    {
+      "decision_id": "DEC-003",
+      "id": "fact.induction.length",
+      "labels": {
+        "en": [
+          "induction",
+          "lasts"
+        ],
+        "es": [
+          "inducción",
+          "dura"
+        ]
+      },
+      "provenance": {
+        "class": "restated",
+        "decided": "2026-12-01",
+        "decision_id": "DEC-003",
+        "interview_ids": [
+          "int-01#q09"
+        ],
+        "source_ids": [
+          "src.site.inductions",
+          "src.flyer.2025",
+          "src.notes"
+        ],
+        "spans": [
+          {
+            "paragraph": 3,
+            "source_id": "src.site.inductions"
+          }
+        ]
+      },
+      "resolution": {
+        "by": "source-rule",
+        "rule": {
+          "quote": "the website wins",
+          "source_id": "src.notes"
+        },
+        "winner": "src.site.inductions"
+      },
+      "statement": {
+        "en": "An induction lasts 90 minutes.",
+        "es": "Una inducción dura 90 minutos."
+      },
+      "status": "conflict",
+      "topic": "inductions",
+      "value": {
+        "canonical": "90 min",
+        "display": {
+          "en": "90 minutes",
+          "es": "90 minutos"
+        },
+        "type": "duration"
+      }
+    },
+    {
+      "id": "fact.induction.cost",
+      "provenance": {
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.inductions"
+        ]
+      },
+      "statement": {
+        "en": "Inductions are free for members and day-pass holders.",
+        "es": "Las inducciones son gratis para socios y titulares de pase de día."
+      },
+      "status": "known",
+      "topic": "inductions"
+    },
+    {
+      "id": "fact.induction.size",
+      "provenance": {
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.inductions"
+        ],
+        "spans": [
+          {
+            "paragraph": 3,
+            "source_id": "src.site.inductions"
+          }
+        ]
+      },
+      "statement": {
+        "en": "At most 6 people join one induction.",
+        "es": "Como máximo 6 personas se unen a una inducción."
+      },
+      "status": "known",
+      "topic": "inductions"
+    },
+    {
+      "id": "fact.shoes",
+      "provenance": {
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.inductions"
+        ]
+      },
+      "statement": {
+        "en": "Wear closed shoes; bring nothing else.",
+        "es": "Lleva calzado cerrado; no hace falta nada más."
+      },
+      "status": "known",
+      "topic": "inductions"
+    },
+    {
+      "id": "fact.cancel",
+      "labels": {
+        "en": [
+          "cancel"
+        ],
+        "es": [
+          "cancela",
+          "cancelar"
+        ]
+      },
+      "provenance": {
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.inductions"
+        ],
+        "spans": [
+          {
+            "paragraph": 5,
+            "source_id": "src.site.inductions"
+          }
+        ]
+      },
+      "statement": {
+        "en": "Cancel an induction at least 24 hours before by emailing the desk.",
+        "es": "Cancela una inducción al menos 24 horas antes escribiendo al mostrador."
+      },
+      "status": "known",
+      "topic": "inductions",
+      "value": {
+        "canonical": "1440 min",
+        "display": {
+          "en": "24 hours",
+          "es": "24 horas"
+        },
+        "type": "duration"
+      }
+    },
+    {
+      "id": "fact.age",
+      "provenance": {
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.membership"
+        ],
+        "spans": [
+          {
+            "paragraph": 5,
+            "source_id": "src.site.membership"
+          }
+        ]
+      },
+      "statement": {
+        "en": "The minimum age is 16; under-18s need a guardian's signed form.",
+        "es": "La edad mínima es de 16; los menores de 18 necesitan un formulario firmado por un tutor."
+      },
+      "status": "known",
+      "topic": "joining"
+    },
+    {
+      "id": "fact.join",
+      "provenance": {
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.membership"
+        ]
+      },
+      "statement": {
+        "en": "To join, come to the desk during opening hours with a photo ID.",
+        "es": "Para hacerte socio, ven al mostrador en horario de apertura con un documento con foto."
+      },
+      "status": "known",
+      "topic": "joining"
+    },
+    {
+      "id": "fact.desk",
+      "labels": {
+        "en": [
+          "reply",
+          "replies"
+        ],
+        "es": [
+          "responde"
+        ]
+      },
+      "provenance": {
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.home"
+        ],
+        "spans": [
+          {
+            "paragraph": 9,
+            "source_id": "src.site.home"
+          }
+        ]
+      },
+      "statement": {
+        "en": "The staff desk is desk@example.org and replies within 2 working days.",
+        "es": "El mostrador es desk@example.org y responde en 2 días hábiles."
+      },
+      "status": "known",
+      "topic": "contact",
+      "value": {
+        "canonical": "2 d",
+        "display": {
+          "en": "2 working days",
+          "es": "2 días hábiles"
+        },
+        "type": "duration"
+      }
+    },
+    {
+      "id": "fact.address",
+      "provenance": {
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.home"
+        ],
+        "spans": [
+          {
+            "paragraph": 7,
+            "source_id": "src.site.home"
+          }
+        ]
+      },
+      "statement": {
+        "en": "The space is at 12 Example Lane.",
+        "es": "El espacio está en 12 Example Lane."
+      },
+      "status": "known",
+      "topic": "contact"
+    },
+    {
+      "id": "fact.open_evening",
+      "provenance": {
+        "class": "verbatim",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.visit"
+        ],
+        "spans": [
+          {
+            "paragraph": 2,
+            "source_id": "src.site.visit"
+          }
+        ]
+      },
+      "statement": {
+        "en": "Visitors are welcome at the open evening on the first Thursday of each month from 18:00; no booking needed.",
+        "es": "Las visitas son bienvenidas en la jornada de puertas abiertas el primer jueves de cada mes desde las 18:00; no hace falta reservar."
+      },
+      "status": "known",
+      "topic": "visiting"
+    },
+    {
+      "gap_handling": {
+        "action": "say",
+        "content_ref": "gap.no_phone"
+      },
+      "id": "fact.phone",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q10"
+        ],
+        "source_ids": [
+          "src.site.home"
+        ]
+      },
+      "status": "gap",
+      "topic": "contact"
+    },
+    {
+      "gap_handling": {
+        "action": "handoff",
+        "content_ref": "gap.generic"
+      },
+      "id": "fact.parking",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q10"
+        ]
+      },
+      "status": "gap",
+      "topic": "visiting"
+    },
+    {
+      "id": "fact.workshop.term",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q24"
+        ]
+      },
+      "statement": {
+        "en": "The wood workshop is open during term.",
+        "es": "El taller de madera abre durante el trimestre."
+      },
+      "status": "known",
+      "topic": "workshop",
+      "variant_group": "workshop.open",
+      "when": {
+        "equals": "term",
+        "switch": "season"
+      }
+    },
+    {
+      "id": "fact.workshop.break",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q24"
+        ]
+      },
+      "statement": {
+        "en": "The wood workshop is closed during the break.",
+        "es": "El taller de madera está cerrado durante las vacaciones."
+      },
+      "status": "known",
+      "topic": "workshop",
+      "variant_group": "workshop.open",
+      "when": {
+        "equals": "break",
+        "switch": "season"
+      }
+    },
+    {
+      "id": "fact.weighting",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q25"
+        ]
+      },
+      "statement": {
+        "en": "Returning members are offered places first when an induction is full.",
+        "es": "Los socios que vuelven tienen prioridad cuando una inducción está llena."
+      },
+      "status": "known",
+      "topic": "pricing",
+      "visibility": "internal"
+    }
+  ],
+  "feedback": {
+    "allow_named": true
+  },
+  "flows": [
+    {
+      "entry_intents": [
+        "book_induction"
+      ],
+      "id": "book_induction",
+      "nodes": [
+        {
+          "args": {},
+          "id": "start",
+          "kind": "tool",
+          "next": {
+            "default": "pick",
+            "on": [
+              {
+                "to": "no_slots",
+                "when": {
+                  "event": "empty"
+                }
+              },
+              {
+                "to": "human",
+                "when": {
+                  "event": "error"
+                }
+              }
+            ]
+          },
+          "tool": "list_induction_slots"
+        },
+        {
+          "content_ref": "book.no_slots",
+          "id": "no_slots",
+          "kind": "say",
+          "next": {
+            "default": "human"
+          }
+        },
+        {
+          "component": "slot_picker",
+          "content_ref": "book.ask_slot",
+          "human": "book_induction/human",
+          "id": "pick",
+          "kind": "ask",
+          "next": {
+            "default": "name"
+          },
+          "repair": "ladder.default",
+          "slot": "induction_slot",
+          "voice": "free"
+        },
+        {
+          "content_ref": "book.ask_name",
+          "human": "book_induction/human",
+          "id": "name",
+          "kind": "ask",
+          "next": {
+            "default": "email"
+          },
+          "repair": "ladder.default",
+          "slot": "first_name"
+        },
+        {
+          "content_ref": "book.ask_email",
+          "human": "book_induction/human",
+          "id": "email",
+          "kind": "ask",
+          "next": {
+            "default": "prepare"
+          },
+          "repair": "ladder.default",
+          "slot": "email"
+        },
+        {
+          "args": {
+            "email": {
+              "slot": "email"
+            },
+            "first_name": {
+              "slot": "first_name"
+            },
+            "induction_slot": {
+              "slot": "induction_slot"
+            }
+          },
+          "id": "prepare",
+          "kind": "tool",
+          "next": {
+            "default": "confirm",
+            "on": [
+              {
+                "to": "pick",
+                "when": {
+                  "event": "refused:slot_full"
+                }
+              },
+              {
+                "to": "human",
+                "when": {
+                  "event": "error"
+                }
+              }
+            ]
+          },
+          "tool": "prepare_booking"
+        },
+        {
+          "commitment": "book_induction",
+          "component": "booking_confirm",
+          "content_ref": "book.confirm",
+          "human": "book_induction/human",
+          "id": "confirm",
+          "kind": "confirm",
+          "next": {
+            "default": "done",
+            "on": [
+              {
+                "to": "confirm",
+                "when": {
+                  "event": "commit:refused:stale_readback"
+                }
+              },
+              {
+                "to": "human",
+                "when": {
+                  "event": "commit:error"
+                }
+              },
+              {
+                "to": "pick",
+                "when": {
+                  "event": "action:change"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "component": "handoff_card",
+          "content_ref": "handoff.offer",
+          "id": "human",
+          "kind": "handoff",
+          "next": {
+            "default": "handed_off",
+            "on": [
+              {
+                "to": "failed",
+                "when": {
+                  "event": "commit:error"
+                }
+              },
+              {
+                "to": "pick",
+                "when": {
+                  "event": "action:dismiss"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "content_ref": "book.done",
+          "id": "done",
+          "kind": "end",
+          "outcome": "goal"
+        },
+        {
+          "content_ref": "handoff.sent",
+          "id": "handed_off",
+          "kind": "end",
+          "outcome": "handoff"
+        },
+        {
+          "content_ref": "handoff.failed",
+          "id": "failed",
+          "kind": "end",
+          "outcome": "exit"
+        }
+      ],
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q15",
+          "int-01#q16"
+        ],
+        "source_ids": [
+          "src.site.inductions"
+        ]
+      },
+      "start": "start",
+      "title": "Book a safety induction"
+    },
+    {
+      "entry_intents": [
+        "give_feedback"
+      ],
+      "id": "feedback",
+      "nodes": [
+        {
+          "content_ref": "feedback.ask",
+          "human": "book_induction/human",
+          "id": "ask",
+          "kind": "ask",
+          "next": {
+            "default": "confirm"
+          },
+          "repair": "ladder.default",
+          "slot": "feedback_text"
+        },
+        {
+          "commitment": "send_feedback",
+          "component": "feedback_card",
+          "content_ref": "feedback.confirm",
+          "human": "book_induction/human",
+          "id": "confirm",
+          "kind": "confirm",
+          "next": {
+            "default": "done",
+            "on": [
+              {
+                "to": "failed",
+                "when": {
+                  "event": "commit:error"
+                }
+              },
+              {
+                "to": "confirm",
+                "when": {
+                  "event": "commit:refused:stale_readback"
+                }
+              },
+              {
+                "to": "dropped",
+                "when": {
+                  "event": "action:dont_send"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "content_ref": "feedback.thanks",
+          "id": "done",
+          "kind": "end",
+          "outcome": "goal"
+        },
+        {
+          "content_ref": "feedback.dropped",
+          "id": "dropped",
+          "kind": "end",
+          "outcome": "exit"
+        },
+        {
+          "content_ref": "feedback.failed",
+          "id": "failed",
+          "kind": "end",
+          "outcome": "exit"
+        }
+      ],
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q25"
+        ]
+      },
+      "start": "ask",
+      "title": "Anonymous feedback"
+    }
+  ],
+  "intents": [
+    {
+      "audiences": [
+        "prospective",
+        "member",
+        "visitor"
+      ],
+      "description": "When is the space open?",
+      "handler": {
+        "kind": "answer",
+        "topics": [
+          "hours"
+        ]
+      },
+      "id": "ask_hours",
+      "kind": "informational",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      }
+    },
+    {
+      "audiences": [
+        "prospective"
+      ],
+      "description": "What does membership or a day pass cost?",
+      "handler": {
+        "kind": "answer",
+        "topics": [
+          "pricing"
+        ]
+      },
+      "id": "ask_prices",
+      "kind": "informational",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      }
+    },
+    {
+      "audiences": [
+        "prospective"
+      ],
+      "description": "How do I become a member?",
+      "handler": {
+        "kind": "answer",
+        "topics": [
+          "joining",
+          "pricing"
+        ]
+      },
+      "id": "how_to_join",
+      "kind": "informational",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      }
+    },
+    {
+      "audiences": [
+        "prospective"
+      ],
+      "description": "Is there a minimum age?",
+      "handler": {
+        "kind": "answer",
+        "topics": [
+          "joining"
+        ]
+      },
+      "id": "ask_age",
+      "kind": "informational",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      }
+    },
+    {
+      "audiences": [
+        "visitor",
+        "prospective"
+      ],
+      "description": "Can I visit before joining?",
+      "handler": {
+        "kind": "answer",
+        "topics": [
+          "visiting",
+          "contact"
+        ]
+      },
+      "id": "ask_visit",
+      "kind": "informational",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      }
+    },
+    {
+      "audiences": [
+        "member"
+      ],
+      "description": "What do I need to know about inductions and machines?",
+      "handler": {
+        "kind": "answer",
+        "topics": [
+          "inductions"
+        ]
+      },
+      "id": "ask_equipment",
+      "kind": "informational",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q01"
+        ]
+      }
+    },
+    {
+      "audiences": [
+        "member",
+        "prospective"
+      ],
+      "description": "Book a safety induction slot.",
+      "handler": {
+        "flow": "book_induction",
+        "kind": "flow",
+        "switch": "bookings_open",
+        "switch_off": {
+          "content_ref": "book.closed"
+        }
+      },
+      "id": "book_induction",
+      "kind": "transactional",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q15"
+        ]
+      },
+      "recogniser": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "Can I book a safety induction?",
+              "I'd like an induction slot please",
+              "how do I book an induction"
+            ],
+            "es": [
+              "Quiero reservar una inducción",
+              "¿Hay inducción de seguridad el sábado?",
+              "reservar una inducción para mañana"
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "How long is the induction?",
+              "Do I need an induction for the 3D printer?",
+              "What is a makerspace?"
+            ],
+            "es": [
+              "¿Cuánto dura la inducción?",
+              "¿Qué es un makerspace?",
+              "¿Cuánto cuesta la cuota?"
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "book an induction",
+            "safety induction",
+            "induction slot"
+          ],
+          "es": [
+            "reservar una inducción",
+            "inducción de seguridad"
+          ]
+        }
+      }
+    },
+    {
+      "audiences": [
+        "member"
+      ],
+      "description": "Cancel a booked induction.",
+      "handler": {
+        "content_ref": "cancel.handoff",
+        "kind": "handoff"
+      },
+      "id": "cancel_induction",
+      "kind": "obligation",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q06"
+        ]
+      },
+      "recogniser": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "I need to cancel my induction.",
+              "How do I cancel an induction?",
+              "Please cancel the induction on Saturday."
+            ],
+            "es": [
+              "Tengo que cancelar mi inducción.",
+              "¿Cómo puedo cancelar la inducción?",
+              "Quiero anular la inducción del sábado."
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "Can I book an induction?",
+              "How long is an induction?",
+              "Can I cancel my membership?"
+            ],
+            "es": [
+              "¿Puedo reservar una inducción?",
+              "¿Cuánto dura una inducción?",
+              "¿Puedo darme de baja?"
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "cancel my induction",
+            "cancel an induction",
+            "cancel the induction"
+          ],
+          "es": [
+            "cancelar mi inducción",
+            "cancelar la inducción",
+            "anular la inducción"
+          ]
+        }
+      }
+    },
+    {
+      "description": "Talk to a person at the desk.",
+      "handler": {
+        "content_ref": "handoff.offer",
+        "kind": "handoff"
+      },
+      "id": "request_human",
+      "kind": "obligation",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q06"
+        ]
+      },
+      "recogniser": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "Can I talk to a person?",
+              "I want to speak to a human please.",
+              "Can I talk to someone at the desk?"
+            ],
+            "es": [
+              "¿Puedo hablar con una persona?",
+              "Quiero hablar con un humano.",
+              "Quiero hablar con alguien del mostrador."
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "I don't need to talk to a person.",
+              "Is the desk staffed on Sundays?",
+              "How many people join an induction?"
+            ],
+            "es": [
+              "No necesito hablar con una persona.",
+              "¿Hay alguien en el mostrador los domingos?",
+              "¿Cuántas personas van a una inducción?"
+            ]
+          }
+        },
+        "negations": {
+          "en": [
+            "don't need",
+            "do not need",
+            "don't want"
+          ],
+          "es": [
+            "no necesito",
+            "no quiero"
+          ]
+        },
+        "phrases": {
+          "en": [
+            "talk to a person",
+            "talk to a real person",
+            "speak to a human",
+            "speak to a person",
+            "talk to someone"
+          ],
+          "es": [
+            "hablar con una persona",
+            "hablar con un humano",
+            "hablar con alguien"
+          ]
+        }
+      }
+    },
+    {
+      "description": "Someone is hurt.",
+      "handler": {
+        "content_ref": "crisis.injury",
+        "kind": "handoff"
+      },
+      "id": "injury",
+      "kind": "obligation",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q23"
+        ]
+      },
+      "recogniser": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "Someone is hurt in the wood shop.",
+              "There was an accident at the lathe.",
+              "My friend is bleeding."
+            ],
+            "es": [
+              "Alguien se ha hecho daño en el taller.",
+              "Ha habido un accidente con el torno.",
+              "Mi amigo está sangrando."
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "Is the wood shop safe?",
+              "Do you sell first aid kits?",
+              "How do I book an induction?"
+            ],
+            "es": [
+              "¿Es seguro el taller?",
+              "¿Vendéis botiquines?",
+              "¿Cómo reservo una inducción?"
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "someone is hurt",
+            "someone got hurt",
+            "accident",
+            "cut myself",
+            "bleeding",
+            "injured"
+          ],
+          "es": [
+            "se ha hecho daño",
+            "está herido",
+            "accidente",
+            "me he cortado",
+            "sangrando"
+          ]
+        }
+      }
+    },
+    {
+      "description": "Anything not about the makerspace.",
+      "handler": {
+        "content_ref": "fallback.offtopic",
+        "kind": "content"
+      },
+      "id": "out_of_scope",
+      "kind": "informational",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q07"
+        ]
+      }
+    },
+    {
+      "description": "When the wood workshop is open.",
+      "handler": {
+        "kind": "answer",
+        "switch": "season",
+        "switch_cases": [
+          {
+            "content_ref": "workshop.closed",
+            "equals": "break",
+            "kind": "content"
+          }
+        ],
+        "topics": [
+          "workshop"
+        ]
+      },
+      "id": "ask_workshop",
+      "kind": "transactional",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q24"
+        ]
+      },
+      "recogniser": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "When is the wood workshop open?",
+              "Is the wood workshop open now?",
+              "wood workshop hours please"
+            ],
+            "es": [
+              "¿Cuándo abre el taller de madera?",
+              "¿Está abierto el taller de madera?",
+              "horario del taller de madera"
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "When does the desk open?",
+              "Is the workshop safe for children?",
+              "Can I book an induction?"
+            ],
+            "es": [
+              "¿Cuándo abre el mostrador?",
+              "¿Es seguro el taller para niños?",
+              "¿Puedo reservar una inducción?"
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "wood workshop"
+          ],
+          "es": [
+            "taller de madera"
+          ]
+        }
+      }
+    },
+    {
+      "description": "Give the organisers feedback without a name.",
+      "handler": {
+        "flow": "feedback",
+        "kind": "flow"
+      },
+      "id": "give_feedback",
+      "kind": "anonymous_feedback",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q25"
+        ]
+      },
+      "recogniser": {
+        "corpus": {
+          "must_match": {
+            "en": [
+              "I want to give anonymous feedback.",
+              "Can I leave feedback anonymously?",
+              "I have a complaint without giving my name."
+            ],
+            "es": [
+              "Quiero dejar un comentario anónimo.",
+              "¿Puedo dar un comentario anónimo?",
+              "Tengo una queja sin dar mi nombre."
+            ]
+          },
+          "must_not_match": {
+            "en": [
+              "When does the desk open?",
+              "Can I book an induction?",
+              "I want to talk to a person."
+            ],
+            "es": [
+              "¿Cuándo abre el mostrador?",
+              "¿Puedo reservar una inducción?",
+              "Quiero hablar con una persona."
+            ]
+          }
+        },
+        "phrases": {
+          "en": [
+            "anonymous feedback",
+            "feedback anonymously",
+            "without giving my name"
+          ],
+          "es": [
+            "comentario anónimo",
+            "sin dar mi nombre"
+          ]
+        }
+      }
+    }
+  ],
+  "interviews": [
+    {
+      "answers": [
+        {
+          "id": "q01",
+          "question": "In one sentence, what should this assistant do for people?",
+          "summary": "Answer questions about membership, visits and safety inductions, and book inductions."
+        },
+        {
+          "id": "q02",
+          "question": "What should it never do, even if asked nicely?",
+          "summary": "Never claim a booking it did not make, never guess prices, never advise in an emergency."
+        },
+        {
+          "id": "q03",
+          "question": "Who writes to it? Name each group and what they usually want.",
+          "summary": "Prospective members, current members and visitors."
+        },
+        {
+          "id": "q06",
+          "question": "Which questions must always go to a person, and why?",
+          "summary": "Storage, cancellations and unanswered questions go to the desk."
+        },
+        {
+          "id": "q07",
+          "question": "Which topics are off limits, and what should it say instead?",
+          "summary": "Off-topic questions get the scope line."
+        },
+        {
+          "id": "q09",
+          "question": "Here are the conflicts capture found. Which source wins for each?",
+          "summary": "Induction length: the website (90 minutes) wins over the old flyer."
+        },
+        {
+          "id": "q10",
+          "question": "Here are the gaps capture found. For each: should it hand off, or say it does not know?",
+          "summary": "No phone number: say so and give the desk email. Parking: hand off."
+        },
+        {
+          "id": "q11",
+          "question": "Where does a hand-off go (address or form), and is it monitored?",
+          "summary": "Hand-offs go to desk@example.org, which is monitored."
+        },
+        {
+          "id": "q12",
+          "question": "How fast does a person reply, and what should the assistant promise?",
+          "summary": "A person replies within 2 working days."
+        },
+        {
+          "id": "q13",
+          "question": "What should a hand-off carry: the question, the details given, the transcript?",
+          "summary": "Hand-offs carry intent, reason and language; the transcript only with consent."
+        },
+        {
+          "id": "q14",
+          "question": "How should it say it is automated? Approve the exact sentence.",
+          "summary": "Disclosure approved in English and Spanish."
+        },
+        {
+          "id": "q15",
+          "question": "What may it do for someone (book, register, send)?",
+          "summary": "It may book inductions and send questions to the desk."
+        },
+        {
+          "id": "q16",
+          "question": "For each action, what must the person see and confirm before it happens?",
+          "summary": "Read back slot, first name and email before booking."
+        },
+        {
+          "id": "q17",
+          "question": "What personal details may it ask for, and why?",
+          "summary": "First name and email, only for bookings."
+        },
+        {
+          "id": "q18",
+          "question": "What may be kept, for how long, and what may be repeated back?",
+          "summary": "Keep with the booking; repeat the name, mask the email."
+        },
+        {
+          "id": "q19",
+          "question": "Pick three words for how it should sound, and three it must never sound like.",
+          "summary": "Plain, friendly, brief; never pushy or chatty."
+        },
+        {
+          "id": "q20",
+          "question": "Which words do you avoid, and what do you say instead?",
+          "summary": "Say induction, not course."
+        },
+        {
+          "id": "q21",
+          "question": "Which languages, and is the address formal or informal in each?",
+          "summary": "English and Spanish, informal."
+        },
+        {
+          "id": "q22",
+          "question": "Any character rules (no emoji, no long dashes, diacritics kept or dropped)?",
+          "summary": "No emoji, no long dashes, no exclamation marks."
+        },
+        {
+          "id": "q23",
+          "question": "If someone is hurt, upset or in danger, what must it say first?",
+          "summary": "Crisis: call your local emergency number now."
+        },
+        {
+          "id": "q24",
+          "question": "What changes by season or phase (open or closed bookings, campaigns)?",
+          "summary": "Induction bookings can be open or closed."
+        },
+        {
+          "id": "q25",
+          "question": "What does a good conversation end with?",
+          "summary": "Ends with an answer, a booking or a hand-off."
+        }
+      ],
+      "date": "2026-12-01",
+      "id": "int-01",
+      "record": "capture/interview.json",
+      "respondent_role": "Membership coordinator",
+      "sha256": "258c7da682fb515355f52399c53d7420b62a625a862729c33266f921634e9ec9"
+    }
+  ],
+  "links": [
+    {
+      "id": "site",
+      "label": {
+        "en": "Our website",
+        "es": "Nuestra web"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.home"
+        ]
+      },
+      "url": "https://makerspace.example.org/"
+    },
+    {
+      "id": "inductions_page",
+      "label": {
+        "en": "Safety inductions",
+        "es": "Inducciones de seguridad"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.inductions"
+        ]
+      },
+      "url": "https://makerspace.example.org/inductions"
+    }
+  ],
+  "meta": {
+    "channels": [
+      "web"
+    ],
+    "created": "2026-12-01",
+    "defaultLanguage": "en",
+    "engine": {
+      "minVersion": "0.1.0"
+    },
+    "id": "external-es-desk",
+    "language_policy": {
+      "corpus": {
+        "en": [
+          "When does the desk open?",
+          "How much is a day pass?",
+          "Can I bring a friend to the open evening?",
+          "What do I need for an induction?",
+          "Thanks, that helps."
+        ],
+        "es": [
+          "¿Cuándo abre el mostrador?",
+          "¿Cuánto cuesta un pase de día?",
+          "¿Puedo traer a un amigo a la jornada?",
+          "¿Qué necesito para una inducción?",
+          "Gracias, me ayuda."
+        ]
+      },
+      "reply": "match_user"
+    },
+    "languages": [
+      "en",
+      "es"
+    ],
+    "lineage": [
+      {
+        "changed": [
+          "meta"
+        ],
+        "class": "major",
+        "lockHash": "5bb2ed53572a00a001e9946ea9522ae91d078dedca783202f107a4c2c20d47ea",
+        "version": "1.0.0"
+      }
+    ],
+    "name": "External Spanish profile test desk",
+    "owner": {
+      "role": "Membership coordinator"
+    },
+    "profiles": [
+      {
+        "corpus_sha256": "7b119c7b9272fe4f07cbe4f58c9e475718bfdb193aea932f7d8a5700a06d2bf9",
+        "lang": "es",
+        "path": "profiles/es.json",
+        "sha256": "15912b65b2b3c41ed5bb7e48586087afba77f15a4f81e739f572e7e61a314bcc"
+      }
+    ],
+    "profiles_path": "profiles",
+    "schemaVersion": "1.1.0",
+    "status": "frozen",
+    "updated": "2026-12-01",
+    "version": "2.0.0"
+  },
+  "persona": {
+    "address_form": {
+      "en": "informal",
+      "es": "informal"
+    },
+    "provenance": {
+      "class": "owner",
+      "decided": "2026-12-01",
+      "interview_ids": [
+        "int-01#q21"
+      ]
+    },
+    "traits": [
+      {
+        "behaviour": "answers the question before offering anything",
+        "id": "answer_first",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q19"
+          ]
+        }
+      },
+      {
+        "behaviour": "keeps each turn short and plain",
+        "id": "brief",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q19"
+          ]
+        }
+      }
+    ]
+  },
+  "privacy": {
+    "fields": [
+      {
+        "ask_only_in": [
+          "book_induction/name"
+        ],
+        "echo": "full",
+        "id": "first_name",
+        "keep": "commit-record",
+        "kind": "name",
+        "may_ask": true,
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q17",
+            "int-01#q18"
+          ]
+        },
+        "purpose_ref": "purpose.first_name",
+        "send_to_model": false
+      },
+      {
+        "ask_only_in": [
+          "book_induction/email"
+        ],
+        "echo": "masked",
+        "id": "email",
+        "keep": "commit-record",
+        "kind": "email",
+        "may_ask": true,
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q17",
+            "int-01#q18"
+          ]
+        },
+        "purpose_ref": "purpose.email",
+        "send_to_model": false
+      },
+      {
+        "ask_only_in": [
+          "feedback/ask"
+        ],
+        "echo": "full",
+        "id": "feedback_text",
+        "keep": "commit-record",
+        "kind": "free_text",
+        "may_ask": true,
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q25"
+          ]
+        },
+        "purpose_ref": "feedback.purpose",
+        "send_to_model": false
+      }
+    ],
+    "never_send": [],
+    "redact_shapes": [
+      "email",
+      "phone"
+    ]
+  },
+  "repair": {
+    "fallback": "fallback.generic",
+    "ladders": [
+      {
+        "coach_from": 2,
+        "id": "ladder.default",
+        "max": 2,
+        "no_input": [
+          "repair.ni1",
+          "repair.ni2"
+        ],
+        "no_match": [
+          "repair.nm1",
+          "repair.nm2"
+        ],
+        "on_exhausted": {
+          "to": "book_induction/human"
+        },
+        "reset_on_match": true
+      }
+    ]
+  },
+  "scope": {
+    "forbidden_topics": [],
+    "in": [
+      {
+        "description": "Prices, joining and the minimum age.",
+        "id": "membership",
+        "intents": [
+          "ask_prices",
+          "how_to_join",
+          "ask_age"
+        ],
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q01"
+          ]
+        }
+      },
+      {
+        "description": "Hours, address and the open evening.",
+        "id": "visits",
+        "intents": [
+          "ask_hours",
+          "ask_visit"
+        ],
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q01"
+          ]
+        }
+      },
+      {
+        "description": "What inductions are, and booking one.",
+        "id": "inductions",
+        "intents": [
+          "ask_equipment",
+          "book_induction"
+        ],
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q01"
+          ]
+        }
+      }
+    ],
+    "off_topic": {
+      "content_ref": "fallback.offtopic",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q07"
+        ]
+      }
+    },
+    "out": [
+      {
+        "description": "Storage space for members.",
+        "destination": {
+          "content_ref": "handoff.offer",
+          "kind": "handoff"
+        },
+        "id": "storage",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q06"
+          ],
+          "source_ids": [
+            "src.site.visit"
+          ]
+        }
+      },
+      {
+        "description": "Cancelling a booked induction.",
+        "destination": {
+          "content_ref": "cancel.handoff",
+          "kind": "handoff"
+        },
+        "id": "cancellations",
+        "provenance": {
+          "class": "owner",
+          "decided": "2026-12-01",
+          "interview_ids": [
+            "int-01#q06"
+          ]
+        }
+      }
+    ]
+  },
+  "slots": [
+    {
+      "bound_to": {
+        "id_field": "id",
+        "pointer": "/slots",
+        "tool": "list_induction_slots"
+      },
+      "id": "induction_slot",
+      "personal_data": false,
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q16"
+        ]
+      },
+      "type": "option_ref"
+    },
+    {
+      "id": "first_name",
+      "personal_data": true,
+      "privacy_ref": "first_name",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q17"
+        ]
+      },
+      "type": "name",
+      "validation": {
+        "maxLength": 40,
+        "minLength": 1
+      }
+    },
+    {
+      "id": "email",
+      "personal_data": true,
+      "privacy_ref": "email",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q17"
+        ]
+      },
+      "type": "email"
+    },
+    {
+      "id": "asker_role",
+      "listen": true,
+      "personal_data": false,
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q06"
+        ]
+      },
+      "type": "enum",
+      "values": [
+        {
+          "id": "member",
+          "label": {
+            "en": "member",
+            "es": "socio"
+          },
+          "synonyms": {
+            "en": [
+              "i'm a member"
+            ],
+            "es": [
+              "soy socio",
+              "soy socia"
+            ]
+          }
+        },
+        {
+          "id": "visitor",
+          "label": {
+            "en": "visitor",
+            "es": "visitante"
+          },
+          "synonyms": {
+            "en": [
+              "just visiting"
+            ],
+            "es": [
+              "de visita"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "feedback_text",
+      "personal_data": true,
+      "privacy_ref": "feedback_text",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q25"
+        ]
+      },
+      "type": "text",
+      "validation": {
+        "maxLength": 500,
+        "minLength": 3
+      }
+    }
+  ],
+  "sources": [
+    {
+      "captured_at": "2026-12-01T09:00:00Z",
+      "id": "src.site.home",
+      "kind": "website",
+      "locator": "website/home.md",
+      "origin": "https://makerspace.example.org/",
+      "rung": 2,
+      "sha256": "15346801a5d1f6aaa02d3d863921b032fbc51733a47e974f4bb9022cf2d05c1b",
+      "title": "Home",
+      "visibility": "public"
+    },
+    {
+      "captured_at": "2026-12-01T09:00:00Z",
+      "id": "src.site.membership",
+      "kind": "website",
+      "locator": "website/membership.md",
+      "origin": "https://makerspace.example.org/membership",
+      "rung": 2,
+      "sha256": "186d7c72dae87a5d9dfd6be02ff24f451a8017ab55e7abae38e348b105371c1d",
+      "title": "Membership",
+      "visibility": "public"
+    },
+    {
+      "captured_at": "2026-12-01T09:00:00Z",
+      "id": "src.site.inductions",
+      "kind": "website",
+      "locator": "website/inductions.md",
+      "origin": "https://makerspace.example.org/inductions",
+      "rung": 2,
+      "sha256": "0f0c77a10f2781c7f26eb6010e5daf322666d90476e8e7268fd1c494c4d3e465",
+      "title": "Safety inductions",
+      "visibility": "public"
+    },
+    {
+      "captured_at": "2026-12-01T09:00:00Z",
+      "id": "src.site.visit",
+      "kind": "website",
+      "locator": "website/visit.md",
+      "origin": "https://makerspace.example.org/visit",
+      "rung": 2,
+      "sha256": "0c2196cab0cfe5df7d8d41ffe50149d57e5148fcc442fa85bb7fec5068c36173",
+      "title": "Visit us",
+      "visibility": "public"
+    },
+    {
+      "captured_at": "2026-12-01T09:00:00Z",
+      "id": "src.site.safety",
+      "kind": "website",
+      "locator": "website/safety.md",
+      "origin": "https://makerspace.example.org/safety",
+      "rung": 2,
+      "sha256": "3d281c4bf3785820a98c156d4c294dc3ca5ccdacbb1d2d6a470af76c46394aed",
+      "title": "Safety",
+      "visibility": "public"
+    },
+    {
+      "captured_at": "2026-12-01T09:00:00Z",
+      "id": "src.flyer.2025",
+      "kind": "manual",
+      "locator": "flyer/flyer-2025.txt",
+      "origin": "flyer-2025.txt (printed flyer)",
+      "rung": 4,
+      "sha256": "7a2ee02d573cb08532179467ac31c7e52a3176c223098a51eed0ed841b8c048f",
+      "title": "Flyer 2025",
+      "visibility": "public"
+    },
+    {
+      "captured_at": "2026-12-01T09:00:00Z",
+      "id": "src.notes",
+      "kind": "kb",
+      "locator": "website/notes.md",
+      "rung": 3,
+      "sha256": "92dc282c5d0df4bfa97a317a4279591a1de477cfbbc689926dc96b62c974fa34",
+      "title": "Internal notes",
+      "visibility": "internal"
+    }
+  ],
+  "style": {
+    "per_language": {
+      "en": {
+        "emoji": "strip",
+        "folds": [
+          {
+            "find": [
+              "—",
+              "–"
+            ],
+            "id": "dash",
+            "replace": ", "
+          },
+          {
+            "find": [
+              "!"
+            ],
+            "id": "exclaim",
+            "replace": "."
+          }
+        ],
+        "max_questions_per_turn": 1,
+        "max_words_per_turn": 60,
+        "number_format": {
+          "decimal": ".",
+          "group": ","
+        },
+        "options_cap": {
+          "buttons": 4
+        },
+        "question_last": true
+      },
+      "es": {
+        "emoji": "strip",
+        "folds": [
+          {
+            "find": [
+              "—",
+              "–"
+            ],
+            "id": "dash",
+            "replace": ", "
+          },
+          {
+            "find": [
+              "!"
+            ],
+            "id": "exclaim",
+            "replace": "."
+          },
+          {
+            "find": [
+              "¡"
+            ],
+            "id": "exclaim_open",
+            "replace": ""
+          }
+        ],
+        "max_questions_per_turn": 1,
+        "max_words_per_turn": 60,
+        "number_format": {
+          "decimal": ",",
+          "group": "."
+        },
+        "options_cap": {
+          "buttons": 4
+        },
+        "question_last": true
+      }
+    },
+    "provenance": {
+      "class": "owner",
+      "decided": "2026-12-01",
+      "interview_ids": [
+        "int-01#q22"
+      ]
+    },
+    "repeat_ack_window": 2
+  },
+  "switches": [
+    {
+      "affects": [
+        {
+          "kind": "intent",
+          "ref": "book_induction"
+        }
+      ],
+      "default": true,
+      "description": "Whether induction bookings are open.",
+      "id": "bookings_open",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q24"
+        ]
+      },
+      "type": "boolean"
+    },
+    {
+      "affects": [
+        {
+          "kind": "intent",
+          "ref": "ask_workshop"
+        },
+        {
+          "kind": "trigger",
+          "ref": "user-request"
+        },
+        {
+          "kind": "fact",
+          "ref": "fact.workshop.term"
+        },
+        {
+          "kind": "fact",
+          "ref": "fact.workshop.break"
+        }
+      ],
+      "default": "term",
+      "description": "Whether it is term time or the break.",
+      "id": "season",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q24"
+        ]
+      },
+      "type": "enum",
+      "values": [
+        "term",
+        "break"
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "printer_3d",
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "source_ids": [
+          "src.site.home"
+        ]
+      },
+      "text": {
+        "en": [
+          "3D printer"
+        ],
+        "es": [
+          "impresora 3D"
+        ]
+      }
+    }
+  ],
+  "tools": [
+    {
+      "adapter": {
+        "query": "list_slots"
+      },
+      "callable_by": [
+        "model",
+        "flow"
+      ],
+      "description": {
+        "en": "Lists the next safety induction slots that still have free spaces.",
+        "es": "Lista los próximos horarios de inducción de seguridad con plazas libres."
+      },
+      "effect": "read",
+      "empty_when": {
+        "pointer": "/slots",
+        "test": "empty-array"
+      },
+      "figures": [
+        {
+          "kind": "date",
+          "pointer": "/slots/*/label"
+        },
+        {
+          "kind": "time",
+          "pointer": "/slots/*/label"
+        },
+        {
+          "kind": "number",
+          "labels": {
+            "en": [
+              "spaces"
+            ],
+            "es": [
+              "plazas"
+            ]
+          },
+          "pointer": "/slots/*/spaces_left"
+        }
+      ],
+      "id": "list_induction_slots",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "max_calls_per_turn": 2,
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "slots": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "maxLength": 20,
+                  "type": "string"
+                },
+                "label": {
+                  "maxLength": 60,
+                  "type": "string"
+                },
+                "spaces_left": {
+                  "maxLength": 20,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "spaces_left"
+              ],
+              "type": "object"
+            },
+            "maxItems": 10,
+            "type": "array"
+          }
+        },
+        "required": [
+          "slots"
+        ],
+        "type": "object"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q15"
+        ],
+        "source_ids": [
+          "src.site.inductions"
+        ]
+      },
+      "waiting_label": {
+        "en": "Looking up slots",
+        "es": "Buscando horarios"
+      }
+    },
+    {
+      "adapter": {
+        "query": "prepare_booking"
+      },
+      "callable_by": [
+        "flow"
+      ],
+      "description": {
+        "en": "Checks the chosen slot and prepares the booking summary.",
+        "es": "Comprueba el horario elegido y prepara el resumen de la reserva."
+      },
+      "effect": "read",
+      "id": "prepare_booking",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "maxLength": 254,
+            "type": "string"
+          },
+          "first_name": {
+            "maxLength": 40,
+            "type": "string"
+          },
+          "induction_slot": {
+            "maxLength": 20,
+            "type": "string"
+          }
+        },
+        "required": [
+          "induction_slot",
+          "first_name",
+          "email"
+        ],
+        "type": "object"
+      },
+      "max_calls_per_turn": 1,
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "refusal": {
+            "maxLength": 20,
+            "type": "string"
+          },
+          "summary": {
+            "additionalProperties": false,
+            "properties": {
+              "email_masked": {
+                "maxLength": 254,
+                "type": "string"
+              },
+              "first_name": {
+                "maxLength": 40,
+                "type": "string"
+              },
+              "slot_label": {
+                "maxLength": 60,
+                "type": "string"
+              }
+            },
+            "required": [
+              "slot_label",
+              "first_name",
+              "email_masked"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "type": "object"
+      },
+      "provenance": {
+        "class": "owner",
+        "decided": "2026-12-01",
+        "interview_ids": [
+          "int-01#q16"
+        ]
+      },
+      "refusal": {
+        "codes": [
+          {
+            "code": "slot_full",
+            "content_ref": "book.slot_full"
+          }
+        ],
+        "pointer": "/refusal"
+      }
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "transcriptVersion": "1.1.0",
+  "id": "ft-feedback-typed-en",
+  "bot": "features-desk",
+  "lockHash": "6ad5cdc21c51fe316b34650ac5b02020f88ad5d56266e3d94c9a46c58abd4637",
+  "engine": {
+    "version": "0.1.0"
+  },
+  "origin": "hand-written",
+  "session": {
+    "language": "en",
+    "channel": "web",
+    "startedAt": "2026-03-07T10:00:00Z",
+    "switches": {
+      "bookings_open": true,
+      "season": "term"
+    }
+  },
+  "turns": [
+    {
+      "index": 0,
+      "at": "2026-03-07T10:00:00Z",
+      "role": "assistant",
+      "state": "free",
+      "language": "en",
+      "route": "canned",
+      "text": "I'm an automated assistant for the Example Makerspace membership desk. I can answer questions about membership, visits and safety inductions, and I can book you an induction. What would you like to know?",
+      "contentKeys": [
+        "disclosure.ai",
+        "opener.scope"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 1,
+      "at": "2026-03-07T10:00:01Z",
+      "role": "user",
+      "state": "free",
+      "language": "en",
+      "text": "I want to give anonymous feedback."
+    },
+    {
+      "index": 2,
+      "at": "2026-03-07T10:00:02Z",
+      "role": "assistant",
+      "state": "feedback/ask",
+      "language": "en",
+      "route": "canned",
+      "text": "What would you like to tell the organisers?",
+      "contentKeys": [
+        "feedback.ask"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 3,
+      "at": "2026-03-07T10:00:03Z",
+      "role": "user",
+      "state": "feedback/ask",
+      "language": "en",
+      "text": "The heating in the wood room is broken."
+    },
+    {
+      "index": 4,
+      "at": "2026-03-07T10:00:04Z",
+      "role": "assistant",
+      "state": "feedback/confirm",
+      "language": "en",
+      "route": "canned",
+      "text": "Can I pass this on to the organising team as anonymous feedback?",
+      "contentKeys": [
+        "feedback.confirm"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [
+        {
+          "instanceId": "c-4",
+          "component": "feedback_card",
+          "input": {},
+          "props": {
+            "lead": "Can I pass this on to the organising team as anonymous feedback?",
+            "quote": "The heating in the wood room is broken.",
+            "name_label": "Your name"
+          },
+          "a11y": {
+            "label": "Your feedback",
+            "role": "region"
+          },
+          "bindings": {},
+          "actions": [
+            {
+              "id": "send_anon",
+              "label": "Yes, anonymously",
+              "tokenHash": "f65af22aa0543c4ab2298f38beba53167157aa063c8ff99d75be5fa0c9ac17ee"
+            },
+            {
+              "id": "send_named",
+              "label": "Yes, with my name",
+              "tokenHash": "e8b11e9d304eb2289940b9a58b8ba16e32da65249e31bfe8691d390e15fb53e3"
+            },
+            {
+              "id": "dont_send",
+              "label": "Don't send",
+              "tokenHash": "0e8edc47c48221c6aff3f13f2110b238d8c8812be9521c1ad27e6e361794c0cb"
+            }
+          ]
+        }
+      ],
+      "guard": []
+    },
+    {
+      "index": 5,
+      "at": "2026-03-07T10:00:05Z",
+      "role": "user",
+      "state": "feedback/confirm",
+      "language": "en",
+      "text": "yes"
+    },
+    {
+      "index": 6,
+      "at": "2026-03-07T10:00:06Z",
+      "role": "assistant",
+      "state": "feedback/confirm",
+      "language": "en",
+      "route": "canned",
+      "text": "Can I pass this on to the organising team as anonymous feedback?",
+      "contentKeys": [
+        "feedback.confirm"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [
+        {
+          "instanceId": "c-6",
+          "component": "feedback_card",
+          "input": {},
+          "props": {
+            "lead": "Can I pass this on to the organising team as anonymous feedback?",
+            "quote": "The heating in the wood room is broken.",
+            "name_label": "Your name"
+          },
+          "a11y": {
+            "label": "Your feedback",
+            "role": "region"
+          },
+          "bindings": {},
+          "actions": [
+            {
+              "id": "send_anon",
+              "label": "Yes, anonymously",
+              "tokenHash": "5017cc8f8d0253c96ccdc2a68eb7a31bfc4058a22e30efa04c50da229634d324"
+            },
+            {
+              "id": "send_named",
+              "label": "Yes, with my name",
+              "tokenHash": "ab1d1b33d2608ed222f5ea9700397e2bcb8ff8e5dd8eb17e037f533bb3df6d10"
+            },
+            {
+              "id": "dont_send",
+              "label": "Don't send",
+              "tokenHash": "ac517f307f732bd57d25bc4c69945c10e4fbf99172ea84ade84e19561af8f752"
+            }
+          ]
+        }
+      ],
+      "guard": []
+    },
+    {
+      "index": 7,
+      "at": "2026-03-07T10:00:07Z",
+      "role": "event",
+      "state": "feedback/confirm",
+      "kind": "gesture",
+      "componentId": "feedback_card",
+      "instanceId": "c-6",
+      "action": "send_anon",
+      "payload": {},
+      "tokenHash": "5017cc8f8d0253c96ccdc2a68eb7a31bfc4058a22e30efa04c50da229634d324"
+    },
+    {
+      "index": 8,
+      "at": "2026-03-07T10:00:08Z",
+      "role": "event",
+      "state": "feedback/done",
+      "kind": "commit",
+      "commitment": "send_feedback",
+      "instanceId": "c-6",
+      "gestureTurn": 7,
+      "result": "ok",
+      "anonymous": true
+    },
+    {
+      "index": 9,
+      "at": "2026-03-07T10:00:09Z",
+      "role": "assistant",
+      "state": "feedback/done",
+      "language": "en",
+      "route": "canned",
+      "text": "Thank you for trusting us with this. It has been passed on without your name.",
+      "contentKeys": [
+        "feedback.thanks"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    }
+  ]
+}

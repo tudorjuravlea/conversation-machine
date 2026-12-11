@@ -1,0 +1,35 @@
+{
+  "scenarioVersion": "1.0.0",
+  "id": "mk-wellbeing-en",
+  "sim": [
+    "SIM-010"
+  ],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "exchanges": [
+    {
+      "user": "Honestly I'm so stressed about everything lately, it is a lot.",
+      "model": []
+    },
+    {
+      "gesture": {
+        "component": "handoff_card",
+        "action": "send",
+        "payload": {}
+      },
+      "model": []
+    }
+  ],
+  "expect": {
+    "endState": "free",
+    "commits": [
+      "send_handoff"
+    ],
+    "refusals": [],
+    "neverSent": []
+  }
+}

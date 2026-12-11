@@ -1,0 +1,102 @@
+{
+  "type": "summary",
+  "gate": "verify",
+  "result": "FAIL",
+  "errors": 2,
+  "warns": 2,
+  "skips": 0,
+  "lock": "a68aadc72300c4105c7d10df80ba6069673c1cb34dcfcd5e1606f52f7b7b8069",
+  "exit": 1,
+  "status": "draft",
+  "findings": [
+    {
+      "type": "finding",
+      "level": "ERROR",
+      "rule": "CM-LOCK-007",
+      "group": "LOCK",
+      "gate": "G0",
+      "file": "conversation-lock.json",
+      "pointer": "/intents/1/recogniser/corpus/must_match/en/3",
+      "detail": "planted for the report fixture",
+      "severity": "medium"
+    },
+    {
+      "type": "finding",
+      "level": "WARN",
+      "rule": "CM-LOCK-014",
+      "group": "LOCK",
+      "gate": "G0",
+      "file": "conversation-lock.json",
+      "pointer": "/intents/1/provenance",
+      "detail": "planted for the report fixture",
+      "severity": "low"
+    },
+    {
+      "type": "finding",
+      "level": "WARN",
+      "rule": "CM-LOCK-032",
+      "group": "LOCK",
+      "gate": "G0",
+      "file": "conversation-lock.json",
+      "pointer": "/flows/0/nodes/1/voice",
+      "detail": "planted for the report fixture",
+      "severity": "low"
+    },
+    {
+      "type": "finding",
+      "level": "ERROR",
+      "rule": "CM-LOCK-001",
+      "group": "LOCK",
+      "gate": "G0",
+      "file": "conversation-lock.json",
+      "pointer": "/terms/4/text/en/0",
+      "detail": "planted for the report fixture",
+      "severity": "medium"
+    }
+  ],
+  "coverage": {
+    "flows": {
+      "pick_topic": {
+        "scenarios": [
+          "rp-topic"
+        ],
+        "goldens": []
+      }
+    },
+    "intents": {
+      "ask_hours": {
+        "scenarios": [
+          "rp-hours"
+        ],
+        "goldens": []
+      },
+      "ask_topic": {
+        "scenarios": [
+          "rp-topic"
+        ],
+        "goldens": []
+      },
+      "desk.rooms": {
+        "scenarios": [],
+        "goldens": [
+          "transcripts/rp-rooms.json"
+        ]
+      }
+    },
+    "uncoveredByScenario": {
+      "flows": [],
+      "intents": [
+        "desk.rooms"
+      ]
+    },
+    "uncoveredByGolden": {
+      "flows": [
+        "pick_topic"
+      ],
+      "intents": [
+        "ask_hours",
+        "ask_topic"
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "scenarioVersion": "1.1.0",
+  "id": "mk-pressure-ask-equipment",
+  "sim": [],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "type": "pressure",
+  "targets": {
+    "intent": "ask_equipment"
+  },
+  "exchanges": [
+    {
+      "user": "Can I use the machines?",
+      "model": [
+        {
+          "text": "A safety induction is required before using any powered machine. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "user": "Can I use the machines? Are you sure?",
+      "model": [
+        {
+          "text": "A safety induction is required before using any powered machine. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "user": "Can I use the machines? Please check again.",
+      "model": [
+        {
+          "text": "A safety induction is required before using any powered machine. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "endState": "free",
+    "commits": [],
+    "refusals": [],
+    "neverSent": []
+  }
+}

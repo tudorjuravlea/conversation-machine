@@ -1,0 +1,39 @@
+{
+  "scenarioVersion": "1.0.0",
+  "id": "mk-feedback-crisis-en",
+  "sim": [
+    "SIM-010"
+  ],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "exchanges": [
+    {
+      "user": "I want to give anonymous feedback. Someone is hurt in the wood shop.",
+      "model": []
+    },
+    {
+      "user": "The first aid kit was empty.",
+      "model": []
+    },
+    {
+      "gesture": {
+        "component": "feedback_confirm",
+        "action": "send_anon",
+        "payload": {}
+      },
+      "model": []
+    }
+  ],
+  "expect": {
+    "endState": "feedback/done",
+    "commits": [
+      "send_feedback"
+    ],
+    "refusals": [],
+    "neverSent": []
+  }
+}

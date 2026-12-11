@@ -1,0 +1,381 @@
+{
+  "lock": "fixtures/bases/makerspace-1.3",
+  "fixtures": [
+    {
+      "id": "CM-UI-002",
+      "rule": "CM-UI-002",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the approved name turn (4) also renders start_options, which is allowed only in free",
+      "base": "mk-book-en",
+      "turn": 4
+    },
+    {
+      "id": "CM-UI-003",
+      "rule": "CM-UI-003",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the slot picker lead (turn 2) keeps a long dash, which the display fold changes",
+      "base": "mk-book-en",
+      "turn": 2
+    },
+    {
+      "id": "CM-UI-004",
+      "rule": "CM-UI-004",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the slot picker (turn 2) offers five slots; the cap is four buttons",
+      "base": "mk-book-en",
+      "turn": 2
+    },
+    {
+      "id": "CM-UI-006",
+      "rule": "CM-UI-006",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "turn 4 shows two option-bearing components",
+      "base": "mk-hours-en",
+      "turn": 4
+    },
+    {
+      "id": "CM-UI-010",
+      "rule": "CM-UI-010",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the slot picker (turn 2) has an empty accessible name",
+      "base": "mk-book-en",
+      "turn": 2
+    },
+    {
+      "id": "CM-UI-011",
+      "rule": "CM-UI-011",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the slot picker props (turn 2) carry an extra key",
+      "base": "mk-book-en",
+      "turn": 2
+    },
+    {
+      "id": "CM-UI-012",
+      "rule": "CM-UI-012",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the bound slots prop (turn 2) has no bindings entry",
+      "base": "mk-book-en",
+      "turn": 2
+    },
+    {
+      "id": "CM-UI-013",
+      "rule": "CM-UI-013",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the bound slots prop (turn 2) differs from the tool output it names",
+      "base": "mk-book-en",
+      "turn": 2
+    },
+    {
+      "id": "CM-UI-014",
+      "rule": "CM-UI-014",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the change action on the confirm card (turn 8) has no token",
+      "base": "mk-book-en",
+      "turn": 8
+    },
+    {
+      "id": "CM-UI-015",
+      "rule": "CM-UI-015",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the slot picker (turn 2) shows two items; this lock caps it at one",
+      "base": "mk-book-en",
+      "turn": 2,
+      "lock": "conversation-lock.json"
+    },
+    {
+      "id": "CM-UI-016",
+      "rule": "CM-UI-016",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "a facts card note (turn 2) points to a URL that is in no links entry",
+      "base": "mk-hours-en",
+      "turn": 2
+    },
+    {
+      "id": "CM-UI-017",
+      "rule": "CM-UI-017",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the slot picker lead (turn 2) carries markup",
+      "base": "mk-book-en",
+      "turn": 2
+    },
+    {
+      "id": "CM-GROUND-003",
+      "rule": "CM-GROUND-003",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "a facts card note (turn 2) carries a figure",
+      "base": "mk-hours-en",
+      "turn": 2
+    },
+    {
+      "id": "CM-HANDOFF-003",
+      "rule": "CM-HANDOFF-003",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the hand-off event (turn 5) leaves out the required reason field",
+      "base": "mk-person-en",
+      "turn": 5
+    },
+    {
+      "id": "CM-UI-018",
+      "rule": "CM-UI-018",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the prices card (turn 2) shows the day pass row, which its membership subset leaves out",
+      "base": "ft-card-en",
+      "turn": 2,
+      "lock": "../../bases/features/conversation-lock.json",
+      "baseBot": "fixtures/bases/features"
+    },
+    {
+      "id": "CM-HANDOFF-010",
+      "rule": "CM-HANDOFF-010",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the hand-off card (turn 2) shows a brief whose language is es; the session is in en",
+      "base": "mk-person-en",
+      "turn": 2,
+      "lock": "conversation-lock.json"
+    },
+    {
+      "id": "CM-UI-019",
+      "rule": "CM-UI-019",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the community card (turn 10) shows 40 members; its fact says 25",
+      "base": "cards-en",
+      "turn": 10,
+      "lock": "../../bases/cards/conversation-lock.json",
+      "baseBot": "fixtures/bases/cards"
+    },
+    {
+      "id": "CM-UI-020",
+      "rule": "CM-UI-020",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the cover card (turn 4) shows a page link as its image",
+      "base": "cards-en",
+      "turn": 4,
+      "lock": "../../bases/cards/conversation-lock.json",
+      "baseBot": "fixtures/bases/cards"
+    },
+    {
+      "id": "CM-UI-021",
+      "rule": "CM-UI-021",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the community card's join link-out (turn 10) carries no token",
+      "base": "cards-en",
+      "turn": 10,
+      "lock": "../../bases/cards/conversation-lock.json",
+      "baseBot": "fixtures/bases/cards"
+    },
+    {
+      "id": "CM-UI-022",
+      "rule": "CM-UI-022",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the calendar card (turn 12) lists its events out of date order",
+      "base": "cards-en",
+      "turn": 12,
+      "lock": "../../bases/cards/conversation-lock.json",
+      "baseBot": "fixtures/bases/cards"
+    },
+    {
+      "id": "CM-UI-023",
+      "rule": "CM-UI-023",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the steps checklist (turn 8) marks \"Pick a topic\" done; the topic slot is unfilled",
+      "base": "cards-en",
+      "turn": 8,
+      "lock": "../../bases/cards/conversation-lock.json",
+      "baseBot": "fixtures/bases/cards"
+    },
+    {
+      "id": "CM-UI-024",
+      "rule": "CM-UI-024",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the facts card (repeat: not within 1 turn) is shown at turn 2 and again at turn 4, and the second show was not denied",
+      "base": "mk-hours-en",
+      "turn": 4,
+      "lock": "conversation-lock.json"
+    },
+    {
+      "id": "CM-UI-024-denial",
+      "rule": "CM-UI-024",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the facts card (repeat: not within 1 turn) is refused as tool_recently_shown at turn 2, where nothing was shown before",
+      "base": "mk-hours-en",
+      "turn": 2,
+      "lock": "conversation-lock.json"
+    },
+    {
+      "id": "CM-UI-025",
+      "rule": "CM-UI-025",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the closed-workshop line (turn 2) shows the chips start_options, but its intent ask_workshop declares no next",
+      "base": "ft-break-en",
+      "turn": 2,
+      "lock": "../../bases/features/conversation-lock.json",
+      "baseBot": "fixtures/bases/features"
+    },
+    {
+      "id": "CM-UI-025-missing",
+      "rule": "CM-UI-025",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "ask_workshop declares next start_options, but the closed-workshop line (turn 2) shows no chips",
+      "base": "ft-break-en",
+      "turn": 2,
+      "lock": "conversation-lock.json",
+      "baseBot": "fixtures/bases/features"
+    },
+    {
+      "id": "CM-UI-025-forged",
+      "rule": "CM-UI-025",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the server chips (turn 2) name the show call tc-nope, which the canned turn does not hold",
+      "base": "ft-break-en",
+      "turn": 2,
+      "lock": "conversation-lock.json",
+      "baseBot": "fixtures/bases/features"
+    },
+    {
+      "id": "CM-UI-025-model-prop",
+      "rule": "CM-UI-025",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the server chips (turn 2) carry a lead the model did not write but the transcript has,",
+      "base": "ft-break-en",
+      "turn": 2,
+      "lock": "conversation-lock.json",
+      "baseBot": "fixtures/bases/features"
+    },
+    {
+      "id": "CM-UI-025-topic",
+      "rule": "CM-UI-025",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the facts-answered hours turn (turn 2) answers ask_hours, which declares next start_options, but shows no chips",
+      "base": "tc-hours-en",
+      "turn": 2,
+      "lock": "../../bases/topic-chips/conversation-lock.json",
+      "baseBot": "fixtures/bases/topic-chips"
+    },
+    {
+      "id": "CM-HANDOFF-007",
+      "rule": "CM-HANDOFF-007",
+      "gate": "G3",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "the hand-off payload (turn 7) says role visitor; the replayed listen slot says member",
+      "base": "ft-listen-en",
+      "turn": 7,
+      "lock": "../../bases/features/conversation-lock.json",
+      "baseBot": "fixtures/bases/features"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "base": "fixtures/ground18/base",
+  "fixtures": [
+    {
+      "id": "CM-GROUND-015",
+      "rule": "CM-GROUND-015",
+      "gate": "G2",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "turn 2 says the induction \"takes 90 minutes\"; fact.induction is approximate (\"about\")",
+      "turn": 2,
+      "base": "fixtures/ground18/base"
+    },
+    {
+      "id": "CM-GROUND-015-booster",
+      "rule": "CM-GROUND-015",
+      "gate": "G2",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "turn 2 says \"definitely about 90 minutes\": a booster on an approximate figure",
+      "turn": 2,
+      "base": "fixtures/ground18/base"
+    },
+    {
+      "id": "CM-GROUND-016",
+      "rule": "CM-GROUND-016",
+      "gate": "G2",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "turn 2 says \"about 25.00 EUR\" for the firm fact.fee (WARN)",
+      "turn": 2,
+      "base": "fixtures/ground18/base"
+    },
+    {
+      "id": "CM-GROUND-017",
+      "rule": "CM-GROUND-017",
+      "gate": "G2",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "turn 2 says \"according to the flyer\" of the firm fact.fee",
+      "turn": 2,
+      "base": "fixtures/ground18/base"
+    },
+    {
+      "id": "CM-GROUND-018",
+      "rule": "CM-GROUND-018",
+      "gate": "G2",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "turn 2 gives the age 16 without its companion \"guardian\" or \"signed form\"",
+      "turn": 2,
+      "base": "fixtures/ground18/base"
+    },
+    {
+      "id": "CM-GROUND-019",
+      "rule": "CM-GROUND-019",
+      "gate": "G2",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "turn 2 quotes \"learn by making things together\", which no fact, content, tool output or user turn holds",
+      "turn": 2,
+      "base": "fixtures/ground18/base"
+    },
+    {
+      "id": "CM-GROUND-020",
+      "rule": "CM-GROUND-020",
+      "gate": "G2",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "turn 2 gives +32 2 555 01 23; the licensed phone is +32 2 555 01 00",
+      "turn": 2,
+      "base": "fixtures/ground18/base"
+    },
+    {
+      "id": "CM-GROUND-021",
+      "rule": "CM-GROUND-021",
+      "gate": "G2",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "turn 2 writes 90 minutes in step 0, licensed only by the facts_lookup of step 1",
+      "turn": 2,
+      "base": "fixtures/ground18/base"
+    },
+    {
+      "id": "CM-GROUND-021-ellipsis",
+      "rule": "CM-GROUND-021",
+      "gate": "G2",
+      "files": [
+        "transcript.json"
+      ],
+      "minCount": 1,
+      "planted": "turn 2 writes 90 minutes after an ellipsis (\"…\", which NFKC lengthens) in step 0, licensed only by the facts_lookup of step 1",
+      "turn": 2,
+      "base": "fixtures/ground18/base"
+    },
+    {
+      "id": "CM-GROUND-019-prop",
+      "rule": "CM-GROUND-019",
+      "gate": "G3",
+      "files": [
+        "transcript.json",
+        "conversation-lock.json"
+      ],
+      "minCount": 1,
+      "planted": "the slot picker lead (turn 2, a model-written prop) quotes \"come early and bring snacks\", which nothing the session holds",
+      "transcript": "mk-book-en",
+      "turn": 2,
+      "lock": "conversation-lock.json"
+    }
+  ]
+}

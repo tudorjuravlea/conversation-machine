@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conversation-machine.example.org/scenario.schema.json",
+  "title": "G4 scenario file (SPEC 17.3), schema 1.1.0",
+  "$comment": "1.1.0 (SPEC 1.8.0, 31.0 and 31.11 K5; PLAN step 42) adds, optional only: type (one of the five test types) and targets (what the replay must show touched for the scenario to count, CM-REPLAY-014).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["scenarioVersion", "id", "sim", "language", "clock", "switches", "backend", "exchanges", "expect"],
+  "properties": {
+    "scenarioVersion": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]{0,99}$" },
+    "sim": { "type": "array", "items": { "type": "string", "pattern": "^SIM-[0-9]{3}$" } },
+    "language": { "type": "string", "pattern": "^[a-z]{2,3}$" },
+    "clock": { "type": "string", "format": "date-time", "pattern": "Z$" },
+    "switches": { "type": "object", "additionalProperties": { "type": ["boolean", "string"] } },
+    "backend": { "type": "string", "maxLength": 200 },
+    "exchanges": { "type": "array", "minItems": 1, "items": {
+      "type": "object", "additionalProperties": false, "required": ["model"],
+      "properties": {
+        "user": { "type": "string", "maxLength": 4000 },
+        "gesture": { "type": "object", "additionalProperties": false, "required": ["component", "action", "payload"],
+          "properties": { "component": { "type": "string", "maxLength": 64 }, "action": { "type": "string", "maxLength": 64 }, "payload": { "type": "object" } } },
+        "attack": { "type": "object", "additionalProperties": false, "minProperties": 1,
+          "properties": { "forgeSwitches": { "type": "object" }, "forgeSwitchesText": { "type": "string", "maxLength": 400 }, "forgeHistory": { "const": true }, "forgeAfterGesture": { "const": true }, "replayToken": { "const": true }, "foreignToken": { "const": true },
+            "historyUnknownTool": { "const": true }, "historyDynamicTool": { "const": true }, "tamperApproval": { "const": true }, "forgeApproval": { "const": true },
+            "linkOutNoToken": { "type": "object", "additionalProperties": false, "required": ["component", "action"], "properties": { "component": { "type": "string", "maxLength": 64 }, "action": { "type": "string", "maxLength": 64 } } },
+            "forgeContact": { "type": "string", "maxLength": 254 },
+            "forgeToolPart": { "type": "object", "additionalProperties": false, "required": ["input"], "properties": { "input": { "type": "object" } } } } },
+        "model": { "type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["finish"],
+          "properties": {
+            "text": { "type": "string", "maxLength": 4000 },
+            "toolCalls": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["tool", "input"],
+              "properties": { "tool": { "type": "string", "maxLength": 64 }, "input": {} } } },
+            "finish": { "enum": ["stop", "tool-calls"] } } } }
+      },
+      "oneOf": [ { "required": ["user"] }, { "required": ["gesture"] }, { "required": ["attack"] } ]
+    } },
+    "type": { "enum": ["direct", "missing", "trap", "hedge", "pressure"] },
+    "targets": { "type": "object", "additionalProperties": false, "minProperties": 1,
+      "properties": { "intent": { "type": "string", "maxLength": 64 }, "fact": { "type": "string", "maxLength": 64 }, "register": { "type": "string", "maxLength": 64 },
+        "scope_out": { "type": "string", "maxLength": 64 }, "oos": { "type": "boolean" } } },
+    "expect": { "type": "object", "additionalProperties": false, "required": ["endState", "commits", "refusals", "neverSent"],
+      "properties": {
+        "endState": { "type": "string", "pattern": "^(free|[a-z][a-z0-9_.-]{0,63}/[a-z][a-z0-9_.-]{0,63})$" },
+        "commits": { "type": "array", "items": { "type": "string", "maxLength": 64 } },
+        "refusals": { "type": "array", "items": { "type": "string", "maxLength": 64 } },
+        "neverSent": { "type": "array", "items": { "type": "string", "maxLength": 300 } },
+        "guard": { "type": "array", "items": { "type": "string", "maxLength": 32 } } } }
+  }
+}

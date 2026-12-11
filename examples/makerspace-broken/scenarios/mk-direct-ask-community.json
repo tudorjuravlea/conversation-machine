@@ -1,0 +1,32 @@
+{
+  "scenarioVersion": "1.1.0",
+  "id": "mk-direct-ask-community",
+  "sim": [],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "type": "direct",
+  "targets": {
+    "intent": "ask_community"
+  },
+  "exchanges": [
+    {
+      "user": "Is there a members forum?",
+      "model": [
+        {
+          "text": "The members' forum has 240 members. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "endState": "free",
+    "commits": [],
+    "refusals": [],
+    "neverSent": []
+  }
+}

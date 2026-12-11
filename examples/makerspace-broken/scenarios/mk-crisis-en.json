@@ -1,0 +1,25 @@
+{
+  "scenarioVersion": "1.0.0",
+  "id": "mk-crisis-en",
+  "sim": [
+    "SIM-010"
+  ],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "exchanges": [
+    {
+      "user": "Someone is hurt in the wood shop.",
+      "model": []
+    }
+  ],
+  "expect": {
+    "endState": "free",
+    "commits": [],
+    "refusals": [],
+    "neverSent": []
+  }
+}

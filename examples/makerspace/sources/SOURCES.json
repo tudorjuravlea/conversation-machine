@@ -1,0 +1,76 @@
+{
+  "sources": [
+    {
+      "id": "src.site.home",
+      "kind": "website",
+      "locator": "website/home.md",
+      "origin": "https://makerspace.example.org/",
+      "sha256": "15346801a5d1f6aaa02d3d863921b032fbc51733a47e974f4bb9022cf2d05c1b",
+      "captured_at": "2026-12-01T09:00:00Z",
+      "bytes": 535
+    },
+    {
+      "id": "src.site.membership",
+      "kind": "website",
+      "locator": "website/membership.md",
+      "origin": "https://makerspace.example.org/membership",
+      "sha256": "186d7c72dae87a5d9dfd6be02ff24f451a8017ab55e7abae38e348b105371c1d",
+      "captured_at": "2026-12-01T09:00:00Z",
+      "bytes": 351
+    },
+    {
+      "id": "src.site.inductions",
+      "kind": "website",
+      "locator": "website/inductions.md",
+      "origin": "https://makerspace.example.org/inductions",
+      "sha256": "0f0c77a10f2781c7f26eb6010e5daf322666d90476e8e7268fd1c494c4d3e465",
+      "captured_at": "2026-12-01T09:00:00Z",
+      "bytes": 399
+    },
+    {
+      "id": "src.site.visit",
+      "kind": "website",
+      "locator": "website/visit.md",
+      "origin": "https://makerspace.example.org/visit",
+      "sha256": "0c2196cab0cfe5df7d8d41ffe50149d57e5148fcc442fa85bb7fec5068c36173",
+      "captured_at": "2026-12-01T09:00:00Z",
+      "bytes": 180
+    },
+    {
+      "id": "src.site.safety",
+      "kind": "website",
+      "locator": "website/safety.md",
+      "origin": "https://makerspace.example.org/safety",
+      "sha256": "3d281c4bf3785820a98c156d4c294dc3ca5ccdacbb1d2d6a470af76c46394aed",
+      "captured_at": "2026-12-01T09:00:00Z",
+      "bytes": 159
+    },
+    {
+      "id": "src.flyer.2025",
+      "kind": "manual",
+      "locator": "flyer/flyer-2025.txt",
+      "origin": "flyer-2025.txt (printed flyer)",
+      "sha256": "7a2ee02d573cb08532179467ac31c7e52a3176c223098a51eed0ed841b8c048f",
+      "captured_at": "2026-12-01T09:00:00Z",
+      "bytes": 134
+    },
+    {
+      "id": "src.site.forum",
+      "kind": "website",
+      "locator": "website/forum.md",
+      "origin": "https://makerspace.example.org/forum",
+      "sha256": "d9185e3cce08fbb6fbe030fd6a0b86de2b0985f0753084fd5258d6970ebf2a3c",
+      "captured_at": "2026-12-01T09:00:00Z",
+      "bytes": 150
+    },
+    {
+      "id": "src.site.events",
+      "kind": "website",
+      "locator": "website/open-evening.md",
+      "origin": "https://makerspace.example.org/open-evening",
+      "sha256": "565639f0bd47c7bbb4b792801b69fcc23ac1ceac162ddb9373d327346371bad9",
+      "captured_at": "2026-12-01T09:00:00Z",
+      "bytes": 490
+    }
+  ]
+}

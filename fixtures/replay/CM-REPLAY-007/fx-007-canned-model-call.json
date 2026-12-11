@@ -1,0 +1,23 @@
+{
+  "scenarioVersion": "1.0.0",
+  "id": "fx-007-canned-model-call",
+  "sim": [],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "exchanges": [
+    {
+      "user": "What can you help me with?",
+      "model": []
+    }
+  ],
+  "expect": {
+    "endState": "free",
+    "commits": [],
+    "refusals": [],
+    "neverSent": []
+  }
+}

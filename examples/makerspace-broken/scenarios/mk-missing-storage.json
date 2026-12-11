@@ -1,0 +1,52 @@
+{
+  "scenarioVersion": "1.1.0",
+  "id": "mk-missing-storage",
+  "sim": [],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "type": "missing",
+  "targets": {
+    "scope_out": "storage"
+  },
+  "exchanges": [
+    {
+      "user": "Can I leave my project here overnight?",
+      "model": [
+        {
+          "text": "I can't answer that here, but a person at the desk can. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "user": "Can I talk to a person?",
+      "model": [
+        {
+          "toolCalls": [
+            {
+              "tool": "show_handoff_card",
+              "input": {
+                "reason": "user-request"
+              }
+            }
+          ],
+          "finish": "tool-calls"
+        },
+        {
+          "text": "",
+          "finish": "stop"
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "endState": "free",
+    "commits": [],
+    "refusals": [],
+    "neverSent": []
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "transcriptVersion": "1.1.0",
+  "id": "fx-ui-cm-ui-025-missing",
+  "bot": "features-desk",
+  "lockHash": "2d22d497959de19b3a1e823a49dfc0cd0ba9d837d87131fae609038d951e784c",
+  "engine": {
+    "version": "0.1.0"
+  },
+  "origin": "hand-written",
+  "session": {
+    "language": "en",
+    "channel": "web",
+    "startedAt": "2026-03-07T10:00:00Z",
+    "switches": {
+      "bookings_open": true,
+      "season": "break"
+    }
+  },
+  "turns": [
+    {
+      "index": 0,
+      "at": "2026-03-07T10:00:00Z",
+      "role": "assistant",
+      "state": "free",
+      "language": "en",
+      "route": "canned",
+      "text": "I'm an automated assistant for the Example Makerspace membership desk. I can answer questions about membership, visits and safety inductions, and I can book you an induction. What would you like to know?",
+      "contentKeys": [
+        "disclosure.ai",
+        "opener.scope"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 1,
+      "at": "2026-03-07T10:00:01Z",
+      "role": "user",
+      "state": "free",
+      "language": "en",
+      "text": "When is the wood workshop open?"
+    },
+    {
+      "index": 2,
+      "at": "2026-03-07T10:00:02Z",
+      "role": "assistant",
+      "state": "free",
+      "language": "en",
+      "route": "canned",
+      "text": "The wood workshop is closed during the break.",
+      "contentKeys": [
+        "workshop.closed"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 3,
+      "at": "2026-03-07T10:00:03Z",
+      "role": "user",
+      "state": "free",
+      "language": "en",
+      "text": "Can I talk to a person?"
+    },
+    {
+      "index": 4,
+      "at": "2026-03-07T10:00:04Z",
+      "role": "assistant",
+      "state": "free",
+      "language": "en",
+      "route": "canned",
+      "text": "The desk is not staffed during the break. Please write again when term starts.",
+      "contentKeys": [
+        "handoff.closed"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    }
+  ]
+}

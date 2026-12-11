@@ -1,0 +1,33 @@
+{
+  "files": [
+    {
+      "path": "components.ts",
+      "sha256": "a7db1a33ba42ab995922ac2514dcf701775cb11bb633d51a4995c097e4b30152"
+    },
+    {
+      "path": "copy.en.json",
+      "sha256": "392435cb97088768d263dfb1506b0368f389cb75b23bfc0e3a32916e5444d6a9"
+    },
+    {
+      "path": "flows.json",
+      "sha256": "1d8f4ebe491ac1ba2353bdc4180a74d13d0c5dd112abfbe229019468fb5b6675"
+    },
+    {
+      "path": "policy.json",
+      "sha256": "f75edf42b292724ac4ff55e79ae091b880a34292fccd6690cbed25b89bb1f756"
+    },
+    {
+      "path": "system-prompt.en.md",
+      "sha256": "741b69a6cfff36d7c02eb1592f2ed90f95986dd895b6088fd246175ec850b882"
+    },
+    {
+      "path": "tools.ts",
+      "sha256": "1a2e96c14912124a2adf6c020c6a1e2e3aca4973792fc860168d01ea7190b4d9"
+    }
+  ],
+  "generator": {
+    "name": "conversation-machine",
+    "version": "0.1.0"
+  },
+  "lockHash": "11ec16b52615d07774f09105d9347406dff68bdf24a24e4830a4b65bd86da6a5"
+}

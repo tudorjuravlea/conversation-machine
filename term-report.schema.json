@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conversation-machine.example.org/term-report.schema.json",
+  "title": "Term report (SPEC 31.6), schema 1.0.0",
+  "$comment": "Written by cm report terms to .report/terms.json (PLAN step 56). One row per term; narrower is derived from broader (D-095). A report judges nothing (D-118).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["reportVersion", "bot", "lockHash", "terms"],
+  "properties": {
+    "reportVersion": { "const": "1.0.0" },
+    "bot": { "$ref": "#/$defs/id" },
+    "lockHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "terms": { "type": "array", "items": { "type": "object", "additionalProperties": false,
+      "required": ["id", "pref_label", "alt", "hidden", "forbidden", "broader", "narrower", "related", "definition", "used_by", "appears_in", "findings", "needs_refinement"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "pref_label": { "type": ["object", "null"], "additionalProperties": { "type": "string", "maxLength": 2000 } },
+        "alt": { "$ref": "#/$defs/labels" }, "hidden": { "$ref": "#/$defs/labels" }, "forbidden": { "$ref": "#/$defs/labels" },
+        "broader": { "$ref": "#/$defs/ids" }, "narrower": { "$ref": "#/$defs/ids" }, "related": { "$ref": "#/$defs/ids" },
+        "definition": { "type": "object", "additionalProperties": false, "required": ["present"], "properties": { "present": { "type": "boolean" } } },
+        "used_by": { "type": "array", "items": { "type": "string", "maxLength": 200 } },
+        "appears_in": { "type": "object", "additionalProperties": false, "required": ["approved", "records"],
+          "properties": { "approved": { "type": "integer", "minimum": 0 }, "records": { "type": "integer", "minimum": 0 } } },
+        "findings": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["rule", "level", "severity"],
+          "properties": { "rule": { "type": "string", "pattern": "^CM-[A-Z]+-[0-9]{3}$" }, "level": { "enum": ["ERROR", "WARN", "SKIP"] },
+            "severity": { "enum": ["critical", "high", "medium", "low"] } } } },
+        "needs_refinement": { "type": "array", "items": { "type": "string", "maxLength": 60 } }
+      } } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,63}$" },
+    "ids": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+    "labels": { "type": "object", "propertyNames": { "pattern": "^[a-z]{2,3}$" }, "additionalProperties": { "type": "array", "items": { "type": "string", "maxLength": 300 } } }
+  }
+}

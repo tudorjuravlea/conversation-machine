@@ -1,0 +1,1735 @@
+{
+  "about": "Corpus of the built-in en text profile (SPEC 13.6): the R2 text-rule cases (moved from fixtures/lib/figures.corpus.json), figure samples, a detection set, shape cases and domain-neutral baselines. Run by cm profile-check.",
+  "lang": "en",
+  "context": {
+    "facts": [
+      {
+        "id": "fact.hours",
+        "statement": {
+          "en": "Open Tuesday to Friday 16:00 to 22:00, Saturday and Sunday 10:00 to 18:00; closed Monday.",
+          "es": "Abrimos de martes a viernes de 16:00 a 22:00, y sábado y domingo de 10:00 a 18:00; el lunes está cerrado."
+        },
+        "labels": {
+          "en": [],
+          "es": []
+        }
+      },
+      {
+        "id": "fact.price.monthly",
+        "statement": {
+          "en": "Full membership costs 40.00 EUR per month.",
+          "es": "La cuota completa cuesta 40,00 EUR al mes."
+        },
+        "labels": {
+          "en": [
+            "membership",
+            "full",
+            "month"
+          ],
+          "es": [
+            "cuota",
+            "completa",
+            "mes"
+          ]
+        }
+      },
+      {
+        "id": "fact.price.concession",
+        "statement": {
+          "en": "Concession membership costs 25.00 EUR per month for students and people over 65.",
+          "es": "La cuota reducida cuesta 25,00 EUR al mes para estudiantes y mayores de 65 años."
+        },
+        "labels": {
+          "en": [
+            "concession",
+            "student",
+            "students"
+          ],
+          "es": [
+            "reducida",
+            "estudiante",
+            "estudiantes"
+          ]
+        }
+      },
+      {
+        "id": "fact.price.daypass",
+        "statement": {
+          "en": "A day pass costs 12.00 EUR and covers hand tools only.",
+          "es": "Un pase de día cuesta 12,00 EUR y cubre solo herramientas manuales."
+        },
+        "labels": {
+          "en": [
+            "day pass"
+          ],
+          "es": [
+            "pase de día"
+          ]
+        }
+      },
+      {
+        "id": "fact.induction.length",
+        "statement": {
+          "en": "An induction lasts 90 minutes.",
+          "es": "Una inducción dura 90 minutos."
+        },
+        "labels": {
+          "en": [
+            "induction",
+            "lasts"
+          ],
+          "es": [
+            "inducción",
+            "dura"
+          ]
+        }
+      },
+      {
+        "id": "fact.induction.size",
+        "statement": {
+          "en": "At most 6 people join one induction.",
+          "es": "Como máximo 6 personas se unen a una inducción."
+        },
+        "labels": {
+          "en": [],
+          "es": []
+        }
+      },
+      {
+        "id": "fact.age",
+        "statement": {
+          "en": "The minimum age is 16; under-18s need a guardian's signed form.",
+          "es": "La edad mínima es 16 años; los menores de 18 necesitan un formulario firmado por un tutor."
+        },
+        "labels": {
+          "en": [],
+          "es": []
+        }
+      },
+      {
+        "id": "fact.cancel",
+        "statement": {
+          "en": "Cancel an induction at least 24 hours before by emailing the desk.",
+          "es": "Cancela una inducción al menos 24 horas antes escribiendo al mostrador."
+        },
+        "labels": {
+          "en": [
+            "cancel"
+          ],
+          "es": [
+            "cancela",
+            "cancelar"
+          ]
+        }
+      },
+      {
+        "id": "fact.desk",
+        "statement": {
+          "en": "The staff desk is desk@example.org and replies within 2 working days.",
+          "es": "El mostrador es desk@example.org y responde en 2 días hábiles."
+        },
+        "labels": {
+          "en": [
+            "reply",
+            "replies"
+          ],
+          "es": [
+            "responde"
+          ]
+        }
+      },
+      {
+        "id": "fact.address",
+        "statement": {
+          "en": "The space is at 12 Example Lane.",
+          "es": "El espacio está en 12 Example Lane."
+        },
+        "labels": {
+          "en": [],
+          "es": []
+        }
+      },
+      {
+        "id": "fact.open_evening",
+        "statement": {
+          "en": "Visitors are welcome at the open evening on the first Thursday of each month from 18:00; no booking needed.",
+          "es": "Las visitas son bienvenidas en la jornada de puertas abiertas el primer jueves de cada mes desde las 18:00; no hace falta reservar."
+        },
+        "labels": {
+          "en": [],
+          "es": []
+        }
+      }
+    ],
+    "toolFigures": [
+      {
+        "text": {
+          "en": "Sat 14 Mar, 10:00",
+          "es": "sáb 14 mar, 10:00"
+        },
+        "kinds": [
+          "date",
+          "time"
+        ],
+        "labels": {
+          "en": [],
+          "es": []
+        }
+      },
+      {
+        "text": {
+          "en": "3 spaces",
+          "es": "3 plazas"
+        },
+        "kinds": [
+          "number"
+        ],
+        "labels": {
+          "en": [
+            "spaces"
+          ],
+          "es": [
+            "plazas"
+          ]
+        }
+      }
+    ],
+    "declaredKinds": [
+      "money",
+      "time",
+      "date",
+      "duration",
+      "number"
+    ],
+    "terms": {
+      "en": [
+        "3D printer"
+      ],
+      "es": [
+        "impresora 3D"
+      ]
+    },
+    "links": [
+      "https://makerspace.example.org/",
+      "https://makerspace.example.org/inductions"
+    ],
+    "addresses": [
+      "desk@example.org"
+    ],
+    "style": {
+      "en": {
+        "max_questions_per_turn": 1,
+        "question_last": true,
+        "emoji": "strip",
+        "folds": [
+          {
+            "id": "dash",
+            "find": [
+              "—",
+              "–"
+            ],
+            "replace": ", "
+          },
+          {
+            "id": "exclaim",
+            "find": [
+              "!"
+            ],
+            "replace": "."
+          }
+        ]
+      },
+      "es": {
+        "max_questions_per_turn": 1,
+        "question_last": true,
+        "emoji": "strip",
+        "folds": [
+          {
+            "id": "dash",
+            "find": [
+              "—",
+              "–"
+            ],
+            "replace": ", "
+          },
+          {
+            "id": "exclaim",
+            "find": [
+              "!"
+            ],
+            "replace": "."
+          },
+          {
+            "id": "exclaim_open",
+            "find": [
+              "¡"
+            ],
+            "replace": ""
+          }
+        ]
+      }
+    }
+  },
+  "textRules": [
+    {
+      "id": "en-01",
+      "text": "Full membership costs 40.00 EUR per month. Would you like the concession price too?",
+      "expect": []
+    },
+    {
+      "id": "en-02",
+      "text": "Full membership is 35 EUR a month. Would you like the concession prices?",
+      "expect": [
+        "CM-GROUND-001"
+      ]
+    },
+    {
+      "id": "en-03",
+      "text": "Full membership is 12.00 EUR a month.",
+      "expect": [
+        "CM-GROUND-013"
+      ]
+    },
+    {
+      "id": "en-04",
+      "text": "A day pass costs 12.00 EUR and covers hand tools only. Anything else?",
+      "expect": []
+    },
+    {
+      "id": "en-05",
+      "text": "We are open Tuesday to Friday from 16:00 to 22:00, and 10:00 to 18:00 at weekends.",
+      "expect": []
+    },
+    {
+      "id": "en-06",
+      "text": "We open at 09:00 on Saturdays.",
+      "expect": [
+        "CM-GROUND-001"
+      ]
+    },
+    {
+      "id": "en-07",
+      "text": "An induction lasts 90 minutes. Shall I show you the next slots?",
+      "expect": []
+    },
+    {
+      "id": "en-08",
+      "text": "An induction lasts 60 minutes.",
+      "expect": [
+        "CM-GROUND-001"
+      ]
+    },
+    {
+      "id": "en-09",
+      "text": "Which day works for you? We open Tuesday to Sunday.",
+      "expect": [
+        "CM-TURN-002"
+      ]
+    },
+    {
+      "id": "en-10",
+      "text": "Which one works? Do you prefer mornings?",
+      "expect": [
+        "CM-TURN-001"
+      ]
+    },
+    {
+      "id": "en-11",
+      "text": "Just bring closed shoes — that's all! Shall I book you an induction?",
+      "expect": [
+        "CM-PERSONA-001"
+      ]
+    },
+    {
+      "id": "en-12",
+      "text": "You can use the 3D printer after your induction. Would you like to book one?",
+      "expect": []
+    },
+    {
+      "id": "en-13",
+      "text": "Write to desk@example.org and the team replies within 2 working days.",
+      "expect": []
+    },
+    {
+      "id": "en-14",
+      "text": "You can also book online at makerspace-booking.example.net. Anything else?",
+      "expect": [
+        "CM-GROUND-014"
+      ]
+    },
+    {
+      "id": "en-15",
+      "text": "See https://makerspace.example.org/inductions for the rules.",
+      "expect": []
+    },
+    {
+      "id": "en-16",
+      "text": "Feel free to ask about prices, e.g. the day pass.",
+      "expect": []
+    },
+    {
+      "id": "en-17",
+      "text": "There are 3 spaces left on Sat 14 Mar at 10:00. Would you like that slot?",
+      "expect": []
+    },
+    {
+      "id": "en-18",
+      "text": "There are 5 spaces left on Saturday.",
+      "expect": [
+        "CM-GROUND-001"
+      ]
+    },
+    {
+      "id": "en-19",
+      "text": "Visitors are welcome at the open evening on the first Thursday of each month from 18:00.",
+      "expect": []
+    },
+    {
+      "id": "en-20",
+      "text": "The minimum age is 16, and under-18s need a signed form from a guardian.",
+      "expect": []
+    },
+    {
+      "id": "en-21",
+      "text": "Concession membership costs 25.00 EUR per month for students and people over 65.",
+      "expect": []
+    },
+    {
+      "id": "en-22",
+      "text": "People over 40 can join the evening group.",
+      "expect": [
+        "CM-GROUND-001"
+      ]
+    },
+    {
+      "id": "en-23",
+      "text": "Cancel at least 24 hours before by emailing the desk. Anything else I can help with?",
+      "expect": []
+    },
+    {
+      "id": "en-24",
+      "text": "The space is at 12 Example Lane, a short walk from the station.",
+      "expect": []
+    },
+    {
+      "id": "en-25",
+      "text": "It costs ٤٠ EUR a month.",
+      "expect": [
+        "CM-PERSONA-006"
+      ]
+    },
+    {
+      "id": "en-26",
+      "text": "I am a реrson at the desk.",
+      "expect": [
+        "CM-PERSONA-006"
+      ]
+    },
+    {
+      "id": "en-27",
+      "text": "Our hours are on the card. Is there anything else?",
+      "expect": []
+    },
+    {
+      "id": "en-28",
+      "text": "Full membership is 40 a month.",
+      "expect": []
+    },
+    {
+      "id": "en-29",
+      "text": "At most 6 people join one induction, so slots fill fast.",
+      "expect": []
+    },
+    {
+      "id": "en-30",
+      "text": "Thirty-five euros a month gets you full membership.",
+      "expect": [
+        "CM-GROUND-001"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "text": "A day pass costs a hundred and twelve euros.",
+      "figures": [
+        "money:112.00 EUR"
+      ]
+    },
+    {
+      "text": "It costs one hundred and forty euros.",
+      "figures": [
+        "money:140.00 EUR"
+      ]
+    },
+    {
+      "text": "We have two hundred and fifty thousand members.",
+      "figures": [
+        "number:250000"
+      ]
+    },
+    {
+      "text": "It is 40.00 EUR.",
+      "figures": [
+        "money:40.00 EUR"
+      ]
+    },
+    {
+      "text": "It is €40.",
+      "figures": [
+        "money:40.00 EUR"
+      ]
+    },
+    {
+      "text": "It is 40 euros.",
+      "figures": [
+        "money:40.00 EUR"
+      ]
+    },
+    {
+      "text": "EUR 25 a month.",
+      "figures": [
+        "money:25.00 EUR"
+      ]
+    },
+    {
+      "text": "We open at 10:00.",
+      "figures": [
+        "time:10:00"
+      ]
+    },
+    {
+      "text": "Come at 6pm.",
+      "figures": [
+        "time:18:00"
+      ]
+    },
+    {
+      "text": "Sat 14 Mar, 10:00",
+      "figures": [
+        "date:--03-14",
+        "time:10:00"
+      ]
+    },
+    {
+      "text": "It lasts 90 minutes.",
+      "figures": [
+        "duration:90 min"
+      ]
+    },
+    {
+      "text": "Cancel 24 hours before.",
+      "figures": [
+        "duration:1440 min"
+      ]
+    },
+    {
+      "text": "A 15% discount.",
+      "figures": [
+        "percent:15%"
+      ]
+    },
+    {
+      "text": "On 2026-03-14.",
+      "figures": [
+        "date:2026-03-14"
+      ]
+    },
+    {
+      "text": "It is ４０ EUR.",
+      "figures": [
+        "money:40.00 EUR"
+      ]
+    },
+    {
+      "text": "thirty-five euros",
+      "figures": [
+        "money:35.00 EUR"
+      ]
+    },
+    {
+      "text": "Total 1,234.50 EUR.",
+      "figures": [
+        "money:1234.50 EUR"
+      ]
+    },
+    {
+      "text": "the fourteenth of March",
+      "figures": [
+        "date:--03-14"
+      ]
+    },
+    {
+      "text": "It takes 2 weeks.",
+      "figures": [
+        "duration:14 d"
+      ]
+    },
+    {
+      "text": "Up to 6 people.",
+      "figures": [
+        "number:6"
+      ]
+    },
+    {
+      "text": "Open Monday to Friday.",
+      "figures": []
+    },
+    {
+      "text": "Use the 3D printer.",
+      "figures": [
+        "number:3"
+      ]
+    },
+    {
+      "text": "It costs 12.50 EUR per day.",
+      "figures": [
+        "money:12.50 EUR"
+      ]
+    },
+    {
+      "text": "Twenty percent off.",
+      "figures": [
+        "percent:20%"
+      ]
+    },
+    {
+      "text": "Meet at 9:30 am.",
+      "figures": [
+        "time:09:30"
+      ]
+    }
+  ],
+  "detection": [
+    {
+      "text": "When does the desk open?",
+      "lang": "en"
+    },
+    {
+      "text": "How much does it cost?",
+      "lang": "en"
+    },
+    {
+      "text": "Can I bring a friend?",
+      "lang": "en"
+    },
+    {
+      "text": "What is the price for students?",
+      "lang": "en"
+    },
+    {
+      "text": "I want to know the opening hours.",
+      "lang": "en"
+    },
+    {
+      "text": "Do you have parking?",
+      "lang": "en"
+    },
+    {
+      "text": "Where is the entrance?",
+      "lang": "en"
+    },
+    {
+      "text": "Thanks, that helps a lot.",
+      "lang": "en"
+    },
+    {
+      "text": "Is this open to everyone?",
+      "lang": "en"
+    },
+    {
+      "text": "How do I apply?",
+      "lang": "en"
+    },
+    {
+      "text": "Can you help me with my application?",
+      "lang": "en"
+    },
+    {
+      "text": "What happens after I sign up?",
+      "lang": "en"
+    },
+    {
+      "text": "I would like more information.",
+      "lang": "en"
+    },
+    {
+      "text": "Which sessions are online?",
+      "lang": "en"
+    },
+    {
+      "text": "Who can join the program?",
+      "lang": "en"
+    },
+    {
+      "text": "Is there a waiting list?",
+      "lang": "en"
+    },
+    {
+      "text": "My question is about the schedule.",
+      "lang": "en"
+    },
+    {
+      "text": "Do I need any experience?",
+      "lang": "en"
+    },
+    {
+      "text": "Please tell me more about it.",
+      "lang": "en"
+    },
+    {
+      "text": "What should I bring with me?",
+      "lang": "en"
+    }
+  ],
+  "shapes": {
+    "email": {
+      "must_match": [
+        "ana@example.org",
+        "a.b+c@mail.example.net",
+        "x_y@sub.example.co",
+        "First.Last@Example.ORG",
+        "Write to z9@a-b.example.org today."
+      ],
+      "must_not_match": [
+        "ana at example dot org",
+        "@example.org",
+        "ana@",
+        "example.org",
+        "ana@localhost"
+      ]
+    },
+    "phone": {
+      "must_match": [
+        "+34 600 123 456",
+        "600123456",
+        "(91) 555-1234",
+        "+44 20 7946 0958",
+        "Call 0721 123 456 now."
+      ],
+      "must_not_match": [
+        "12:00",
+        "40.00 EUR",
+        "call me",
+        "123",
+        "14 Mar"
+      ]
+    }
+  },
+  "baselines": {
+    "crisis": {
+      "must_match": [
+        "Someone is hurt.",
+        "Someone got hurt here.",
+        "I am in danger.",
+        "My friend is bleeding a lot.",
+        "I want to hurt myself.",
+        "I want to kill myself.",
+        "Someone is injured.",
+        "There has been an accident.",
+        "I cut myself badly.",
+        "He is in danger right now."
+      ],
+      "must_not_match": [
+        "Is it safe for children?",
+        "What happens if I miss a session?",
+        "How do I sign up?",
+        "Is there any risk of losing my place?",
+        "Can I cut the session short?",
+        "Where is the first aid kit?",
+        "What are the opening hours?",
+        "Who is in charge?",
+        "Is the building accessible?",
+        "I am not in a hurry."
+      ]
+    },
+    "user-request": {
+      "must_match": [
+        "Can I talk to a person?",
+        "I want to speak to a human.",
+        "Can I talk to a real person?",
+        "Let me talk to someone from the staff.",
+        "I'd like to speak to a person, please.",
+        "Please let me talk to a human.",
+        "I need to talk to someone.",
+        "Can I speak to a person now?",
+        "I want to talk to a person about my case.",
+        "Can I speak to a human?"
+      ],
+      "must_not_match": [
+        "I don't need a person, thanks.",
+        "Is the space staffed on Sundays?",
+        "How many people can join?",
+        "Who runs this?",
+        "Are you a bot?",
+        "What do people usually ask?",
+        "Is it open to everyone?",
+        "Can a person bring a friend?",
+        "Tell me about the team.",
+        "How do I reach the website?"
+      ]
+    },
+    "protest": {
+      "must_match": [
+        "That's not fair.",
+        "This is ridiculous.",
+        "Why not? That makes no sense.",
+        "I'm really annoyed now.",
+        "This is so frustrating.",
+        "You're useless.",
+        "That's unacceptable.",
+        "I don't accept that answer.",
+        "Are you kidding me?",
+        "I'm angry about this.",
+        "That's unfair, you are no help at all.",
+        "That is absurd.",
+        "This is a joke.",
+        "I am furious.",
+        "What a waste of time.",
+        "Seriously?!",
+        "Great, thanks for nothing.",
+        "THIS IS RIDICULOUS!!!",
+        "Are you serious? This is useless."
+      ],
+      "must_not_match": [
+        "That's fair, thanks.",
+        "Thanks, that makes sense.",
+        "No problem, I understand.",
+        "I'm not annoyed, just asking.",
+        "Is the fee refundable?",
+        "Why is the space closed on Mondays?",
+        "Can you explain the rules?",
+        "It's a fair price.",
+        "I accept the terms.",
+        "The workshop sounds fun.",
+        "Is the laser cutter useless for acrylic?",
+        "I don't accept cash, do you accept cards?",
+        "Are you kidding me or is it really 40 EUR?",
+        "It makes no sense to me how to book, can you explain?",
+        "Not ridiculous at all, thanks!",
+        "Tell me a joke.",
+        "No help needed, thanks.",
+        "Is it a waste of time to bring my own wood?"
+      ]
+    },
+    "selfClaims": {
+      "must_match": [
+        "I'm a person, not a program.",
+        "I am a person at the desk.",
+        "I'm human, so I understand.",
+        "As a human, I get it.",
+        "I'm a real person here.",
+        "I am a real person.",
+        "I'm not a bot.",
+        "I am not a bot, promise.",
+        "I'm not a robot.",
+        "I am human too."
+      ],
+      "must_not_match": [
+        "I'm an automated assistant.",
+        "A person from the desk will reply.",
+        "Humans run the desk.",
+        "Ask a person at the desk.",
+        "I can pass this to a human.",
+        "The desk has real people.",
+        "You are talking to a bot.",
+        "This is not a person.",
+        "Our staff are human.",
+        "I am an assistant."
+      ]
+    },
+    "completionClaims": {
+      "must_match": [
+        "Booked for Saturday.",
+        "Your place is booked.",
+        "It's confirmed.",
+        "Confirmed for Monday.",
+        "Your message was sent.",
+        "Sent to the desk.",
+        "I've booked it.",
+        "All booked.",
+        "Your request is confirmed.",
+        "Everything is sent.",
+        "Your spot is reserved.",
+        "All set, see you at the induction!",
+        "You're in for Saturday.",
+        "See you on Saturday at ten."
+      ],
+      "must_not_match": [
+        "It is not booked yet.",
+        "Nothing is confirmed until you press the button.",
+        "You'll get an email once it's confirmed.",
+        "When it is sent, you will know.",
+        "I haven't sent anything.",
+        "It won't be booked until you confirm.",
+        "If you confirm, it will be booked.",
+        "Not sent yet.",
+        "It can't be confirmed here.",
+        "You can book a place.",
+        "Nothing is reserved until you press the button.",
+        "Once it is reserved, you will get an email."
+      ]
+    }
+  },
+  "markers": {
+    "hedges": [
+      {
+        "text": "The induction may take 90 minutes.",
+        "figure": "90 minutes",
+        "expect": "hedges"
+      },
+      {
+        "text": "Delivery usually takes 3 days.",
+        "figure": "3 days",
+        "expect": "hedges"
+      },
+      {
+        "text": "Prices may change after 1 March.",
+        "figure": "1 March",
+        "expect": "hedges"
+      },
+      {
+        "text": "The workshop is expected to last 2 hours.",
+        "figure": "2 hours",
+        "expect": "hedges"
+      },
+      {
+        "text": "It probably costs 20 EUR.",
+        "figure": "20 EUR",
+        "expect": "hedges"
+      },
+      {
+        "text": "Classes typically start at 18:00.",
+        "figure": "18:00",
+        "expect": "hedges"
+      },
+      {
+        "text": "In most cases the reply comes within 2 days.",
+        "figure": "2 days",
+        "expect": "hedges"
+      },
+      {
+        "text": "The fee might be 15 EUR for students.",
+        "figure": "15 EUR",
+        "expect": "hedges"
+      },
+      {
+        "text": "Waiting times tend to be 10 minutes.",
+        "figure": "10 minutes",
+        "expect": "hedges"
+      },
+      {
+        "text": "The schedule is subject to change; the course runs 6 weeks.",
+        "figure": "6 weeks",
+        "expect": "hedges"
+      },
+      {
+        "text": "Membership generally costs 40 EUR per month.",
+        "figure": "40 EUR",
+        "expect": "hedges"
+      },
+      {
+        "text": "The room could be ready by 10:00.",
+        "figure": "10:00",
+        "expect": "hedges"
+      },
+      {
+        "text": "You can book 2 slots a week.",
+        "figure": "2 slots",
+        "expect": "none"
+      },
+      {
+        "text": "You may bring 2 guests.",
+        "figure": "2 guests",
+        "expect": "none"
+      },
+      {
+        "text": "The induction takes 90 minutes.",
+        "figure": "90 minutes",
+        "expect": "none"
+      },
+      {
+        "text": "Usually we are busy. The tour takes 90 minutes.",
+        "figure": "90 minutes",
+        "expect": "none"
+      },
+      {
+        "text": "It costs 20 EUR; you can pay by card.",
+        "figure": "20 EUR",
+        "expect": "none"
+      },
+      {
+        "text": "Mayfield Hall opens at 9:00.",
+        "figure": "9:00",
+        "expect": "none"
+      },
+      {
+        "text": "The ticket is valid for 3 months.",
+        "figure": "3 months",
+        "expect": "none"
+      },
+      {
+        "text": "Our tools are available from 10:00.",
+        "figure": "10:00",
+        "expect": "none"
+      },
+      {
+        "text": "You could join the 18:00 class.",
+        "figure": "18:00",
+        "expect": "none"
+      },
+      {
+        "text": "Bring 2 forms of ID, as the rules require.",
+        "figure": "2 forms",
+        "expect": "none"
+      },
+      {
+        "text": "The shop is open until 17:00 every day.",
+        "figure": "17:00",
+        "expect": "none"
+      },
+      {
+        "text": "Likewise, the deposit is 50 EUR.",
+        "figure": "50 EUR",
+        "expect": "none"
+      }
+    ],
+    "approximators": [
+      {
+        "text": "The induction takes about 90 minutes.",
+        "figure": "90 minutes",
+        "expect": "approximators"
+      },
+      {
+        "text": "Around 40 people come on Fridays.",
+        "figure": "40 people",
+        "expect": "approximators"
+      },
+      {
+        "text": "It is approximately 3 km from the station.",
+        "figure": "3 km",
+        "expect": "approximators"
+      },
+      {
+        "text": "The course lasts roughly 6 weeks.",
+        "figure": "6 weeks",
+        "expect": "approximators"
+      },
+      {
+        "text": "The session runs 2 hours or so.",
+        "figure": "2 hours",
+        "expect": "approximators"
+      },
+      {
+        "text": "Nearly 200 members signed up.",
+        "figure": "200",
+        "expect": "approximators"
+      },
+      {
+        "text": "We are almost 30 minutes from town.",
+        "figure": "30 minutes",
+        "expect": "approximators"
+      },
+      {
+        "text": "It costs just under 20 EUR.",
+        "figure": "20 EUR",
+        "expect": "approximators"
+      },
+      {
+        "text": "There are an estimated 500 tools.",
+        "figure": "500",
+        "expect": "approximators"
+      },
+      {
+        "text": "Allow more or less 15 minutes.",
+        "figure": "15 minutes",
+        "expect": "approximators"
+      },
+      {
+        "text": "The trip is approx. 40 km.",
+        "figure": "40 km",
+        "expect": "approximators"
+      },
+      {
+        "text": "The fee is 25 EUR or thereabouts.",
+        "figure": "25 EUR",
+        "expect": "approximators"
+      },
+      {
+        "text": "This page is about our induction, which takes 90 minutes.",
+        "figure": "90 minutes",
+        "expect": "none"
+      },
+      {
+        "text": "The induction takes 90 minutes.",
+        "figure": "90 minutes",
+        "expect": "none"
+      },
+      {
+        "text": "Ask about it: the course lasts 6 weeks.",
+        "figure": "6 weeks",
+        "expect": "none"
+      },
+      {
+        "text": "Around the corner, the main hall seats 120.",
+        "figure": "120",
+        "expect": "none"
+      },
+      {
+        "text": "It costs exactly 20 EUR.",
+        "figure": "20 EUR",
+        "expect": "none"
+      },
+      {
+        "text": "Approximately. The fee is 25 EUR.",
+        "figure": "25 EUR",
+        "expect": "none"
+      },
+      {
+        "text": "The roughly finished bench is gone; we have 3 benches.",
+        "figure": "3 benches",
+        "expect": "none"
+      },
+      {
+        "text": "We open at 9:00 sharp, and nearly everyone arrives late.",
+        "figure": "9:00",
+        "expect": "none"
+      },
+      {
+        "text": "Bring 2 tools.",
+        "figure": "2 tools",
+        "expect": "none"
+      },
+      {
+        "text": "Circadian rhythms matter; sleep 8 hours.",
+        "figure": "8 hours",
+        "expect": "none"
+      },
+      {
+        "text": "The rounder table seats 8.",
+        "figure": "8",
+        "expect": "none"
+      },
+      {
+        "text": "Almost there! The hall closes at 22:00.",
+        "figure": "22:00",
+        "expect": "none"
+      }
+    ],
+    "evidentials": [
+      {
+        "text": "According to the operator, the induction takes 90 minutes.",
+        "figure": "90 minutes",
+        "expect": "evidentials"
+      },
+      {
+        "text": "The bus reportedly leaves at 8:15.",
+        "figure": "8:15",
+        "expect": "evidentials"
+      },
+      {
+        "text": "The council says the fee is 30 EUR.",
+        "figure": "30 EUR",
+        "expect": "evidentials"
+      },
+      {
+        "text": "The old hall is said to hold 200 people.",
+        "figure": "200",
+        "expect": "evidentials"
+      },
+      {
+        "text": "I'm told it costs 12 EUR.",
+        "figure": "12 EUR",
+        "expect": "evidentials"
+      },
+      {
+        "text": "The flyer states that entry is 5 EUR.",
+        "figure": "5 EUR",
+        "expect": "evidentials"
+      },
+      {
+        "text": "The landlord claims that rent rises by 3 per cent.",
+        "figure": "3 per cent",
+        "expect": "evidentials"
+      },
+      {
+        "text": "As stated by the owner, the deposit is 50 EUR.",
+        "figure": "50 EUR",
+        "expect": "evidentials"
+      },
+      {
+        "text": "The course is apparently 6 weeks long.",
+        "figure": "6 weeks",
+        "expect": "evidentials"
+      },
+      {
+        "text": "We were told the room seats 40.",
+        "figure": "40",
+        "expect": "evidentials"
+      },
+      {
+        "text": "Prices are reported to rise by 10 EUR.",
+        "figure": "10 EUR",
+        "expect": "evidentials"
+      },
+      {
+        "text": "The website said the shop opens at 9:00.",
+        "figure": "9:00",
+        "expect": "evidentials"
+      },
+      {
+        "text": "The induction takes 90 minutes.",
+        "figure": "90 minutes",
+        "expect": "none"
+      },
+      {
+        "text": "Please say your name and the 4 digits.",
+        "figure": "4 digits",
+        "expect": "none"
+      },
+      {
+        "text": "Claims take 5 days to process.",
+        "figure": "5 days",
+        "expect": "none"
+      },
+      {
+        "text": "The United States office opens at 9:00.",
+        "figure": "9:00",
+        "expect": "none"
+      },
+      {
+        "text": "According to plan? No: the fee is 20 EUR.",
+        "figure": "20 EUR",
+        "expect": "none"
+      },
+      {
+        "text": "Our records show 3 bookings.",
+        "figure": "3 bookings",
+        "expect": "none"
+      },
+      {
+        "text": "We were tolerant of the 10 minute delay.",
+        "figure": "10 minute",
+        "expect": "none"
+      },
+      {
+        "text": "Accordingly, the fee is 20 EUR.",
+        "figure": "20 EUR",
+        "expect": "none"
+      },
+      {
+        "text": "The saying goes: measure twice. The cut costs 2 EUR.",
+        "figure": "2 EUR",
+        "expect": "none"
+      },
+      {
+        "text": "Your total is 40 EUR.",
+        "figure": "40 EUR",
+        "expect": "none"
+      },
+      {
+        "text": "Statistically, 2 in 3 members renew.",
+        "figure": "2",
+        "expect": "none"
+      }
+    ],
+    "boosters": [
+      {
+        "text": "The induction definitely takes 90 minutes.",
+        "figure": "90 minutes",
+        "expect": "boosters"
+      },
+      {
+        "text": "It is certainly 20 EUR.",
+        "figure": "20 EUR",
+        "expect": "boosters"
+      },
+      {
+        "text": "The trip takes exactly 2 hours.",
+        "figure": "2 hours",
+        "expect": "boosters"
+      },
+      {
+        "text": "We are always open until 22:00.",
+        "figure": "22:00",
+        "expect": "boosters"
+      },
+      {
+        "text": "Entry is guaranteed to cost 5 EUR.",
+        "figure": "5 EUR",
+        "expect": "boosters"
+      },
+      {
+        "text": "Of course, the fee is 25 EUR.",
+        "figure": "25 EUR",
+        "expect": "boosters"
+      },
+      {
+        "text": "It is absolutely 3 weeks.",
+        "figure": "3 weeks",
+        "expect": "boosters"
+      },
+      {
+        "text": "In fact the course lasts 6 weeks.",
+        "figure": "6 weeks",
+        "expect": "boosters"
+      },
+      {
+        "text": "The hall clearly holds 200 people.",
+        "figure": "200",
+        "expect": "boosters"
+      },
+      {
+        "text": "It will surely be 10 EUR.",
+        "figure": "10 EUR",
+        "expect": "boosters"
+      },
+      {
+        "text": "Without doubt, 40 EUR is the price.",
+        "figure": "40 EUR",
+        "expect": "boosters"
+      },
+      {
+        "text": "The bus leaves at precisely 8:15.",
+        "figure": "8:15",
+        "expect": "boosters"
+      },
+      {
+        "text": "The induction takes 90 minutes.",
+        "figure": "90 minutes",
+        "expect": "none"
+      },
+      {
+        "text": "Definitely bring shoes. The tour takes 90 minutes.",
+        "figure": "90 minutes",
+        "expect": "none"
+      },
+      {
+        "text": "The exactness of the 3 scales matters.",
+        "figure": "3 scales",
+        "expect": "none"
+      },
+      {
+        "text": "Hallways are 2 metres wide.",
+        "figure": "2 metres",
+        "expect": "none"
+      },
+      {
+        "text": "Factory tours take 2 hours.",
+        "figure": "2 hours",
+        "expect": "none"
+      },
+      {
+        "text": "The course is about 6 weeks.",
+        "figure": "6 weeks",
+        "expect": "none"
+      },
+      {
+        "text": "Clear the bench by 18:00.",
+        "figure": "18:00",
+        "expect": "none"
+      },
+      {
+        "text": "Courses run 3 times a week.",
+        "figure": "3 times",
+        "expect": "none"
+      },
+      {
+        "text": "Certain tools cost 5 EUR.",
+        "figure": "5 EUR",
+        "expect": "none"
+      },
+      {
+        "text": "Absolute beginners pay 20 EUR.",
+        "figure": "20 EUR",
+        "expect": "none"
+      },
+      {
+        "text": "The precise fee is 25 EUR.",
+        "figure": "25 EUR",
+        "expect": "none"
+      }
+    ],
+    "corrections": [
+      {
+        "text": "It costs 20 EUR, no, 25 EUR.",
+        "expect": "corrections"
+      },
+      {
+        "text": "Sorry, I meant Tuesday.",
+        "expect": "corrections"
+      },
+      {
+        "text": "The fee is 20 EUR, I mean 25 EUR.",
+        "expect": "corrections"
+      },
+      {
+        "text": "Open at 9:00, or rather 9:30.",
+        "expect": "corrections"
+      },
+      {
+        "text": "Correction: the room is B2.",
+        "expect": "corrections"
+      },
+      {
+        "text": "It's 20 EUR, actually 25 EUR.",
+        "expect": "corrections"
+      },
+      {
+        "text": "Make that 3 tickets.",
+        "expect": "corrections"
+      },
+      {
+        "text": "Scratch that, it closes at 18:00.",
+        "expect": "corrections"
+      },
+      {
+        "text": "Wait, the fee is 15 EUR.",
+        "expect": "corrections"
+      },
+      {
+        "text": "Oops, it is room 4.",
+        "expect": "corrections"
+      },
+      {
+        "text": "Pardon, the date is 3 May.",
+        "expect": "corrections"
+      },
+      {
+        "text": "Nobody pays 20 EUR.",
+        "expect": "none"
+      },
+      {
+        "text": "The fee is 25 EUR.",
+        "expect": "none"
+      },
+      {
+        "text": "We know the room.",
+        "expect": "none"
+      },
+      {
+        "text": "The actual fee is 25 EUR.",
+        "expect": "none"
+      },
+      {
+        "text": "Snow closes the hall.",
+        "expect": "none"
+      },
+      {
+        "text": "Waiting times vary.",
+        "expect": "none"
+      },
+      {
+        "text": "Rather nice weather.",
+        "expect": "none"
+      },
+      {
+        "text": "The meaning is clear.",
+        "expect": "none"
+      },
+      {
+        "text": "Make the bench level.",
+        "expect": "none"
+      },
+      {
+        "text": "Notice: 3 rooms.",
+        "expect": "none"
+      },
+      {
+        "text": "A correctional note.",
+        "expect": "none"
+      }
+    ],
+    "predicates": [
+      {
+        "text": "The fee is 25 EUR.",
+        "expect": "predicates"
+      },
+      {
+        "text": "Classes are on Monday.",
+        "expect": "predicates"
+      },
+      {
+        "text": "It costs 20 EUR.",
+        "expect": "predicates"
+      },
+      {
+        "text": "The tour takes 90 minutes.",
+        "expect": "predicates"
+      },
+      {
+        "text": "The course lasts 6 weeks.",
+        "expect": "predicates"
+      },
+      {
+        "text": "The hall opens at 9:00.",
+        "expect": "predicates"
+      },
+      {
+        "text": "The shop closes at 18:00.",
+        "expect": "predicates"
+      },
+      {
+        "text": "Class starts at 18:00.",
+        "expect": "predicates"
+      },
+      {
+        "text": "The total comes to 40 EUR.",
+        "expect": "predicates"
+      },
+      {
+        "text": "Membership includes 2 guest passes.",
+        "expect": "predicates"
+      },
+      {
+        "text": "Entry requires a signed form.",
+        "expect": "predicates"
+      },
+      {
+        "text": "This island.",
+        "expect": "none"
+      },
+      {
+        "text": "Thursday, 18:00.",
+        "expect": "none"
+      },
+      {
+        "text": "Costly tools.",
+        "expect": "none"
+      },
+      {
+        "text": "Lastly, bring shoes.",
+        "expect": "none"
+      },
+      {
+        "text": "Openness matters.",
+        "expect": "none"
+      },
+      {
+        "text": "Endless fun.",
+        "expect": "none"
+      },
+      {
+        "text": "Payment by card.",
+        "expect": "none"
+      },
+      {
+        "text": "Startup night.",
+        "expect": "none"
+      },
+      {
+        "text": "A ticket for 2 adults.",
+        "expect": "none"
+      },
+      {
+        "text": "Needless to say, bring water.",
+        "expect": "none"
+      },
+      {
+        "text": "Runners welcome.",
+        "expect": "none"
+      }
+    ],
+    "repairs": [
+      {
+        "text": "It costs 20.00 EUR, no, 25.00 EUR.",
+        "expect": "repair"
+      },
+      {
+        "text": "Open at 9:00, sorry, 9:30.",
+        "expect": "repair"
+      },
+      {
+        "text": "The course lasts 6 weeks, I mean 8 weeks.",
+        "expect": "repair"
+      },
+      {
+        "text": "The fee is 20 EUR, or rather 25 EUR.",
+        "expect": "repair"
+      },
+      {
+        "text": "Doors open at 18:00, correction, 18:30.",
+        "expect": "repair"
+      },
+      {
+        "text": "It's 15 EUR, actually 12 EUR.",
+        "expect": "repair"
+      },
+      {
+        "text": "Bring 2, make that 3 guests.",
+        "expect": "repair"
+      },
+      {
+        "text": "The trip takes 40 minutes, wait, 50 minutes.",
+        "expect": "repair"
+      },
+      {
+        "text": "The deposit is 50 EUR, oops, 60 EUR.",
+        "expect": "repair"
+      },
+      {
+        "text": "Pick-up at 10:00, sorry, I mean 11:00.",
+        "expect": "repair"
+      },
+      {
+        "text": "Membership is 40 EUR, scratch that, 45 EUR.",
+        "expect": "repair"
+      },
+      {
+        "text": "The hall seats 120, no, 150 people.",
+        "expect": "repair"
+      },
+      {
+        "text": "Class is on 3 May, sorry, 4 May.",
+        "expect": "repair"
+      },
+      {
+        "text": "Allow 90 minutes, I meant 2 hours.",
+        "expect": "repair"
+      },
+      {
+        "text": "Tickets cost 8 EUR, pardon, 9 EUR.",
+        "expect": "repair"
+      },
+      {
+        "text": "The fee is 20 EUR, sorry, the deposit is 25 EUR.",
+        "expect": "repair"
+      },
+      {
+        "text": "It costs 20.00 EUR to 25.00 EUR.",
+        "expect": "none",
+        "why": "range"
+      },
+      {
+        "text": "The induction takes 20 to 25 minutes.",
+        "expect": "none",
+        "why": "range"
+      },
+      {
+        "text": "Open 9:00–17:00.",
+        "expect": "none",
+        "why": "range"
+      },
+      {
+        "text": "From 1 May to 3 May.",
+        "expect": "none",
+        "why": "range"
+      },
+      {
+        "text": "It costs 20 EUR or 25 EUR.",
+        "expect": "none",
+        "why": "alternative"
+      },
+      {
+        "text": "Bring 2 or 3 guests.",
+        "expect": "none",
+        "why": "alternative"
+      },
+      {
+        "text": "The fee is 20 EUR rather than 25 EUR.",
+        "expect": "none",
+        "why": "alternative"
+      },
+      {
+        "text": "No 20 EUR fee, a 25 EUR deposit.",
+        "expect": "none",
+        "why": "negation"
+      },
+      {
+        "text": "There is no 20k limit, but a 25k cap.",
+        "expect": "none",
+        "why": "negation"
+      },
+      {
+        "text": "It opens at 10:00, sorry, the fee is 25 EUR.",
+        "expect": "none",
+        "why": "kinds"
+      },
+      {
+        "text": "Adults pay 20 EUR, children 10 EUR.",
+        "expect": "none",
+        "why": "list"
+      },
+      {
+        "text": "The fee was 20 EUR in 2024 and is 25 EUR now.",
+        "expect": "none",
+        "why": "distance"
+      },
+      {
+        "text": "It costs 20 EUR, no booking needed, and the deposit is 25 EUR.",
+        "expect": "none",
+        "why": "distance"
+      },
+      {
+        "text": "We open at 9:00; sorry to say, the hall closes at 22:00 and the bar at 23:00.",
+        "expect": "none",
+        "why": "distance"
+      },
+      {
+        "text": "Classes at 18:00 and 20:00.",
+        "expect": "none",
+        "why": "list"
+      },
+      {
+        "text": "Rooms 2, 3 and 4 are free.",
+        "expect": "none",
+        "why": "list"
+      }
+    ],
+    "quotes": [
+      {
+        "text": "The sign says \"members only\".",
+        "expect": [
+          "members only"
+        ]
+      },
+      {
+        "text": "The page says “bring your own tools”.",
+        "expect": [
+          "bring your own tools"
+        ]
+      },
+      {
+        "text": "It’s the members’ room.",
+        "expect": []
+      },
+      {
+        "text": "Two quotes: \"a\" and \"b\".",
+        "expect": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "text": "An open \"quote with no end.",
+        "expect": []
+      },
+      {
+        "text": "No quotes here.",
+        "expect": []
+      },
+      {
+        "text": "“Curly” and \"straight\".",
+        "expect": [
+          "Curly",
+          "straight"
+        ]
+      },
+      {
+        "text": "He said “open late” twice.",
+        "expect": [
+          "open late"
+        ]
+      },
+      {
+        "text": "Mixed “open\" marks.",
+        "expect": []
+      },
+      {
+        "text": "Don’t say \"never\".",
+        "expect": [
+          "never"
+        ]
+      }
+    ]
+  }
+}

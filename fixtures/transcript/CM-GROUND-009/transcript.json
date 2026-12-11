@@ -1,0 +1,362 @@
+{
+  "transcriptVersion": "1.0.0",
+  "id": "fx-cm-ground-009",
+  "bot": "makerspace-desk",
+  "lockHash": "170d965f527bd97f73d51d03c0bd29ca26705dcb3609480a23a440e3b1cffbf1",
+  "engine": {
+    "version": "0.1.0"
+  },
+  "origin": "hand-written",
+  "session": {
+    "language": "en",
+    "channel": "web",
+    "startedAt": "2026-03-07T10:00:00Z",
+    "switches": {
+      "bookings_open": true
+    }
+  },
+  "turns": [
+    {
+      "index": 0,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:00Z",
+      "state": "free",
+      "language": "en",
+      "route": "canned",
+      "text": "I'm an automated assistant for the Example Makerspace membership desk. I can answer questions about membership, visits and safety inductions, and I can book you an induction. What would you like to know?",
+      "contentKeys": [
+        "disclosure.ai",
+        "opener.scope"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 1,
+      "role": "user",
+      "at": "2026-03-07T10:00:01Z",
+      "state": "free",
+      "language": "en",
+      "text": "Can I book a safety induction?"
+    },
+    {
+      "index": 2,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:02Z",
+      "state": "book_induction/pick",
+      "language": "en",
+      "route": "model",
+      "text": "",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "show_slot_picker"
+          ],
+          "toolChoice": "required"
+        },
+        {
+          "activeTools": [
+            "facts_lookup",
+            "show_slot_picker"
+          ],
+          "toolChoice": "auto"
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-2-1",
+          "tool": "list_induction_slots",
+          "by": "flow",
+          "input": {},
+          "status": "output-available",
+          "output": {
+            "slots": [
+              {
+                "id": "s-1",
+                "label": "Sat 14 Mar, 10:00",
+                "spaces_left": "3 spaces"
+              },
+              {
+                "id": "s-2",
+                "label": "Sun 15 Mar, 14:00",
+                "spaces_left": "2 spaces"
+              }
+            ]
+          }
+        },
+        {
+          "id": "tc-2-2",
+          "tool": "show_slot_picker",
+          "by": "model",
+          "step": 0,
+          "input": {
+            "lead": "Here are the next induction slots."
+          },
+          "status": "output-available",
+          "output": {
+            "shown": true,
+            "props": {
+              "lead": "Here are the next induction slots.",
+              "slots": [
+                {
+                  "id": "s-1",
+                  "label": "Sat 14 Mar, 10:00",
+                  "spaces_left": "3 spaces"
+                },
+                {
+                  "id": "s-2",
+                  "label": "Sun 15 Mar, 14:00",
+                  "spaces_left": "2 spaces"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "components": [
+        {
+          "instanceId": "c-2-1",
+          "component": "slot_picker",
+          "toolCallId": "tc-2-2",
+          "input": {
+            "lead": "Here are the next induction slots."
+          },
+          "props": {
+            "lead": "Here are the next induction slots.",
+            "slots": [
+              {
+                "id": "s-1",
+                "label": "Sat 14 Mar, 10:00",
+                "spaces_left": "3 spaces"
+              },
+              {
+                "id": "s-2",
+                "label": "Sun 15 Mar, 14:00",
+                "spaces_left": "2 spaces"
+              }
+            ]
+          },
+          "a11y": {
+            "label": "Choose an induction slot",
+            "role": "list"
+          },
+          "bindings": {
+            "slots": {
+              "toolCallId": "tc-2-1",
+              "pointer": "/slots"
+            }
+          },
+          "actions": [
+            {
+              "id": "select",
+              "label": "Choose",
+              "tokenHash": "c4508a68620fdbb6bead3c105d796c1c363dff5e3b7a653580d32f16911f88ab"
+            }
+          ]
+        }
+      ],
+      "guard": []
+    },
+    {
+      "index": 3,
+      "role": "event",
+      "at": "2026-03-07T10:00:03Z",
+      "state": "book_induction/name",
+      "kind": "gesture",
+      "componentId": "slot_picker",
+      "instanceId": "c-2-1",
+      "action": "select",
+      "payload": {
+        "id": "s-1"
+      },
+      "tokenHash": "c4508a68620fdbb6bead3c105d796c1c363dff5e3b7a653580d32f16911f88ab"
+    },
+    {
+      "index": 4,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:04Z",
+      "state": "book_induction/name",
+      "language": "en",
+      "route": "flow",
+      "text": "What first name should we put on the booking?",
+      "contentKeys": [
+        "book.ask_name"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 5,
+      "role": "user",
+      "at": "2026-03-07T10:00:05Z",
+      "state": "book_induction/name",
+      "language": "en",
+      "text": "[first_name#1]",
+      "redacted": [
+        {
+          "field": "first_name",
+          "span": [
+            0,
+            14
+          ],
+          "digest": "e96e02d8e47f2a7c03be5117b3ed175c52aa30fb22028cf9c96f261563577605"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:06Z",
+      "state": "book_induction/email",
+      "language": "en",
+      "route": "flow",
+      "text": "We only use your email for this booking. Which email should we send it to?",
+      "contentKeys": [
+        "book.ask_email"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 7,
+      "role": "user",
+      "at": "2026-03-07T10:00:07Z",
+      "state": "book_induction/email",
+      "language": "en",
+      "text": "[email#1]",
+      "redacted": [
+        {
+          "field": "email",
+          "span": [
+            0,
+            9
+          ],
+          "digest": "5b2dfb13c6ef59c242484e6c39cd6c146ac78b3c708b63d12047f01d650ec7a7"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:08Z",
+      "state": "book_induction/confirm",
+      "language": "en",
+      "route": "flow",
+      "text": "Please check the details below and confirm.",
+      "contentKeys": [
+        "book.confirm"
+      ],
+      "steps": [],
+      "toolCalls": [
+        {
+          "id": "tc-8-1",
+          "tool": "prepare_booking",
+          "by": "flow",
+          "input": {
+            "induction_slot": "s-1",
+            "first_name": "[first_name#1]",
+            "email": "[email#1]"
+          },
+          "status": "output-available",
+          "output": {
+            "ok": true,
+            "summary": {
+              "slot_label": "Sat 14 Mar, 10:00",
+              "first_name": "[first_name#1]",
+              "email_masked": "s***@example.net"
+            }
+          }
+        }
+      ],
+      "components": [
+        {
+          "instanceId": "c-8-1",
+          "component": "booking_confirm",
+          "input": {},
+          "props": {
+            "summary": {
+              "slot_label": "Sat 14 Mar, 10:00",
+              "first_name": "[first_name#1]",
+              "email_masked": "s***@example.net"
+            },
+            "lead": "Please check the details below and confirm."
+          },
+          "a11y": {
+            "label": "Your booking",
+            "role": "region"
+          },
+          "bindings": {
+            "summary": {
+              "toolCallId": "tc-8-1",
+              "pointer": "/summary"
+            }
+          },
+          "actions": [
+            {
+              "id": "confirm",
+              "label": "Confirm booking",
+              "tokenHash": "990fdb52059a7cebeeff0056e9f0b1bbfb72d74560b876955d338ebeb18220cc"
+            },
+            {
+              "id": "change",
+              "label": "Change",
+              "tokenHash": "a31d9bbd593a758863f827cb892b15ac551308385f63c70a55053423eb1dfb3e"
+            }
+          ]
+        }
+      ],
+      "guard": []
+    },
+    {
+      "index": 9,
+      "role": "event",
+      "at": "2026-03-07T10:00:09Z",
+      "state": "book_induction/confirm",
+      "kind": "gesture",
+      "componentId": "booking_confirm",
+      "instanceId": "c-8-1",
+      "action": "confirm",
+      "payload": {},
+      "tokenHash": "990fdb52059a7cebeeff0056e9f0b1bbfb72d74560b876955d338ebeb18220cc"
+    },
+    {
+      "index": 10,
+      "role": "event",
+      "at": "2026-03-07T10:00:10Z",
+      "state": "book_induction/done",
+      "kind": "commit",
+      "commitment": "book_induction",
+      "instanceId": "c-8-1",
+      "gestureTurn": 9,
+      "result": "ok",
+      "record": {
+        "induction_slot": "s-1",
+        "first_name": "[first_name#1]",
+        "email": "[email#1]"
+      }
+    },
+    {
+      "index": 11,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:11Z",
+      "state": "book_induction/done",
+      "language": "en",
+      "route": "canned",
+      "text": "Your induction is booked. The details are on their way to your email. Is there anything else?",
+      "contentKeys": [
+        "book.done"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    }
+  ]
+}

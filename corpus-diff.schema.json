@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conversation-machine.example.org/corpus-diff.schema.json",
+  "title": "Discovery proposal (SPEC 31.8), schema 1.0.0",
+  "$comment": "Written by cm discover (PLAN step 55) to capture/discovery/proposed-corpus.json. Proposals only: RFC 6902 operations the owner may apply to the draft and freeze. A measurement channel: no gate reads it and it declares no verdict-like property (CM-META-009). A model-named cluster is labelled named_by model.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["proposalVersion", "bot", "store", "ngrams", "near_misses", "clusters"],
+  "properties": {
+    "proposalVersion": { "const": "1.0.0" },
+    "bot": { "$ref": "#/$defs/id" },
+    "store": { "type": "array", "items": { "type": "string", "maxLength": 100 }, "$comment": "the store batches read" },
+    "ngrams": { "type": "object", "propertyNames": { "pattern": "^[a-z]{2,3}$" }, "additionalProperties": {
+      "type": "object", "additionalProperties": false, "required": ["1", "2", "3"],
+      "properties": { "1": { "$ref": "#/$defs/grams" }, "2": { "$ref": "#/$defs/grams" }, "3": { "$ref": "#/$defs/grams" } } } },
+    "near_misses": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["intent", "turn", "jaccard", "ops"],
+      "properties": { "intent": { "$ref": "#/$defs/id" }, "turn": { "$ref": "#/$defs/pointer" }, "jaccard": { "type": "number", "minimum": 0, "maximum": 1 },
+        "ops": { "$ref": "#/$defs/ops" } } } },
+    "clusters": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "path", "turns", "ops"],
+      "properties": { "id": { "type": "string", "maxLength": 64 }, "path": { "type": "string", "maxLength": 200 },
+        "turns": { "type": "array", "minItems": 3, "items": { "$ref": "#/$defs/pointer" } },
+        "name": { "type": "string", "maxLength": 80 }, "description": { "type": "string", "maxLength": 300 }, "named_by": { "const": "model" },
+        "ops": { "$ref": "#/$defs/ops" } } } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,63}$" },
+    "pointer": { "type": "string", "maxLength": 200, "$comment": "a store pointer: <batch>/<transcript>#<turn>" },
+    "grams": { "type": "array", "maxItems": 50, "items": { "type": "object", "additionalProperties": false, "required": ["gram", "count", "samples"],
+      "properties": { "gram": { "type": "string", "maxLength": 200 }, "count": { "type": "integer", "minimum": 1 },
+        "samples": { "type": "array", "maxItems": 5, "items": { "$ref": "#/$defs/pointer" } } } } },
+    "ops": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["op", "path"],
+      "properties": { "op": { "enum": ["add", "remove", "replace", "move", "copy", "test"] }, "path": { "type": "string", "maxLength": 300 },
+        "from": { "type": "string", "maxLength": 300 }, "value": {} } } }
+  }
+}

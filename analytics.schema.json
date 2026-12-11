@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conversation-machine.example.org/analytics.schema.json",
+  "title": "Conversation analytics (SPEC 31.7), schema 1.0.0",
+  "$comment": "Written by cm analyse (PLAN step 53) to .report/analytics.json. A measurement channel: no gate, verify status or dispatcher reads it, and it declares no verdict-like property (CM-META-009). Every metric carries its numerator, denominator and unit. Containment is always written next to abandonment.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["analyticsVersion", "bot", "batches", "ingested", "unknown_lock", "thresholds", "metrics", "per_intent", "rollups"],
+  "properties": {
+    "analyticsVersion": { "const": "1.0.0" },
+    "bot": { "$ref": "#/$defs/id" },
+    "batches": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["batch", "redaction", "retention", "transcripts"],
+      "properties": {
+        "batch": { "type": "string", "maxLength": 100 },
+        "redaction": { "type": "object", "additionalProperties": false, "required": ["engine_version", "profiles_sha256"],
+          "properties": { "engine_version": { "type": "string", "maxLength": 40 }, "profiles_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" } } },
+        "retention": { "type": "object", "additionalProperties": false, "required": ["turns_days", "aggregates_days"],
+          "properties": { "turns_days": { "type": "integer", "minimum": 1 }, "aggregates_days": { "type": "integer", "minimum": 1 } } },
+        "transcripts": { "type": "integer", "minimum": 0 } } } },
+    "ingested": { "type": "integer", "minimum": 0 },
+    "unknown_lock": { "type": "integer", "minimum": 0 },
+    "thresholds": { "type": "object", "additionalProperties": false, "required": ["no_match_after", "rephrase", "escalation"],
+      "properties": { "no_match_after": { "$ref": "#/$defs/share" }, "rephrase": { "$ref": "#/$defs/share" }, "escalation": { "$ref": "#/$defs/share" } } },
+    "metrics": { "type": "object", "additionalProperties": false, "required": ["no_match", "fallback", "collision", "containment", "abandonment"],
+      "properties": {
+        "no_match": { "type": "object", "additionalProperties": { "$ref": "#/$defs/metric" }, "$comment": "per state" },
+        "fallback": { "$ref": "#/$defs/metric" }, "collision": { "$ref": "#/$defs/metric" },
+        "containment": { "$ref": "#/$defs/metric" }, "abandonment": { "$ref": "#/$defs/metric" },
+        "first_intent": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+        "dominant_intent": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } } } },
+    "per_intent": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["intent", "veto", "outcomes", "escalation", "rephrase_after_match"],
+      "properties": {
+        "intent": { "$ref": "#/$defs/id" }, "veto": { "$ref": "#/$defs/metric" }, "escalation": { "$ref": "#/$defs/metric" }, "rephrase_after_match": { "$ref": "#/$defs/metric" },
+        "outcomes": { "type": "object", "additionalProperties": false, "required": ["sessions", "success", "failed", "switched", "dropped"],
+          "properties": { "sessions": { "type": "integer", "minimum": 0 }, "success": { "type": "integer", "minimum": 0 }, "failed": { "type": "integer", "minimum": 0 },
+            "switched": { "type": "integer", "minimum": 0 }, "dropped": { "type": "integer", "minimum": 0 } } } } } },
+    "rollups": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["path", "level", "metric", "micro", "macro"],
+      "properties": { "path": { "type": "string", "maxLength": 200 }, "level": { "enum": ["l0", "l1"] }, "metric": { "type": "string", "maxLength": 40 },
+        "micro": { "$ref": "#/$defs/metric" }, "macro": { "type": ["number", "null"] } } } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,63}$" },
+    "share": { "type": "number", "minimum": 0, "maximum": 1 },
+    "metric": { "type": "object", "additionalProperties": false, "required": ["numerator", "denominator", "value", "unit"],
+      "properties": { "numerator": { "type": "integer", "minimum": 0 }, "denominator": { "type": "integer", "minimum": 0 },
+        "value": { "type": ["number", "null"] }, "unit": { "type": "string", "maxLength": 120 } } }
+  }
+}

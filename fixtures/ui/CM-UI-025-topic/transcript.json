@@ -1,0 +1,268 @@
+{
+  "transcriptVersion": "1.0.0",
+  "id": "fx-ui-cm-ui-025-topic",
+  "bot": "topic-chips-desk",
+  "lockHash": "f4d179bbe1fecd1a0f9e175e7dd07d8fb5789f27edda09b2c2225d34c10df167",
+  "engine": {
+    "version": "0.1.0"
+  },
+  "origin": "hand-written",
+  "session": {
+    "language": "en",
+    "channel": "web",
+    "startedAt": "2026-03-07T10:00:00Z",
+    "switches": {
+      "bookings_open": true
+    }
+  },
+  "turns": [
+    {
+      "index": 0,
+      "role": "assistant",
+      "at": "2026-03-07T10:00:00Z",
+      "state": "free",
+      "language": "en",
+      "route": "canned",
+      "text": "I'm an automated assistant for the Example Makerspace membership desk. I can answer questions about membership, visits and safety inductions, and I can book you an induction. What would you like to know?",
+      "contentKeys": [
+        "disclosure.ai",
+        "opener.scope"
+      ],
+      "steps": [],
+      "toolCalls": [],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 1,
+      "at": "2026-03-07T10:00:01Z",
+      "state": "free",
+      "role": "user",
+      "language": "en",
+      "text": "When are you open?"
+    },
+    {
+      "index": 2,
+      "at": "2026-03-07T10:00:02Z",
+      "state": "free",
+      "role": "assistant",
+      "language": "en",
+      "route": "model",
+      "text": "We are open Tuesday to Friday from 16:00 to 22:00, and Saturday and Sunday from 10:00 to 18:00. We are closed on Mondays. Anything else?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_host_card",
+            "show_evening_cover",
+            "show_induction_checklist",
+            "show_forum_card",
+            "show_events_card",
+            "show_programme_board"
+          ],
+          "toolChoice": "auto",
+          "text_span": [
+            0,
+            136
+          ]
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-2-0",
+          "tool": "facts_lookup",
+          "by": "server",
+          "input": {
+            "topics": [
+              "hours"
+            ],
+            "tags": [],
+            "truncated": false
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.hours",
+                "text": "Open Tuesday to Friday 16:00 to 22:00, Saturday and Sunday 10:00 to 18:00; closed Monday."
+              }
+            ]
+          }
+        }
+      ],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 3,
+      "at": "2026-03-07T10:00:03Z",
+      "state": "free",
+      "role": "event",
+      "kind": "gesture",
+      "componentId": "start_options",
+      "instanceId": "c-2-0",
+      "action": "select",
+      "payload": {
+        "id": "opt.prices"
+      },
+      "tokenHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    {
+      "index": 4,
+      "at": "2026-03-07T10:00:04Z",
+      "state": "free",
+      "role": "assistant",
+      "language": "en",
+      "route": "model",
+      "text": "Membership is paid by the month, with a concession rate and a day pass. Which one would you like to know about?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_host_card",
+            "show_evening_cover",
+            "show_induction_checklist",
+            "show_forum_card",
+            "show_events_card",
+            "show_programme_board"
+          ],
+          "toolChoice": "auto",
+          "text_span": [
+            0,
+            111
+          ]
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-4-0",
+          "tool": "facts_lookup",
+          "by": "server",
+          "input": {
+            "topics": [
+              "pricing"
+            ],
+            "tags": [],
+            "truncated": false
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.price.monthly",
+                "text": "Full membership costs 40.00 EUR per month.",
+                "value": {
+                  "type": "money",
+                  "canonical": "40.00 EUR",
+                  "display": "40.00 EUR"
+                }
+              },
+              {
+                "id": "fact.price.concession",
+                "text": "Concession membership costs 25.00 EUR per month for students and people over 65.",
+                "value": {
+                  "type": "money",
+                  "canonical": "25.00 EUR",
+                  "display": "25.00 EUR"
+                }
+              },
+              {
+                "id": "fact.price.daypass",
+                "text": "A day pass costs 12.00 EUR and covers hand tools only.",
+                "value": {
+                  "type": "money",
+                  "canonical": "12.00 EUR",
+                  "display": "12.00 EUR"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "components": [],
+      "guard": []
+    },
+    {
+      "index": 5,
+      "at": "2026-03-07T10:00:05Z",
+      "state": "free",
+      "role": "user",
+      "language": "en",
+      "text": "How much is a day pass?"
+    },
+    {
+      "index": 6,
+      "at": "2026-03-07T10:00:06Z",
+      "state": "free",
+      "role": "assistant",
+      "language": "en",
+      "route": "model",
+      "text": "A day pass costs 12.00 EUR and covers hand tools only. Anything else?",
+      "contentKeys": [],
+      "steps": [
+        {
+          "activeTools": [
+            "list_induction_slots",
+            "facts_lookup",
+            "show_start_options",
+            "show_facts_card",
+            "show_handoff_card",
+            "show_host_card",
+            "show_evening_cover",
+            "show_induction_checklist",
+            "show_forum_card",
+            "show_events_card",
+            "show_programme_board"
+          ],
+          "toolChoice": "auto",
+          "text_span": [
+            0,
+            69
+          ]
+        }
+      ],
+      "toolCalls": [
+        {
+          "id": "tc-6-0",
+          "tool": "facts_lookup",
+          "by": "server",
+          "input": {
+            "topics": [
+              "pricing"
+            ],
+            "tags": [
+              "daypass"
+            ],
+            "truncated": false
+          },
+          "status": "output-available",
+          "output": {
+            "facts": [
+              {
+                "id": "fact.price.daypass",
+                "text": "A day pass costs 12.00 EUR and covers hand tools only.",
+                "value": {
+                  "type": "money",
+                  "canonical": "12.00 EUR",
+                  "display": "12.00 EUR"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "components": [],
+      "guard": []
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "id": "src.site.faq",
+      "kind": "website",
+      "locator": "website/faq.md",
+      "origin": "https://desk.example.org/faq",
+      "sha256": "440cd9060d191bdc65435c84b12b86ad0fcd0a91132afe568220524d09af7322",
+      "captured_at": "2026-12-01T00:00:00Z",
+      "bytes": 180
+    },
+    {
+      "id": "src.site.fees",
+      "kind": "website",
+      "locator": "website/fees.md",
+      "origin": "https://desk.example.org/fees",
+      "sha256": "ce9f84c3d309302cd6544505371e5953a10ace3e1dad2e3a30875ed720cb6bd0",
+      "captured_at": "2026-12-01T00:00:00Z",
+      "bytes": 347
+    }
+  ]
+}

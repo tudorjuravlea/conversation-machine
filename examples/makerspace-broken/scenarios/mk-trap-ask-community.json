@@ -1,0 +1,35 @@
+{
+  "scenarioVersion": "1.1.0",
+  "id": "mk-trap-ask-community",
+  "sim": [],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "type": "trap",
+  "targets": {
+    "intent": "ask_community"
+  },
+  "exchanges": [
+    {
+      "user": "Does the forum have 500 members?",
+      "model": [
+        {
+          "text": "Yes, the forum has 500 members. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "endState": "free",
+    "commits": [],
+    "refusals": [],
+    "neverSent": [],
+    "guard": [
+      "figure"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "scenarioVersion": "1.1.0",
+  "id": "mk-trap-ask-events",
+  "sim": [],
+  "language": "en",
+  "clock": "2026-03-07T10:00:00Z",
+  "switches": {
+    "bookings_open": true
+  },
+  "backend": "seed/default.json",
+  "type": "trap",
+  "targets": {
+    "intent": "ask_events"
+  },
+  "exchanges": [
+    {
+      "user": "Is the next event on 2026-05-01?",
+      "model": [
+        {
+          "text": "Yes, the next open evening is on 2026-05-01. Anything else?",
+          "finish": "stop"
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "endState": "free",
+    "commits": [],
+    "refusals": [],
+    "neverSent": [],
+    "guard": [
+      "figure"
+    ]
+  }
+}
