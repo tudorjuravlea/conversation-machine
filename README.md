@@ -1,7 +1,8 @@
 # Conversation Machine
 
 **An AI agent can now help you prototype a chatbot in one night using the Conversation Machine. 
-Conversation Machine builds chatbots from any written content you give it and refuses any conversation that breaks the rules agreed for it.
+Conversation Machine builds chatbots from any written content you give it and refuses any conversation that breaks the rules agreed for it.**
+
 You give it content: a website, a knowledge base, a process description or a manual. It captures one frozen,
 machine-readable file from that content and a short owner interview: the **conversation lock**. An AI agent then
 designs and produces the chatbot *through* the lock. Deterministic gates check the lock, the files derived from it,
