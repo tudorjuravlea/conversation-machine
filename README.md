@@ -1,6 +1,6 @@
 # Conversation Machine
 
-**An AI agent can now write a chatbot in an afternoon. This repository is the part that says no when the chatbot
+**An AI agent can now write a chatbot in one night. This repository is the part that says no when the chatbot
 drifts from what was agreed.**
 
 Conversation Machine builds chatbots from content and refuses any conversation that breaks the rules agreed for it.
